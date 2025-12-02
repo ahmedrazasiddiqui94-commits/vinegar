@@ -1,0 +1,700 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Recipe of the Month | Vinegar Food</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <link
+    href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&family=Roboto:wght@300;400;700&display=swap"
+    rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <style>
+    body {
+      margin: 0;
+      font-family: "Roboto", sans-serif;
+      background: #0b0b0b;
+      color: #fff;
+      overflow-x: hidden;
+    }
+
+    h1,
+    h2,
+    h3,
+    h4 {
+      font-family: 'Poppins', sans-serif;
+      font-weight: 700;
+    }
+
+    :root {
+      --primary-color: #c8102e;
+      --secondary-color: #ffcc00;
+      --dark-bg: #111;
+      --text-light: #fff;
+      --dropdown-bg: #1a1a1a;
+    }
+
+
+    header {
+      background-color: var(--primary-color);
+      padding: 0 30px;
+      height: 80px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.4);
+    }
+
+    .navbar-brand {
+      display: flex;
+      align-items: center;
+      text-decoration: none;
+      color: var(--text-light);
+      font-family: 'Poppins', sans-serif;
+      font-weight: 700;
+      font-size: 1.3rem;
+      z-index: 1001;
+    }
+
+    .navbar-brand img {
+      height: 55px;
+      margin-right: 12px;
+      object-fit: contain;
+    }
+
+    .nav-menu {
+      display: flex;
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      align-items: center;
+      height: 100%;
+    }
+
+    .nav-item {
+      position: relative;
+      height: 100%;
+      display: flex;
+      align-items: center;
+    }
+
+    .nav-link {
+      color: var(--text-light);
+      text-decoration: none;
+      padding: 0 20px;
+      font-weight: 600;
+      font-size: 16px;
+      transition: 0.3s;
+      display: flex;
+      align-items: center;
+      height: 100%;
+      cursor: pointer;
+    }
+
+    .nav-link:hover {
+      color: var(--secondary-color);
+      background-color: rgba(0, 0, 0, 0.1);
+    }
+
+    .nav-link i {
+      margin-left: 8px;
+      font-size: 12px;
+      transition: 0.3s;
+    }
+
+    .nav-btn-link {
+      background-color: var(--secondary-color);
+      color: #000 !important;
+      padding: 10px 25px !important;
+      border-radius: 30px;
+      margin-left: 15px;
+      font-weight: 700 !important;
+      transition: 0.3s;
+      height: auto !important;
+      align-self: center;
+    }
+
+    .nav-btn-link:hover {
+      background-color: #fff;
+      transform: translateY(-3px);
+    }
+
+    .dropdown-menu-custom {
+      position: absolute;
+      top: 100%;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background-color: var(--dropdown-bg);
+      min-width: 240px;
+      box-shadow: 0 8px 25px rgba(0, 0, 0, 0.7);
+      border-radius: 0 0 8px 8px;
+      border-top: 3px solid var(--secondary-color);
+      opacity: 0;
+      visibility: hidden;
+      transition: 0.3s;
+      padding: 10px 0;
+      list-style: none;
+      z-index: 999;
+    }
+
+    .nav-item:hover .dropdown-menu-custom {
+      opacity: 1;
+      visibility: visible;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    .dropdown-item-custom {
+      display: block;
+      padding: 12px 25px;
+      color: #ccc;
+      text-decoration: none;
+      font-size: 14px;
+      border-left: 3px solid transparent;
+    }
+
+    .dropdown-item-custom:hover {
+      background-color: rgba(255, 255, 255, 0.05);
+      color: var(--secondary-color);
+      border-left: 3px solid var(--secondary-color);
+      padding-left: 35px;
+    }
+
+    .hamburger {
+      display: none;
+      cursor: pointer;
+      font-size: 24px;
+      color: var(--text-light);
+      z-index: 1001;
+    }
+
+    @media (max-width: 992px) {
+      .hamburger {
+        display: block;
+      }
+
+      .nav-menu {
+        position: fixed;
+        top: 0;
+        right: -100%;
+        width: 80%;
+        max-width: 300px;
+        height: 100vh;
+        background-color: #151515;
+        flex-direction: column;
+        align-items: flex-start;
+        padding-top: 90px;
+        transition: right 0.4s ease;
+        overflow-y: auto;
+      }
+
+      .nav-menu.active {
+        right: 0;
+      }
+
+      .nav-item {
+        width: 100%;
+        height: auto;
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      .nav-link {
+        width: 100%;
+        padding: 20px;
+        justify-content: space-between;
+        border-bottom: 1px solid #222;
+      }
+
+      .dropdown-menu-custom {
+        position: static;
+        transform: none;
+        width: 100%;
+        box-shadow: none;
+        display: none;
+        opacity: 1;
+        visibility: visible;
+      }
+
+      .nav-item.dropdown-active .dropdown-menu-custom {
+        display: block;
+      }
+    }
+
+
+    .hero {
+      background-image: url("https://images.unsplash.com/photo-1600891964599-f61ba0e24092?auto=format&fit=crop&w=1600&q=80");
+      background-attachment: fixed;
+      background-size: cover;
+      background-position: center;
+      padding: 150px 20px;
+      text-align: center;
+      color: var(--text-light);
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .hero::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.65);
+    }
+
+    .hero * {
+      position: relative;
+      z-index: 2;
+    }
+
+    .hero h1 {
+      font-size: 60px;
+      color: var(--secondary-color);
+      margin-bottom: 20px;
+    }
+
+    .btn {
+      background: var(--secondary-color);
+      color: var(--primary-color);
+      padding: 12px 25px;
+      text-decoration: none;
+      border-radius: 30px;
+      font-weight: bold;
+      display: inline-block;
+      transition: 0.3s;
+      border: 2px solid var(--secondary-color);
+    }
+
+    .btn:hover {
+      background: #fff;
+    }
+
+    .section-container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 60px 20px;
+    }
+
+    .section-title {
+      text-align: center;
+      font-size: 38px;
+      color: var(--primary-color);
+      margin-bottom: 50px;
+      position: relative;
+    }
+
+    .section-title::after {
+      content: '';
+      position: absolute;
+      bottom: -10px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 100px;
+      height: 3px;
+      background: var(--secondary-color);
+    }
+
+    .recipe-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 30px;
+    }
+
+    .recipe-card {
+      background: #1a1a1a;
+      border-radius: 12px;
+      padding: 20px;
+      box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
+      transition: transform 0.3s;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .recipe-card:hover {
+      transform: translateY(-5px);
+    }
+
+    .recipe-card img {
+      width: 100%;
+      height: 200px;
+      object-fit: cover;
+      border-radius: 10px;
+      margin-bottom: 15px;
+    }
+
+    .recipe-card h3 {
+      color: var(--secondary-color);
+      margin-bottom: 10px;
+      font-size: 24px;
+    }
+
+    .recipe-card p.description {
+      color: #ccc;
+      margin-bottom: 10px;
+      font-size: 15px;
+    }
+
+    .view-details-btn {
+      background: var(--primary-color);
+      color: white;
+      border: none;
+      padding: 12px 0;
+      border-radius: 8px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.3s;
+      margin-top: 10px;
+    }
+
+    .view-details-btn:hover {
+      background: #a50d24;
+    }
+
+    .modal {
+      display: none;
+      position: fixed;
+      z-index: 2000;
+      left: 0;
+      top: 0;
+      width: 100%;
+      height: 100%;
+      overflow: auto;
+      background-color: rgba(0, 0, 0, 0.85);
+    }
+
+    .modal-content {
+      background: #222;
+      margin: 50px auto;
+      padding: 30px;
+      border-radius: 12px;
+      max-width: 800px;
+      position: relative;
+      animation: fadeIn 0.3s;
+      color: #fff;
+    }
+
+    .close-modal {
+      position: absolute;
+      top: 15px;
+      right: 20px;
+      font-size: 28px;
+      font-weight: bold;
+      color: var(--secondary-color);
+      cursor: pointer;
+    }
+
+    .modal-content img {
+      width: 100%;
+      height: 300px;
+      object-fit: cover;
+      border-radius: 10px;
+      margin-bottom: 20px;
+    }
+
+    .modal-content h3 {
+      margin-bottom: 15px;
+      color: var(--secondary-color);
+    }
+
+    .modal-content span {
+      display: block;
+      font-size: 18px;
+      font-weight: bold;
+      margin-top: 15px;
+      color: var(--secondary-color);
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0
+      }
+
+      to {
+        opacity: 1;
+      }
+    }
+
+    footer {
+      background: #1a1a1a;
+      color: #aaa;
+      text-align: center;
+      padding: 20px;
+      font-size: 14px;
+    }
+  </style>
+</head>
+
+<body>
+
+  <header>
+    <a class="navbar-brand" href="index.html">
+      <img src="./gallery/logo new.png" onerror="this.src='https://cdn-icons-png.flaticon.com/512/1046/1046774.png'"
+        alt="Vinegar Logo">
+      <span>Vinegar Food</span>
+    </a>
+
+    <div class="hamburger" id="mobile-toggle">
+      <i class="fas fa-bars"></i>
+    </div>
+
+    <ul class="nav-menu" id="nav-menu">
+      <li class="nav-item">
+        <a href="index.html" class="nav-link">Home</a>
+      </li>
+
+      <li class="nav-item dropdown-trigger">
+        <a href="#" class="nav-link">
+          Pages <i class="fas fa-chevron-down"></i>
+        </a>
+        <ul class="dropdown-menu-custom">
+          <li><a href="about .html" class="dropdown-item-custom">About Us</a></li>
+          <li><a href="gallery.html" class="dropdown-item-custom">Photo Gallery</a></li>
+          <li><a href="catering.html" class="dropdown-item-custom">Catering Services</a></li>
+          <li><a href="locations.html" class="dropdown-item-custom">Our Locations</a></li>
+          <li><a href="sitemap.html" class="dropdown-item-custom">Site Map</a></li>
+          <li><a href="feedback.html" class="dropdown-item-custom">Feedback</a></li>
+          <li><a href="recipe.html" class="dropdown-item-custom">Recipe</a></li>
+          <li><a href="awards.html" class="dropdown-item-custom">Awards</a></li>
+          <li><a href="online tablebook.html" class="dropdown-item-custom">Book Table</a></li>
+          <li><a href="faq.html" class="dropdown-item-custom">FAQ</a></li>
+        </ul>
+      </li>
+
+      <li class="nav-item dropdown-trigger">
+        <a href="meal.html" class="nav-link">
+          Meals <i class="fas fa-chevron-down"></i>
+        </a>
+        <ul class="dropdown-menu-custom">
+          <li><a href="meal.html#lunch" class="dropdown-item-custom">lunch</a></li>
+          <li><a href="meal.html#dessert" class="dropdown-item-custom">Dessert</a></li>
+          <li><a href="meal.html#beverages" class="dropdown-item-custom">Beverages</a></li>
+          <li><a href="meal.html#desi" class="dropdown-item-custom">Desi</a></li>
+        </ul>
+      </li>
+
+      <li class="nav-item">
+        <a href="contant.html" class="nav-link">Contact</a>
+      </li>
+
+      <li class="nav-item">
+        <a href="cart.html" class="nav-link">
+          <i class="fas fa-shopping-cart"></i> Cart
+          <span class="badge bg-warning text-dark ms-1 rounded-pill" id="cartCounter">0</span>
+        </a>
+      </li>
+      <li class="nav-item">
+        <a href="loginpage.html" class="nav-link">Login</a>
+      </li>
+      <li class="nav-item">
+        <a href="signin.html" class="nav-link">signin</a>
+      </li>
+
+
+      <li class="nav-item">
+        <a href="meal.html" class="nav-link nav-btn-link">Order Now</a>
+      </li>
+    </ul>
+  </header>
+
+  <section class="hero">
+    <h1>Recipe of the Month – Desi Delights</h1>
+    <p>Traditional Desi recipes with authentic flavors you can try at home!</p>
+    <a href="meal.html#desi" class="btn">Order Now</a>
+  </section>
+
+  <section class="section-container">
+    <h2 class="section-title">Featured Desi Recipes</h2>
+    <div class="recipe-grid">
+      <div class="recipe-card"><img
+          src="https://static.vecteezy.com/system/resources/thumbnails/040/703/949/small/ai-generated-royal-feast-master-the-art-of-chicken-biryani-at-home-generative-ai-photo.jpg"
+          alt="Biryani">
+        <h3>Hyderabadi Biryani</h3>
+        <p class="description">Aromatic spiced rice layered with tender chicken.</p><button class="view-details-btn"
+          data-modal="modal1">View Recipe</button>
+      </div>
+      <div class="recipe-card"><img
+          src="https://t3.ftcdn.net/jpg/06/01/41/66/360_F_601416673_Tn9dqtXuujNiavuJnNNspgcDezsStYpD.jpg"
+          alt="Butter Chicken">
+        <h3>Butter Chicken</h3>
+        <p class="description">Rich creamy tomato gravy with marinated chicken.</p><button class="view-details-btn"
+          data-modal="modal2">View Recipe</button>
+      </div>
+      <div class="recipe-card"><img
+          src="https://t3.ftcdn.net/jpg/12/31/98/88/360_F_1231988815_Xcs7XqO5Ji8DiYubPFa2NJ9IzaSIQn17.jpg" alt="Korma">
+        <h3>Chicken Korma</h3>
+        <p class="description">Tender chicken in a rich cashew-based gravy.</p><button class="view-details-btn"
+          data-modal="modal3">View Recipe</button>
+      </div>
+      <div class="recipe-card"><img
+          src="https://buykashmirisaffron.com/wp-content/uploads/2025/02/Traditional-Kashmiri-Rogan-Josh-with-Premium-Saffron.webp"
+          alt="Rogan Josh">
+        <h3>Kashmiri Rogan Josh</h3>
+        <p class="description">Slow-cooked lamb in aromatic Kashmiri spices.</p><button class="view-details-btn"
+          data-modal="modal4">View Recipe</button>
+      </div>
+      <div class="recipe-card"><img
+          src="https://vegecravings.com/wp-content/uploads/2017/04/paneer-butter-masala-recipe-step-by-step-instructions-500x375.jpg"
+          alt="Paneer">
+        <h3>Paneer Butter Masala</h3>
+        <p class="description">Soft paneer cubes in a creamy tomato-based gravy.</p><button class="view-details-btn"
+          data-modal="modal5">View Recipe</button>
+      </div>
+      <div class="recipe-card"><img
+          src="https://thumbs.dreamstime.com/b/savor-exquisite-flavor-indulge-aromatic-delight-traditional-indian-dish-chole-bhature-302393002.jpg"
+          alt="Chole">
+        <h3>Chole Bhature</h3>
+        <p class="description">Spicy chickpea curry served with deep-fried bread.</p><button class="view-details-btn"
+          data-modal="modal6">View Recipe</button>
+      </div>
+      <div class="recipe-card"><img
+          src="https://media.istockphoto.com/id/501266025/photo/seekh-kabab-5.jpg?s=612x612&w=0&k=20&c=D6JXEtB4OLF9A91nAfDYLlh507LlbmP_M9PZBoJqD9Q="
+          alt="Seekh Kebab">
+        <h3>Seekh Kebab</h3>
+        <p class="description">Minced meat skewers marinated in traditional spices.</p><button class="view-details-btn"
+          data-modal="modal7">View Recipe</button>
+      </div>
+      <div class="recipe-card"><img
+          src="https://t4.ftcdn.net/jpg/17/48/49/15/360_F_1748491539_MuftQ5RV79Yv1rbUGNsuoICiHrVoIviC.jpg"
+          alt="Gulab Jamun">
+        <h3>Gulab Jamun</h3>
+        <p class="description">Soft milk dumplings soaked in sugar syrup.</p><button class="view-details-btn"
+          data-modal="modal8">View Recipe</button>
+      </div>
+    </div>
+  </section>
+
+  <div id="modal1" class="modal">
+    <div class="modal-content"><span class="close-modal">&times;</span><img
+        src="https://static.vecteezy.com/system/resources/thumbnails/040/703/949/small/ai-generated-royal-feast-master-the-art-of-chicken-biryani-at-home-generative-ai-photo.jpg">
+      <h3>Hyderabadi Biryani</h3>
+      <ul>
+        <li>Rice, Chicken, Yogurt, Spices</li>
+      </ul>
+      <ol>
+        <li>Marinate chicken.</li>
+        <li>Layer with rice.</li>
+        <li>Dum cook.</li>
+      </ol><span>Price: Rs. 550</span>
+    </div>
+  </div>
+  <div id="modal2" class="modal">
+    <div class="modal-content"><span class="close-modal">&times;</span><img
+        src="https://t3.ftcdn.net/jpg/06/01/41/66/360_F_601416673_Tn9dqtXuujNiavuJnNNspgcDezsStYpD.jpg">
+      <h3>Butter Chicken</h3>
+      <ul>
+        <li>Chicken, Butter, Cream, Tomato</li>
+      </ul>
+      <ol>
+        <li>Cook chicken.</li>
+        <li>Make gravy.</li>
+        <li>Simmer together.</li>
+      </ol><span>Price: Rs. 600</span>
+    </div>
+  </div>
+  <div id="modal3" class="modal">
+    <div class="modal-content"><span class="close-modal">&times;</span><img
+        src="https://t3.ftcdn.net/jpg/12/31/98/88/360_F_1231988815_Xcs7XqO5Ji8DiYubPFa2NJ9IzaSIQn17.jpg">
+      <h3>Chicken Korma</h3>
+      <ul>
+        <li>Chicken, Cashew, Cream</li>
+      </ul>
+      <ol>
+        <li>Fry onions.</li>
+        <li>Add chicken and spices.</li>
+        <li>Add cream.</li>
+      </ol><span>Price: Rs. 650</span>
+    </div>
+  </div>
+  <div id="modal4" class="modal">
+    <div class="modal-content"><span class="close-modal">&times;</span><img
+        src="https://buykashmirisaffron.com/wp-content/uploads/2025/02/Traditional-Kashmiri-Rogan-Josh-with-Premium-Saffron.webp">
+      <h3>Rogan Josh</h3>
+      <ul>
+        <li>Lamb, Yogurt, Spices</li>
+      </ul>
+      <ol>
+        <li>Sear lamb.</li>
+        <li>Cook with spices slowly.</li>
+      </ol><span>Price: Rs. 1450</span>
+    </div>
+  </div>
+  <div id="modal5" class="modal">
+    <div class="modal-content"><span class="close-modal">&times;</span><img
+        src="https://vegecravings.com/wp-content/uploads/2017/04/paneer-butter-masala-recipe-step-by-step-instructions-500x375.jpg">
+      <h3>Paneer Butter Masala</h3>
+      <ul>
+        <li>Paneer, Tomato, Cream</li>
+      </ul>
+      <ol>
+        <li>Make tomato gravy.</li>
+        <li>Add paneer.</li>
+      </ol><span>Price: Rs. 500</span>
+    </div>
+  </div>
+  <div id="modal6" class="modal">
+    <div class="modal-content"><span class="close-modal">&times;</span><img
+        src="https://thumbs.dreamstime.com/b/savor-exquisite-flavor-indulge-aromatic-delight-traditional-indian-dish-chole-bhature-302393002.jpg">
+      <h3>Chole Bhature</h3>
+      <ul>
+        <li>Chickpeas, Flour</li>
+      </ul>
+      <ol>
+        <li>Cook chickpeas spicy.</li>
+        <li>Fry bhature.</li>
+      </ol><span>Price: Rs. 450</span>
+    </div>
+  </div>
+  <div id="modal7" class="modal">
+    <div class="modal-content"><span class="close-modal">&times;</span><img
+        src="https://media.istockphoto.com/id/501266025/photo/seekh-kabab-5.jpg?s=612x612&w=0&k=20&c=D6JXEtB4OLF9A91nAfDYLlh507LlbmP_M9PZBoJqD9Q=">
+      <h3>Seekh Kebab</h3>
+      <ul>
+        <li>Minced Meat, Spices</li>
+      </ul>
+      <ol>
+        <li>Mix meat with spices.</li>
+        <li>Grill on skewers.</li>
+      </ol><span>Price: Rs. 700</span>
+    </div>
+  </div>
+  <div id="modal8" class="modal">
+    <div class="modal-content"><span class="close-modal">&times;</span><img
+        src="https://t4.ftcdn.net/jpg/17/48/49/15/360_F_1748491539_MuftQ5RV79Yv1rbUGNsuoICiHrVoIviC.jpg">
+      <h3>Gulab Jamun</h3>
+      <ul>
+        <li>Khoya, Sugar Syrup</li>
+      </ul>
+      <ol>
+        <li>Fry dough balls.</li>
+        <li>Soak in syrup.</li>
+      </ol><span>Price: Rs. 300</span>
+    </div>
+  </div>
+
+  <footer>© 2025 Vinegar Food Restaurant</footer>
+
+  <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const mobileToggle = document.getElementById('mobile-toggle');
+      const navMenu = document.getElementById('nav-menu');
+      const dropdownTrigger = document.querySelector('.dropdown-trigger');
+      if (mobileToggle) mobileToggle.addEventListener('click', () => navMenu.classList.toggle('active'));
+      if (dropdownTrigger) dropdownTrigger.addEventListener('click', (e) => { if (window.innerWidth <= 992 && e.target.closest('.nav-link')) { e.preventDefault(); dropdownTrigger.classList.toggle('dropdown-active'); } });
+    });
+    $(document).ready(function () {
+      $(".view-details-btn").click(function () { $("#" + $(this).data("modal")).fadeIn(); });
+      $(".close-modal").click(function () { $(this).closest(".modal").fadeOut(); });
+      $(window).click(function (e) { if ($(e.target).hasClass("modal")) { $(".modal").fadeOut(); } });
+    });
+  </script>
+</body>
+
+</html>

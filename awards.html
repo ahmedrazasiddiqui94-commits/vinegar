@@ -1,0 +1,693 @@
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vinegar Food Awards</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&family=Roboto:wght@300;400;700&display=swap"
+        rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        :root {
+            --primary-color: #c8102e;
+            --secondary-color: #ffcc00;
+            --dark-bg: #1a1a1a;
+            --text-light: #fff;
+            --dropdown-bg: #1a1a1a;
+        }
+        header {
+            background-color: var(--primary-color);
+            padding: 0 30px;
+            height: 80px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.4);
+        }
+
+        .navbar-brand {
+            display: flex;
+            align-items: center;
+            text-decoration: none;
+            color: var(--text-light);
+            font-family: 'Poppins', sans-serif;
+            font-weight: 700;
+            font-size: 1.3rem;
+            z-index: 1001;
+        }
+
+        .navbar-brand img {
+            height: 55px;
+            margin-right: 12px;
+            border-radius: 0;
+            object-fit: contain;
+        }
+
+        .nav-menu {
+            display: flex;
+            list-style: none;
+            margin: 0;
+            padding: 0;
+            align-items: center;
+            height: 100%;
+        }
+
+        .nav-item {
+            position: relative;
+            height: 100%;
+            display: flex;
+            align-items: center;
+        }
+
+        .nav-link {
+            color: var(--text-light);
+            text-decoration: none;
+            padding: 0 20px;
+            font-weight: 600;
+            font-size: 16px;
+            transition: color 0.3s;
+            display: flex;
+            align-items: center;
+            height: 100%;
+            cursor: pointer;
+        }
+
+        .nav-link:hover {
+            color: var(--secondary-color);
+            background-color: rgba(0, 0, 0, 0.1);
+        }
+
+        .nav-link i {
+            margin-left: 8px;
+            font-size: 12px;
+            transition: transform 0.3s;
+        }
+
+        .nav-btn-link {
+            background-color: var(--secondary-color);
+            color: #000 !important;
+            padding: 10px 25px !important;
+            border-radius: 30px;
+            margin-left: 15px;
+            font-weight: 700 !important;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+            transition: all 0.3s ease;
+            height: auto !important;
+            align-self: center;
+        }
+
+        .nav-btn-link:hover {
+            background-color: #fff;
+            transform: translateY(-3px);
+            box-shadow: 0 6px 15px rgba(0, 0, 0, 0.5);
+        }
+
+        .dropdown-menu-custom {
+            position: absolute;
+            top: 100%;
+            left: 50%;
+            transform: translateX(-50%) translateY(20px);
+            background-color: var(--dropdown-bg);
+            min-width: 240px;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.7);
+            border-radius: 0 0 8px 8px;
+            border-top: 3px solid var(--secondary-color);
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease;
+            padding: 10px 0;
+            list-style: none;
+            z-index: 999;
+        }
+
+        .nav-item:hover .dropdown-menu-custom {
+            opacity: 1;
+            visibility: visible;
+            transform: translateX(-50%) translateY(0);
+        }
+
+        .nav-item:hover .nav-link i {
+            transform: rotate(180deg);
+        }
+
+        .dropdown-item-custom {
+            display: block;
+            padding: 12px 25px;
+            color: #ccc;
+            text-decoration: none;
+            font-size: 14px;
+            transition: all 0.2s;
+            border-left: 3px solid transparent;
+        }
+
+        .dropdown-item-custom:hover {
+            background-color: rgba(255, 255, 255, 0.05);
+            color: var(--secondary-color);
+            border-left: 3px solid var(--secondary-color);
+            padding-left: 35px;
+        }
+
+        .hamburger {
+            display: none;
+            cursor: pointer;
+            font-size: 24px;
+            color: var(--text-light);
+            z-index: 1001;
+        }
+
+        @media (max-width: 992px) {
+            .hamburger {
+                display: block;
+            }
+
+            .nav-menu {
+                position: fixed;
+                top: 0;
+                right: -100%;
+                width: 80%;
+                max-width: 300px;
+                height: 100vh;
+                background-color: #151515;
+                flex-direction: column;
+                align-items: flex-start;
+                padding-top: 90px;
+                transition: right 0.4s ease;
+                box-shadow: -5px 0 15px rgba(0, 0, 0, 0.7);
+                overflow-y: auto;
+            }
+
+            .nav-menu.active {
+                right: 0;
+            }
+
+            .nav-item {
+                width: 100%;
+                height: auto;
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .nav-link {
+                width: 100%;
+                padding: 20px;
+                justify-content: space-between;
+                border-bottom: 1px solid #222;
+            }
+
+            .nav-btn-link {
+                margin: 20px;
+                width: calc(100% - 40px);
+                text-align: center;
+                justify-content: center;
+                background-color: var(--secondary-color);
+            }
+
+            .dropdown-menu-custom {
+                position: static;
+                transform: none;
+                width: 100%;
+                box-shadow: none;
+                border-top: none;
+                background-color: #080101;
+                display: none;
+                opacity: 1;
+                visibility: visible;
+                padding: 0;
+            }
+
+            .nav-item.dropdown-active .dropdown-menu-custom {
+                display: block;
+            }
+
+            .nav-item.dropdown-active .nav-link i {
+                transform: rotate(180deg);
+            }
+
+            .dropdown-item-custom {
+                padding-left: 40px;
+                border-bottom: 1px solid #030000;
+            }
+        }
+
+        .hero-awards {
+            background: url('https://images.unsplash.com/photo-1600891964599-f61ba0e24092?auto=format&fit=crop&w=1600&q=80') center/cover no-repeat;
+            height: 90vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            position: relative;
+        }
+
+        .hero-awards::after {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.4);
+        }
+
+        .hero-awards h1 {
+            font-size: 60px;
+            color: var(--secondary-color);
+            font-family: 'Poppins';
+            margin: 0;
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero-awards p {
+            font-size: 22px;
+            color: #fff;
+            margin-top: 10px;
+            max-width: 700px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 60px;
+            color: var(--primary-color);
+            margin: 60px 0 40px 0;
+            font-weight: 700;
+        }
+
+        .counter-section {
+            display: flex;
+            justify-content: center;
+            gap: 50px;
+            margin-bottom: 60px;
+        }
+
+        .counter {
+            text-align: center;
+        }
+
+        .counter h3 {
+            font-size: 48px;
+            color: var(--primary-color);
+            margin: 0;
+        }
+
+        .counter p {
+            font-size: 18px;
+            color: #555;
+            margin: 5px 0 0;
+        }
+
+        .award-section {
+            padding: 60px 20px;
+        }
+
+        .award-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .award-card {
+            background: var(--card-bg);
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .award-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+        }
+
+        .award-card img {
+            width: 100%;
+            height: 220px;
+            object-fit: cover;
+        }
+
+        .award-content {
+            padding: 20px;
+        }
+
+        .award-content h3 {
+            color: var(--primary-color);
+            margin: 0 0 10px 0;
+            font-size: 22px;
+        }
+
+        .award-content p {
+            color: #555;
+            font-size: 15px;
+            margin: 0;
+        }
+
+        .award-content span {
+            color: #009933;
+            font-weight: 700;
+            display: block;
+            margin-top: 10px;
+            font-size: 14px;
+        }
+
+        .gallery-section {
+            padding: 60px 20px;
+            position: relative;
+        }
+
+        .gallery-title {
+            text-align: center;
+            font-size: 32px;
+            color: var(--primary-color);
+            margin-bottom: 30px;
+            font-weight: 700;
+        }
+
+        .gallery-wrapper {
+            display: flex;
+            align-items: center;
+        }
+
+        .gallery-slider {
+            display: flex;
+            overflow-x: auto;
+            gap: 20px;
+            padding-bottom: 10px;
+            scroll-behavior: smooth;
+        }
+
+        .gallery-slider::-webkit-scrollbar {
+            display: none;
+        }
+
+        .gallery-slider img {
+            height: 220px;
+            border-radius: 15px;
+            flex-shrink: 0;
+            transition: transform 0.3s;
+            cursor: pointer;
+        }
+
+        .gallery-slider img:hover {
+            transform: scale(1.05);
+        }
+
+        .gallery-btn {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background: rgba(0, 0, 0, 0.4);
+            border: none;
+            color: #fff;
+            font-size: 24px;
+            padding: 10px 15px;
+            cursor: pointer;
+            border-radius: 50%;
+            z-index: 2;
+        }
+
+        .gallery-btn:hover {
+            background: rgba(0, 0, 0, 0.7);
+        }
+
+        .gallery-prev {
+            left: 10px;
+        }
+
+        .gallery-next {
+            right: 10px;
+        }
+
+        .cta-section {
+            text-align: center;
+            padding: 80px 20px;
+            background: var(--primary-color);
+        }
+
+        .cta-section h2 {
+            font-size: 32px;
+            margin-bottom: 25px;
+            color: #fff;
+        }
+
+        .cta-section .btn {
+            background: var(--secondary-color);
+            color: #000;
+            padding: 12px 25px;
+            border-radius: 30px;
+            font-weight: 700;
+            text-decoration: none;
+        }
+
+        .cta-section .btn:hover {
+            background: #fff;
+        }
+
+        footer {
+            background: #090909;
+            color: #abaaaa;
+            text-align: center;
+            padding: 20px 20px;
+            font-size: 14px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <a class="navbar-brand" href="index.html">
+            <img src="./gallery/logo new.png"
+                onerror="this.src='https://cdn-icons-png.flaticon.com/512/1046/1046774.png'" alt="Vinegar Logo">
+            <span>Vinegar Food</span>
+        </a>
+
+        <div class="hamburger" id="mobile-toggle">
+            <i class="fas fa-bars"></i>
+        </div>
+
+        <ul class="nav-menu" id="nav-menu">
+            <li class="nav-item">
+                <a href="index.html" class="nav-link">Home</a>
+            </li>
+
+            <li class="nav-item dropdown-trigger">
+                <a href="#" class="nav-link">
+                    Pages <i class="fas fa-chevron-down"></i>
+                </a>
+                <ul class="dropdown-menu-custom">
+                    <li><a href="about .html" class="dropdown-item-custom">About Us</a></li>
+                    <li><a href="gallery.html" class="dropdown-item-custom">Photo Gallery</a></li>
+                    <li><a href="catering.html" class="dropdown-item-custom">Catering Services</a></li>
+                    <li><a href="locations.html" class="dropdown-item-custom">Our Locations</a></li>
+                    <li><a href="sitemap.html" class="dropdown-item-custom">Site Map</a></li>
+                    <li><a href="feedback.html" class="dropdown-item-custom">Feedback</a></li>
+                    <li><a href="recipe.html" class="dropdown-item-custom">Recipe</a></li>
+                    <li><a href="awards.html" class="dropdown-item-custom">Awards</a></li>
+                    <li><a href="online tablebook.html" class="dropdown-item-custom">Book Table</a></li>
+                    <li><a href="faq.html" class="dropdown-item-custom">FAQ</a></li>
+                </ul>
+            </li>
+
+            <li class="nav-item dropdown-trigger">
+                <a href="meal.html" class="nav-link">
+                    Meals <i class="fas fa-chevron-down"></i>
+                </a>
+                <ul class="dropdown-menu-custom">
+                    <li><a href="meal.html#lunch" class="dropdown-item-custom">lunch</a></li>
+                    <li><a href="meal.html#dessert" class="dropdown-item-custom">Dessert</a></li>
+                    <li><a href="meal.html#beverages" class="dropdown-item-custom">Beverages</a></li>
+                    <li><a href="meal.html#desi" class="dropdown-item-custom">Desi</a></li>
+                </ul>
+            </li>
+
+            <li class="nav-item">
+                <a href="contant.html" class="nav-link">Contact</a>
+            </li>
+
+            <li class="nav-item">
+                <a href="cart.html" class="nav-link">
+                    <i class="fas fa-shopping-cart"></i> Cart
+                    <span class="badge bg-warning text-dark ms-1 rounded-pill" id="cartCounter">0</span>
+                </a>
+            </li>
+            <li class="nav-item">
+                <a href="loginpage.html" class="nav-link">Login</a>
+            </li>
+            <li class="nav-item">
+                <a href="signin.html" class="nav-link">signin</a>
+            </li>
+
+
+            <li class="nav-item">
+                <a href="meal.html" class="nav-link nav-btn-link">Order Now</a>
+            </li>
+        </ul>
+    </header>
+
+    <section class="hero-awards">
+        <h1 style="font-weight: 850;">Our Awards</h1>
+        <p>Celebrating Vinegar Food's culinary excellence and achievements across the years.</p>
+    </section><br><br><br>
+
+    <section class="counter-section">
+        <div class="counter">
+            <h3 id="awardCount">0</h3>
+            <p>Awards Won</p>
+        </div>
+        <div class="counter">
+            <h3 id="customerCount">0</h3>
+            <p>Happy Customers</p>
+        </div>
+        <div class="counter">
+            <h3 id="yearsCount">0</h3>
+            <p>Years of Excellence</p>
+        </div>
+    </section>
+
+    <section class="award-section">
+        <h2 class="section-title">Recent Awards</h2>
+        <div class="award-grid">
+            <div class="award-card"><img src="https://i.pinimg.com/736x/60/80/91/608091dc5dc3d6079348a6ee8d47c3ab.jpg">
+                <div class="award-content">
+                    <h3>Best Restaurant 2023</h3>
+                    <p>Outstanding culinary excellence.</p><span>Vinegar Awards</span>
+                </div>
+            </div>
+            <div class="award-card"><img src="https://i.pinimg.com/736x/24/73/21/247321f5a6dc1f05ffc121906f6b3c98.jpg">
+                <div class="award-content">
+                    <h3>Top Chef 2022</h3>
+                    <p>Innovative and delicious dishes.</p><span>Vinegar Awards</span>
+                </div>
+            </div>
+            <div class="award-card"><img src="https://i.pinimg.com/736x/89/3e/c6/893ec6e6601e71306256ea146dbe1138.jpg">
+                <div class="award-content">
+                    <h3>Customer Favorite 2021</h3>
+                    <p>Voted top choice by customers.</p><span>Vinegar Awards</span>
+                </div>
+            </div>
+            <div class="award-card"><img src="https://i.pinimg.com/1200x/d9/91/e2/d991e2bd59476466d920628c11900d75.jpg">
+                <div class="award-content">
+                    <h3>Excellence in Service 2020</h3>
+                    <p>Exceptional hospitality standards.</p><span>Vinegar Awards</span>
+                </div>
+            </div>
+            <div class="award-card"><img src="https://i.pinimg.com/736x/c5/fa/29/c5fa291b10f215f41f24cf32f37add21.jpg">
+                <div class="award-content">
+                    <h3>Innovative Cuisine 2019</h3>
+                    <p>Creative and unique dishes introduced.</p><span>Vinegar Awards</span>
+                </div>
+            </div>
+            <div class="award-card"><img src="https://i.pinimg.com/736x/e1/2c/b5/e12cb5bf6722cc47bfcf54562f777160.jpg">
+                <div class="award-content">
+                    <h3>Best Ambience 2018</h3>
+                    <p>Recognized for inviting atmosphere.</p><span>Vinegar Awards</span>
+                </div>
+            </div>
+            <div class="award-card"><img src="https://i.pinimg.com/736x/d4/c4/c8/d4c4c8af29a5336c2a8aa61d65338ce0.jpg">
+                <div class="award-content">
+                    <h3>Excellence in Dessert 2017</h3>
+                    <p>Outstanding desserts creation.</p><span>Vinegar Awards</span>
+                </div>
+            </div>
+            <div class="award-card"><img src="https://i.pinimg.com/1200x/9d/e5/8b/9de58b651ad6b9dc6249f7208e922e42.jpg">
+                <div class="award-content">
+                    <h3>Chef Innovation 2016</h3>
+                    <p>Innovation in culinary techniques.</p><span>Vinegar Awards</span>
+                </div>
+            </div>
+            <div class="award-card"><img src="https://i.pinimg.com/736x/b7/f9/16/b7f91642b98431367cb4c0b40552ae46.jpg">
+                <div class="award-content">
+                    <h3>Customer Choice 2015</h3>
+                    <p>Highly voted by patrons.</p><span>Vinegar Awards</span>
+                </div>
+            </div>
+            <div class="award-card"><img src="https://i.pinimg.com/1200x/2a/9d/d6/2a9dd64ffbc7f28b4894442a7f19c049.jpg">
+                <div class="award-content">
+                    <h3>Best Decor 2014</h3>
+                    <p>Interior recognized as outstanding.</p><span>Vinegar Awards</span>
+                </div>
+            </div>
+            <div class="award-card"><img src="https://i.pinimg.com/736x/80/00/d1/8000d14080bbae96fe57f8eb75527fa7.jpg">
+                <div class="award-content">
+                    <h3>Top Culinary Team 2013</h3>
+                    <p>Team awarded for excellence.</p><span>Vinegar Awards</span>
+                </div>
+            </div>
+            <div class="award-card"><img src="https://i.pinimg.com/736x/47/33/32/473332fd7a08078e7545b49be690553d.jpg">
+                <div class="award-content">
+                    <h3>Lifetime Achievement 2012</h3>
+                    <p>Honoring long-term excellence.</p><span>Vinegar Awards</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="gallery-section">
+        <h2 class="gallery-title">Gallery</h2>
+        <div class="gallery-wrapper">
+            <button class="gallery-btn gallery-prev"><i class="fas fa-chevron-left"></i></button>
+            <div class="gallery-slider">
+                <img src="https://i.pinimg.com/1200x/e0/dd/c0/e0ddc0615de172b35cc1d5b838772c4e.jpg" alt="">
+                <img src="https://i.pinimg.com/1200x/8a/56/32/8a56328ebca78d438efe1a8ce466fc6b.jpg" alt="">
+                <img src="https://i.pinimg.com/736x/e3/80/16/e3801693808a0d13580dea4c934980f2.jpg" alt="">
+                <img src="https://i.pinimg.com/1200x/b5/f6/1c/b5f61cafee9f2bad1302949adb7af66f.jpg" alt="">
+                <img src="https://i.pinimg.com/736x/74/58/a1/7458a174ba04fd5cdb817c8236815fd8.jpg" alt="">
+                <img src="https://i.pinimg.com/1200x/e5/0c/2a/e50c2a3e83fad00c8144671c6fcdeca2.jpg" alt="">
+                <img src="https://i.pinimg.com/1200x/8d/6f/37/8d6f3766ce5f7a3653471b22c95347bb.jpg" alt="">
+                <img src="https://i.pinimg.com/1200x/18/81/78/1881780089b1b78192277740618e3c51.jpg" alt="">
+                <img src="https://i.pinimg.com/1200x/9a/97/ce/9a97ce6a4cb1e8dc37d7f78ad67715a6.jpg" alt="">
+                <img src="https://i.pinimg.com/1200x/3c/a9/9a/3ca99a55d718100b7dc154093d704410.jpg" alt="">
+                <img src="https://i.pinimg.com/1200x/f5/fa/67/f5fa677cbc0190cea0a7a8f46551c789.jpg" alt="">
+                <img src="https://i.pinimg.com/1200x/24/1f/40/241f40cdb81ee38b3d1e87a593c5ace7.jpg" alt="">
+                <img src="https://i.pinimg.com/736x/d3/da/4a/d3da4ab206093cff167a4f413bacb8fa.jpg" alt="">
+                <img src="https://i.pinimg.com/1200x/76/47/f7/7647f746ae62ff7d0b1dbd4e6a32c6cd.jpg" alt="">
+                <img src="https://i.pinimg.com/1200x/46/4c/d7/464cd7b759efa52eb7c1305caed09dcd.jpg" alt="">
+                <img src="https://i.pinimg.com/1200x/61/78/99/617899f6895146944a4d10489c1abb1a.jpg" alt="">
+                <img src="https://i.pinimg.com/736x/1c/1c/51/1c1c51daef7442a8dd05bfe82037cdf5.jpg" alt="">
+                <img src="https://i.pinimg.com/736x/03/2f/6c/032f6c3314ca36a15c8d2eb589935a40.jpg" alt="">
+            </div>
+            <button class="gallery-btn gallery-next"><i class="fas fa-chevron-right"></i></button>
+        </div>
+    </section>
+
+    <section class="cta-section">
+        <h2>Experience Our Award-Winning Cuisine Today!</h2>
+        <a href="meal.html" class="btn">Order Now</a>
+    </section>
+
+    <footer>
+        © 2025 Vinegar Food Restaurant — The Taste You Deserve | JADONS Ltd.
+    </footer>
+    <script>
+        function animateCounter(id, target) {
+            let count = 0;
+            let step = Math.ceil(target / 100);
+            let interval = setInterval(() => {
+                count += step;
+                if (count >= target) { count = target; clearInterval(interval); }
+                document.getElementById(id).innerText = count;
+            }, 20);
+        }
+        animateCounter('awardCount', 25);
+        animateCounter('customerCount', 1200);
+        animateCounter('yearsCount', 10);
+        const gallery = document.querySelector('.gallery-slider');
+        document.querySelector('.gallery-next').addEventListener('click', () => { gallery.scrollBy({ left: 300, behavior: 'smooth' }); });
+        document.querySelector('.gallery-prev').addEventListener('click', () => { gallery.scrollBy({ left: -300, behavior: 'smooth' }); });
+    </script>
+
+</body>
+
+</html>

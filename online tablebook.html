@@ -1,0 +1,939 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Premium Table Reservation | Vinegar Food</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&family=Roboto:wght@300;400;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <style>
+      
+        :root {
+            --primary-color: #c8102e;
+            
+            --secondary-color: #ffcc00;
+            
+            --dark-bg: #111;
+            --text-light: #fff;
+            --dropdown-bg: #1a1a1a;
+            --bg-color: #f4f7f6;
+            --card-bg: #ffffff;
+            --success: #27ae60;
+        }
+
+        body {
+            margin: 0;
+            font-family: "Roboto", sans-serif;
+            background: var(--bg-color);
+            color: #333;
+            overflow-x: hidden;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+
+        h1,
+        h2,
+        h3,
+        h4 {
+            font-family: 'Poppins', sans-serif;
+            font-weight: 700;
+        }
+
+        header {
+            background-color: var(--primary-color);
+            padding: 0 30px;
+            height: 80px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.4);
+        }
+
+        .navbar-brand {
+            display: flex;
+            align-items: center;
+            text-decoration: none;
+            color: var(--text-light);
+            font-family: 'Poppins', sans-serif;
+            font-weight: 700;
+            font-size: 1.3rem;
+            z-index: 1001;
+        }
+
+        .navbar-brand img {
+            height: 55px;
+            margin-right: 12px;
+            object-fit: contain;
+        }
+
+        .nav-menu {
+            display: flex;
+            list-style: none;
+            margin: 0;
+            padding: 0;
+            align-items: center;
+            height: 100%;
+        }
+
+        .nav-item {
+            position: relative;
+            height: 100%;
+            display: flex;
+            align-items: center;
+        }
+
+        .nav-link {
+            color: var(--text-light);
+            text-decoration: none;
+            padding: 0 20px;
+            font-weight: 600;
+            font-size: 16px;
+            transition: color 0.3s;
+            display: flex;
+            align-items: center;
+            height: 100%;
+            cursor: pointer;
+        }
+
+        .nav-link:hover {
+            color: var(--secondary-color);
+            background-color: rgba(0, 0, 0, 0.1);
+        }
+
+        .nav-link i {
+            margin-left: 8px;
+            font-size: 12px;
+            transition: transform 0.3s;
+        }
+
+        .nav-btn-link {
+            background-color: var(--secondary-color);
+            color: #000 !important;
+            padding: 10px 25px !important;
+            border-radius: 30px;
+            margin-left: 15px;
+            font-weight: 700 !important;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+            transition: all 0.3s ease;
+            height: auto !important;
+            align-self: center;
+        }
+
+        .nav-btn-link:hover {
+            background-color: #fff;
+            transform: translateY(-3px);
+            box-shadow: 0 6px 15px rgba(0, 0, 0, 0.5);
+        }
+
+      
+        .dropdown-menu-custom {
+            position: absolute;
+            top: 100%;
+            left: 50%;
+            transform: translateX(-50%) translateY(20px);
+            background-color: var(--dropdown-bg);
+            min-width: 240px;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.7);
+            border-radius: 0 0 8px 8px;
+            border-top: 3px solid var(--secondary-color);
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease;
+            padding: 10px 0;
+            list-style: none;
+            z-index: 999;
+        }
+
+        .nav-item:hover .dropdown-menu-custom {
+            opacity: 1;
+            visibility: visible;
+            transform: translateX(-50%) translateY(0);
+        }
+
+        .dropdown-item-custom {
+            display: block;
+            padding: 12px 25px;
+            color: #ccc;
+            text-decoration: none;
+            font-size: 14px;
+            transition: all 0.2s;
+            border-left: 3px solid transparent;
+        }
+
+        .dropdown-item-custom:hover {
+            background-color: rgba(255, 255, 255, 0.05);
+            color: var(--secondary-color);
+            border-left: 3px solid var(--secondary-color);
+            padding-left: 35px;
+        }
+
+        .hamburger {
+            display: none;
+            cursor: pointer;
+            font-size: 24px;
+            color: var(--text-light);
+            z-index: 1001;
+        }
+
+        @media (max-width: 992px) {
+            .hamburger {
+                display: block;
+            }
+
+            .nav-menu {
+                position: fixed;
+                top: 0;
+                right: -100%;
+                width: 80%;
+                max-width: 300px;
+                height: 100vh;
+                background-color: #151515;
+                flex-direction: column;
+                align-items: flex-start;
+                padding-top: 90px;
+                transition: right 0.4s ease;
+                box-shadow: -5px 0 15px rgba(0, 0, 0, 0.7);
+                overflow-y: auto;
+            }
+
+            .nav-menu.active {
+                right: 0;
+            }
+
+            .nav-item {
+                width: 100%;
+                height: auto;
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .nav-link {
+                width: 100%;
+                padding: 20px;
+                justify-content: space-between;
+                border-bottom: 1px solid #222;
+            }
+
+            .nav-btn-link {
+                margin: 20px;
+                width: calc(100% - 40px);
+                text-align: center;
+                justify-content: center;
+                background-color: var(--secondary-color);
+            }
+
+            .dropdown-menu-custom {
+                position: static;
+                transform: none;
+                width: 100%;
+                box-shadow: none;
+                border-top: none;
+                background-color: #0f0f0f;
+                display: none;
+                opacity: 1;
+                visibility: visible;
+                padding: 0;
+            }
+
+            .nav-item.dropdown-active .dropdown-menu-custom {
+                display: block;
+            }
+        }
+
+      
+        .booking-section {
+            flex: 1;
+      
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 60px 20px;
+            background-image: url('https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=1600&q=80');
+            background-size: cover;
+            background-position: center;
+            position: relative;
+        }
+
+        .booking-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.6);
+            z-index: 1;
+        }
+
+        .wrapper {
+            width: 100%;
+            max-width: 550px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .container-booking {
+            background: var(--card-bg);
+            border-radius: 20px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+            padding: 30px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        h2.form-title {
+            color: var(--primary-color);
+            font-weight: 600;
+            margin: 0 0 20px 0;
+            text-align: center;
+            font-size: 24px;
+        }
+
+        .progress-container {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 30px;
+            position: relative;
+        }
+
+        .progress-container::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: #eee;
+            z-index: 1;
+            transform: translateY(-50%);
+        }
+
+        .step-indicator {
+            width: 30px;
+            height: 30px;
+            background: #eee;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 12px;
+            color: #aaa;
+            font-weight: bold;
+            z-index: 2;
+            border: 3px solid #fff;
+            transition: 0.3s;
+        }
+
+        .step-indicator.active {
+            background: var(--primary-color);
+            color: #fff;
+            box-shadow: 0 0 0 3px rgba(200, 16, 46, 0.2);
+        }
+
+        .step-indicator.completed {
+            background: var(--success);
+            color: #fff;
+        }
+
+       
+        .tabs {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 20px;
+            overflow-x: auto;
+            padding-bottom: 5px;
+        }
+
+        .tabs::-webkit-scrollbar {
+            height: 0px;
+        }
+
+        .tabs button {
+            flex: 1;
+            white-space: nowrap;
+            padding: 10px 15px;
+            background: #f8f9fa;
+            border: 1px solid #eee;
+            border-radius: 20px;
+            color: #777;
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .tabs button.active {
+            background: var(--primary-color);
+            color: #fff;
+            border-color: var(--primary-color);
+            box-shadow: 0 4px 10px rgba(200, 16, 46, 0.3);
+        }
+
+      
+        .tables-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .table-seat {
+            aspect-ratio: 1;
+            border: 2px solid #e0e0e0;
+            border-radius: 50%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: 0.3s;
+            position: relative;
+            background: #fff;
+        }
+
+        .table-seat i {
+            font-size: 14px;
+            margin-bottom: 2px;
+            color: #ccc;
+        }
+
+        .table-seat span {
+            font-weight: bold;
+            color: #555;
+            font-size: 14px;
+        }
+
+        .table-seat:hover {
+            border-color: var(--secondary-color);
+            background: #fffdf0;
+            transform: scale(1.05);
+        }
+
+        .table-seat.selected {
+            background: var(--primary-color);
+            border-color: var(--primary-color);
+            box-shadow: 0 5px 15px rgba(200, 16, 46, 0.3);
+        }
+
+        .table-seat.selected span,
+        .table-seat.selected i {
+            color: #fff;
+        }
+
+        .table-seat.occupied {
+            background: #eee;
+            border-color: #ddd;
+            cursor: not-allowed;
+            opacity: 0.6;
+        }
+
+        .table-seat.occupied:hover {
+            transform: none;
+        }
+
+        .legend {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            font-size: 12px;
+            color: #666;
+            margin-bottom: 20px;
+        }
+
+        .dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            display: inline-block;
+            margin-right: 5px;
+        }
+
+        .dot.av {
+            border: 2px solid #ccc;
+        }
+
+        .dot.sel {
+            background: var(--primary-color);
+        }
+
+        .dot.occ {
+            background: #eee;
+        }
+
+   
+        .input-group {
+            margin-bottom: 15px;
+            text-align: left;
+        }
+
+        .input-group label {
+            display: block;
+            font-size: 12px;
+            font-weight: 600;
+            color: #777;
+            margin-bottom: 5px;
+        }
+
+        input,
+        select,
+        textarea {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            font-size: 14px;
+            transition: 0.3s;
+            background: #fafafa;
+        }
+
+        input:focus,
+        select:focus,
+        textarea:focus {
+            border-color: var(--primary-color);
+            background: #fff;
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(200, 16, 46, 0.1);
+        }
+
+        textarea {
+            resize: none;
+            height: 80px;
+        }
+
+        .receipt {
+            background: #f9f9f9;
+            padding: 20px;
+            border-radius: 10px;
+            border: 1px dashed #ccc;
+            margin-bottom: 20px;
+        }
+
+        .receipt-row {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 8px;
+            font-size: 14px;
+            color: #555;
+        }
+
+        .receipt-row strong {
+            color: #333;
+        }
+
+        .receipt-total {
+            border-top: 2px solid #ddd;
+            padding-top: 10px;
+            margin-top: 10px;
+            display: flex;
+            justify-content: space-between;
+            font-weight: bold;
+            font-size: 18px;
+            color: var(--primary-color);
+        }
+
+        .btn-action {
+            width: 100%;
+            padding: 14px;
+            border: none;
+            background: var(--primary-color);
+            color: #fff;
+            font-size: 16px;
+            font-weight: 600;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .btn-action:hover {
+            background: #a50d24;
+            transform: translateY(-2px);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: #777;
+            border: 1px solid #ddd;
+            margin-top: 10px;
+        }
+
+        .btn-secondary:hover {
+            background: #f0f0f0;
+            color: #333;
+            transform: none;
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        .fade-in {
+            animation: fadeIn 0.4s ease-in-out;
+        }
+
+        .error-msg {
+            color: var(--primary-color);
+            font-size: 12px;
+            margin-top: 4px;
+            display: none;
+            text-align: left;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        
+        footer {
+            background: var(--dark-bg);
+            color: #aaa;
+            text-align: center;
+            padding: 20px;
+            font-size: 14px;
+            border-top: 1px solid #333;
+            margin-top: auto;
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <a class="navbar-brand" href="index.html">
+            <img src="./gallery/logo new.png" onerror="this.src='https://cdn-icons-png.flaticon.com/512/1046/1046774.png'" alt="Vinegar Logo"> 
+            <span>Vinegar Food</span>
+        </a>
+
+        <div class="hamburger" id="mobile-toggle">
+            <i class="fas fa-bars"></i>
+        </div>
+        
+        <ul class="nav-menu" id="nav-menu">
+            <li class="nav-item">
+                <a href="index.html" class="nav-link">Home</a>
+            </li>
+
+            <li class="nav-item dropdown-trigger">
+                <a href="#" class="nav-link">
+                    Pages <i class="fas fa-chevron-down"></i>
+                </a>
+                <ul class="dropdown-menu-custom">
+                    <li><a href="about .html" class="dropdown-item-custom">About Us</a></li>
+                    <li><a href="gallery.html" class="dropdown-item-custom">Photo Gallery</a></li>
+                    <li><a href="catering.html" class="dropdown-item-custom">Catering Services</a></li>
+                    <li><a href="locations.html" class="dropdown-item-custom">Our Locations</a></li>
+                    <li><a href="sitemap.html" class="dropdown-item-custom">Site Map</a></li>
+                    <li><a href="feedback.html" class="dropdown-item-custom">Feedback</a></li>
+                    <li><a href="recipe.html" class="dropdown-item-custom">Recipe</a></li>
+                    <li><a href="awards.html" class="dropdown-item-custom">Awards</a></li>
+                    <li><a href="online tablebook.html" class="dropdown-item-custom">Book Table</a></li>
+                    <li><a href="faq.html" class="dropdown-item-custom">FAQ</a></li>
+                </ul>
+            </li>
+
+            <li class="nav-item dropdown-trigger">
+                <a href="meal.html" class="nav-link">
+                    Meals <i class="fas fa-chevron-down"></i>
+                </a>
+                <ul class="dropdown-menu-custom">
+                    <li><a href="meal.html#lunch" class="dropdown-item-custom">lunch</a></li>
+                    <li><a href="meal.html#dessert" class="dropdown-item-custom">Dessert</a></li>
+                    <li><a href="meal.html#beverages" class="dropdown-item-custom">Beverages</a></li>
+                    <li><a href="meal.html#desi" class="dropdown-item-custom">Desi</a></li>
+                </ul>
+            </li>
+
+            <li class="nav-item">
+                <a href="contant.html" class="nav-link">Contact</a>
+            </li>
+
+            <li class="nav-item">
+                <a href="cart.html" class="nav-link">
+                    <i class="fas fa-shopping-cart"></i> Cart 
+                    <span class="badge bg-warning text-dark ms-1 rounded-pill" id="cartCounter">0</span>
+                </a>
+            </li>
+            <li class="nav-item">
+                <a href="loginpage.html" class="nav-link">Login</a>
+            </li>
+            <li class="nav-item">
+                <a href="signin.html" class="nav-link">signin</a>
+            </li>
+
+            
+            <li class="nav-item">
+                <a href="meal.html" class="nav-link nav-btn-link">Order Now</a>
+            </li>
+        </ul>
+    </header>
+
+    <section class="booking-section">
+        <div class="wrapper">
+            <div class="container-booking">
+
+                <div class="progress-container">
+                    <div class="step-indicator active" id="stepIcon1">1</div>
+                    <div class="step-indicator" id="stepIcon2">2</div>
+                    <div class="step-indicator" id="stepIcon3">3</div>
+                </div>
+
+                <div id="step1" class="fade-in">
+                    <h2 class="form-title">Select Your Table</h2>
+                    <div class="tabs">
+                        <button class="active" onclick="changeFloor('Ground Floor', this)">Ground</button>
+                        <button onclick="changeFloor('1st Floor', this)">1st Floor</button>
+                        <button onclick="changeFloor('2nd Floor', this)">2nd Floor</button>
+                        <button onclick="changeFloor('Rooftop', this)">Rooftop</button>
+                    </div>
+                    <div class="tables-grid" id="tablesGrid"></div>
+                    <div class="legend">
+                        <span><span class="dot av"></span> Available</span>
+                        <span><span class="dot sel"></span> Selected</span>
+                        <span><span class="dot occ"></span> Occupied</span>
+                    </div>
+                    <div class="error-msg" id="tableError"><i class="fas fa-exclamation-circle"></i> Please select a
+                        table to proceed.</div>
+                    <button class="btn-action" onclick="goToStep2()">Next Step <i
+                            class="fas fa-arrow-right"></i></button>
+                </div>
+
+                <div id="step2" class="hidden fade-in">
+                    <h2 class="form-title">Reservation Details</h2>
+                    <div class="input-group"><label>Full Name</label><input type="text" id="fullName"
+                            placeholder="e.g. Ali Khan"></div>
+                    <div class="input-group"><label>Phone Number</label><input type="tel" id="phoneNumber"
+                            placeholder="03XX-XXXXXXX"></div>
+                    <div class="input-group">
+                        <div style="display: flex; gap: 10px;">
+                            <div style="flex:1;"><label>Date</label><input type="date" id="dateInput"></div>
+                            <div style="flex:1;"><label>Time</label><input type="time" id="timeInput"></div>
+                        </div>
+                    </div>
+                    <div class="input-group">
+                        <label>Guests</label>
+                        <select id="guestCount">
+                            <option value="" disabled selected>Select Guests</option>
+                            <option value="1">1 Person (PKR 2,800 Fee)</option>
+                            <option value="2">2 People (PKR 5,600 Fee)</option>
+                            <option value="3">3 People (PKR 8,400 Fee)</option>
+                            <option value="4">4 People (PKR 11,200 Fee)</option>
+                            <option value="5">5+ Group (PKR 14,000 Fee)</option>
+                        </select>
+                        <small style="color:#888; font-size:11px;">*Reservation fee is adjusted in final bill.</small>
+                    </div>
+                    <div class="input-group"><label>Special Requests</label><textarea id="notes"
+                            placeholder="Birthday decor, etc."></textarea></div>
+                    <div class="error-msg" id="formError"><i class="fas fa-exclamation-circle"></i> Please fill all
+                        required fields.</div>
+                    <button class="btn-action" onclick="goToStep3()">Review Summary</button>
+                    <button class="btn-action btn-secondary" onclick="goBack(1)">Back</button>
+                </div>
+
+                <div id="step3" class="hidden fade-in">
+                    <h2 class="form-title">Order Summary</h2>
+                    <div class="receipt">
+                        <div class="receipt-row"><strong>Guest:</strong> <span id="sumName"></span></div>
+                        <div class="receipt-row"><strong>Table:</strong> <span id="sumTable"
+                                style="color:var(--primary-color); font-weight:bold;"></span></div>
+                        <div class="receipt-row"><strong>Date:</strong> <span id="sumDate"></span> at <span
+                                id="sumTime"></span></div>
+                        <hr style="border: 0; border-top: 1px solid #eee; margin: 10px 0;">
+                        <div class="receipt-row"><span>Reservation Fee</span> <span id="sumFee"></span></div>
+                        <div class="receipt-row"><span>Service Tax (10%)</span> <span id="sumTax"></span></div>
+                        <div class="receipt-total"><span>Total To Pay</span><span id="sumTotal"></span></div>
+                    </div>
+                    <button class="btn-action" id="payBtn" onclick="finalizeBooking()"><i class="fas fa-lock"></i>
+                        Confirm & Pay</button>
+                    <button class="btn-action btn-secondary" onclick="goBack(2)">Edit Details</button>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        © 2025 Vinegar Food Restaurant — The Taste You Deserve | JADONS Ltd.
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+
+    <script>
+      
+        document.addEventListener('DOMContentLoaded', () => {
+            const mobileToggle = document.getElementById('mobile-toggle');
+            const navMenu = document.getElementById('nav-menu');
+            const dropdownTrigger = document.querySelector('.dropdown-trigger');
+
+            if (mobileToggle) {
+                mobileToggle.addEventListener('click', () => {
+                    navMenu.classList.toggle('active');
+                    const icon = mobileToggle.querySelector('i');
+                    if (navMenu.classList.contains('active')) {
+                        icon.classList.remove('fa-bars');
+                        icon.classList.add('fa-times');
+                    } else {
+                        icon.classList.remove('fa-times');
+                        icon.classList.add('fa-bars');
+                    }
+                });
+            }
+
+            if (dropdownTrigger) {
+                dropdownTrigger.addEventListener('click', (e) => {
+                    if (window.innerWidth <= 992) {
+                        if (e.target.closest('.nav-link')) {
+                            e.preventDefault();
+                            dropdownTrigger.classList.toggle('dropdown-active');
+                        }
+                    }
+                });
+            }
+        });
+
+        
+        const tableRanges = { "Ground Floor": [1, 6], "1st Floor": [7, 12], "2nd Floor": [13, 18], "Rooftop": [19, 24] };
+      
+        const FEE_PER_PERSON = 2800; 
+
+        let selectedTable = null;
+        let selectedFloor = "Ground Floor";
+
+        window.onload = () => {
+            generateTables("Ground Floor");
+            const today = new Date().toISOString().split('T')[0];
+            const dateInput = document.getElementById('dateInput');
+            if (dateInput) dateInput.setAttribute('min', today);
+        };
+
+        function generateTables(floor) {
+            selectedFloor = floor;
+            const grid = document.getElementById('tablesGrid');
+            grid.innerHTML = '';
+            const [start, end] = tableRanges[floor];
+            for (let i = start; i <= end; i++) {
+                const div = document.createElement('div');
+                div.className = 'table-seat';
+                if (Math.random() < 0.2) {
+                    div.classList.add('occupied'); div.innerHTML = `<i class="fas fa-ban"></i><span>${i}</span>`;
+                } else {
+                    div.innerHTML = `<i class="fas fa-utensils"></i><span>${i}</span>`;
+                    div.onclick = () => selectTable(div, i);
+                }
+                if (selectedTable === i) div.classList.add('selected');
+                grid.appendChild(div);
+            }
+        }
+
+        function changeFloor(floor, btn) {
+            document.querySelectorAll('.tabs button').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            generateTables(floor);
+        }
+
+        function selectTable(element, number) {
+            document.querySelectorAll('.table-seat').forEach(t => t.classList.remove('selected'));
+            element.classList.add('selected');
+            selectedTable = number;
+            document.getElementById('tableError').style.display = 'none';
+        }
+
+        function goToStep2() {
+            if (!selectedTable) { document.getElementById('tableError').style.display = 'block'; return; }
+            switchStep(1, 2);
+        }
+
+        function goToStep3() {
+            const name = document.getElementById('fullName').value.trim();
+            const phone = document.getElementById('phoneNumber').value.trim();
+            const date = document.getElementById('dateInput').value;
+            const time = document.getElementById('timeInput').value;
+            const guests = document.getElementById('guestCount').value;
+
+            if (!name || !phone || !date || !time || !guests) { document.getElementById('formError').style.display = 'block'; return; }
+            document.getElementById('formError').style.display = 'none';
+
+            const fee = guests * FEE_PER_PERSON;
+            const tax = fee * 0.10;
+            const total = fee + tax;
+
+            document.getElementById('sumName').innerText = name;
+            document.getElementById('sumTable').innerText = `#${selectedTable} (${selectedFloor})`;
+            document.getElementById('sumDate').innerText = date;
+            document.getElementById('sumTime').innerText = time;
+            
+          
+            document.getElementById('sumFee').innerText = `PKR ${fee.toLocaleString()}`;
+            document.getElementById('sumTax').innerText = `PKR ${tax.toLocaleString()}`;
+            document.getElementById('sumTotal').innerText = `PKR ${total.toLocaleString()}`;
+
+            switchStep(2, 3);
+        }
+
+        function goBack(currentStep) { switchStep(currentStep + 1, currentStep); }
+
+        function switchStep(from, to) {
+            document.getElementById(`step${from}`).classList.add('hidden');
+            document.getElementById(`step${to}`).classList.remove('hidden');
+            const indicators = document.querySelectorAll('.step-indicator');
+            indicators.forEach((ind, index) => {
+                if (index + 1 < to) { ind.classList.add('completed'); ind.classList.remove('active'); ind.innerHTML = '<i class="fas fa-check"></i>'; }
+                else if (index + 1 === to) { ind.classList.add('active'); ind.classList.remove('completed'); ind.innerHTML = to; }
+                else { ind.classList.remove('active', 'completed'); ind.innerHTML = index + 1; }
+            });
+        }
+
+        function finalizeBooking() {
+            const btn = document.getElementById('payBtn');
+            btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Processing...';
+            btn.style.opacity = '0.7';
+
+            const newBooking = {
+                id: 'BK-' + Math.floor(Math.random() * 100000),
+                name: document.getElementById('fullName').value,
+                phone: document.getElementById('phoneNumber').value,
+                date: document.getElementById('dateInput').value,
+                time: document.getElementById('timeInput').value,
+                guests: document.getElementById('guestCount').value,
+                table: selectedTable,
+                floor: selectedFloor,
+                totalAmount: document.getElementById('sumTotal').innerText,
+                notes: document.getElementById('notes').value || '-',
+                submittedAt: new Date().toLocaleString(),
+                status: 'Confirmed'
+            };
+
+            const bookings = JSON.parse(localStorage.getItem('vinegar_bookings')) || [];
+            bookings.push(newBooking);
+            localStorage.setItem('vinegar_bookings', JSON.stringify(bookings));
+
+            setTimeout(() => {
+                alert(`Booking Confirmed!\nOrder ID: ${newBooking.id}\nTable #${selectedTable} (${selectedFloor}) is reserved.`);
+                location.reload();
+            }, 1500);
+        }
+    </script>
+
+</body>
+
+</html>

@@ -1,0 +1,1944 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Complete Global Menu (100 Dishes) | Vinegar Food Restaurant</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&family=Roboto:wght@300;400;700&display=swap"
+        rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: "Roboto", sans-serif;
+            background: #f4f4f4;
+            color: #333;
+            overflow-x: hidden;
+        }
+
+        h1,
+        h2,
+        h3,
+        h4 {
+            font-family: 'Poppins', sans-serif;
+            font-weight: 700;
+        }
+
+        :root {
+            --primary-color: #c8102e;
+            --secondary-color: #ffcc00;
+            --dark-bg: #1a1a1a;
+            --text-light: #fff;
+            --dropdown-bg: #1a1a1a;
+        }
+
+        header {
+            background-color: var(--primary-color);
+            padding: 0 30px;
+            height: 80px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.4);
+        }
+
+        .navbar-brand {
+            display: flex;
+            align-items: center;
+            text-decoration: none;
+            color: var(--text-light);
+            font-family: 'Poppins', sans-serif;
+            font-weight: 700;
+            font-size: 1.3rem;
+            z-index: 1001;
+        }
+
+        .navbar-brand img {
+            height: 55px;
+            margin-right: 12px;
+            border-radius: 0;
+            object-fit: contain;
+        }
+
+        .nav-menu {
+            display: flex;
+            list-style: none;
+            margin: 0;
+            padding: 0;
+            align-items: center;
+            height: 100%;
+        }
+
+        .nav-item {
+            position: relative;
+            height: 100%;
+            display: flex;
+            align-items: center;
+        }
+
+        .nav-link {
+            color: var(--text-light);
+            text-decoration: none;
+            padding: 0 20px;
+            font-weight: 600;
+            font-size: 16px;
+            transition: color 0.3s;
+            display: flex;
+            align-items: center;
+            height: 100%;
+            cursor: pointer;
+        }
+
+        .nav-link:hover {
+            color: var(--secondary-color);
+            background-color: rgba(0, 0, 0, 0.1);
+        }
+
+        .nav-link i {
+            margin-left: 8px;
+            font-size: 12px;
+            transition: transform 0.3s;
+        }
+
+        .nav-btn-link {
+            background-color: var(--secondary-color);
+            color: #000 !important;
+            padding: 10px 25px !important;
+            border-radius: 30px;
+            margin-left: 15px;
+            font-weight: 700 !important;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+            transition: all 0.3s ease;
+            height: auto !important;
+            align-self: center;
+        }
+
+        .nav-btn-link:hover {
+            background-color: #fff;
+            transform: translateY(-3px);
+            box-shadow: 0 6px 15px rgba(0, 0, 0, 0.5);
+        }
+
+        .dropdown-menu-custom {
+            position: absolute;
+            top: 100%;
+            left: 50%;
+            transform: translateX(-50%) translateY(20px);
+            background-color: var(--dropdown-bg);
+            min-width: 240px;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.7);
+            border-radius: 0 0 8px 8px;
+            border-top: 3px solid var(--secondary-color);
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease;
+            padding: 10px 0;
+            list-style: none;
+            z-index: 999;
+        }
+
+        .nav-item:hover .dropdown-menu-custom {
+            opacity: 1;
+            visibility: visible;
+            transform: translateX(-50%) translateY(0);
+        }
+
+        .nav-item:hover .nav-link i {
+            transform: rotate(180deg);
+        }
+
+        .dropdown-item-custom {
+            display: block;
+            padding: 12px 25px;
+            color: #ccc;
+            text-decoration: none;
+            font-size: 14px;
+            transition: all 0.2s;
+            border-left: 3px solid transparent;
+        }
+
+        .dropdown-item-custom:hover {
+            background-color: rgba(255, 255, 255, 0.05);
+            color: var(--secondary-color);
+            border-left: 3px solid var(--secondary-color);
+            padding-left: 35px;
+        }
+
+        .hamburger {
+            display: none;
+            cursor: pointer;
+            font-size: 24px;
+            color: var(--text-light);
+            z-index: 1001;
+        }
+
+        @media (max-width: 992px) {
+            .hamburger {
+                display: block;
+            }
+
+            .nav-menu {
+                position: fixed;
+                top: 0;
+                right: -100%;
+                width: 80%;
+                max-width: 300px;
+                height: 100vh;
+                background-color: #151515;
+                flex-direction: column;
+                align-items: flex-start;
+                padding-top: 90px;
+                transition: right 0.4s ease;
+                box-shadow: -5px 0 15px rgba(0, 0, 0, 0.7);
+                overflow-y: auto;
+            }
+
+            .nav-menu.active {
+                right: 0;
+            }
+
+            .nav-item {
+                width: 100%;
+                height: auto;
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .nav-link {
+                width: 100%;
+                padding: 20px;
+                justify-content: space-between;
+                border-bottom: 1px solid #222;
+            }
+
+            .nav-btn-link {
+                margin: 20px;
+                width: calc(100% - 40px);
+                text-align: center;
+                justify-content: center;
+                background-color: var(--secondary-color);
+            }
+
+            .dropdown-menu-custom {
+                position: static;
+                transform: none;
+                width: 100%;
+                box-shadow: none;
+                border-top: none;
+                background-color: #0f0f0f;
+                display: none;
+                opacity: 1;
+                visibility: visible;
+                padding: 0;
+            }
+
+            .nav-item.dropdown-active .dropdown-menu-custom {
+                display: block;
+            }
+
+            .nav-item.dropdown-active .nav-link i {
+                transform: rotate(180deg);
+            }
+
+            .dropdown-item-custom {
+                padding-left: 40px;
+                border-bottom: 1px solid #1a1a1a;
+            }
+        }
+
+        .section-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 60px 20px;
+        }
+
+        .menu-hero {
+            background: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)),
+                url('https://images.unsplash.com/photo-1600891964599-f61ba0e24092?auto=format&fit=crop&w=1600&q=80');
+            background-size: cover;
+            background-position: center;
+            padding: 100px 20px;
+            text-align: center;
+            color: var(--text-light);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+        }
+
+        .menu-hero h1 {
+            font-size: 60px;
+            color: var(--secondary-color);
+            margin-bottom: 10px;
+        }
+
+
+        .filter-bar {
+            background: var(--dark-bg);
+            padding: 15px 0;
+            text-align: center;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+            border-bottom: 3px solid var(--primary-color);
+            position: sticky;
+            top: 80px;
+            z-index: 90;
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .filter-bar a {
+            color: #ddd;
+            text-decoration: none;
+            padding: 10px 18px;
+            margin: 5px 8px;
+            border-radius: 25px;
+            font-weight: 600;
+            transition: background 0.3s, color 0.3s;
+            display: inline-block;
+        }
+
+        .filter-bar a:hover,
+        .filter-bar a.current {
+            background: var(--primary-color);
+            color: var(--text-light);
+        }
+
+        .cuisine-section {
+            padding: 40px 0;
+            border-bottom: 4px solid #ddd;
+        }
+
+        .cuisine-header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .cuisine-header h2 {
+            font-size: 40px;
+            color: var(--dark-bg);
+            margin-bottom: 10px;
+        }
+
+        .meal-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .meal-card {
+            background: var(--text-light);
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s, box-shadow 0.3s;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .meal-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+        }
+
+        .meal-card img {
+            width: 100%;
+            height: 220px;
+            object-fit: cover;
+        }
+
+        .meal-details {
+            padding: 20px;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .meal-details h3 {
+            color: var(--primary-color);
+            margin-top: 0;
+            font-size: 24px;
+        }
+
+        .price-order {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: auto;
+            padding-top: 15px;
+            border-top: 1px dashed #eee;
+        }
+
+        .price-order span {
+            font-size: 24px;
+            font-weight: bold;
+            color: var(--secondary-color);
+        }
+
+
+        .btn-order {
+            background: var(--secondary-color);
+            color: var(--primary-color);
+            padding: 8px 20px;
+            border-radius: 20px;
+            text-decoration: none;
+            font-weight: bold;
+            border: 2px solid var(--secondary-color);
+        }
+
+        .btn-order:hover {
+            background: transparent;
+            border-color: var(--secondary-color);
+            color: var(--dark-bg);
+        }
+
+        #modalDishImage {
+            width: 100%;
+            height: 300px;
+            object-fit: cover;
+        }
+
+        footer {
+            background: var(--dark-bg);
+            color: #aaa;
+            text-align: center;
+            padding: 20px;
+            border-top: 1px solid #333;
+        }
+
+        @media (max-width: 991px) {
+            .dropdown-menu {
+                box-shadow: none;
+                background: rgba(255, 255, 255, 0.05);
+                margin-top: 0;
+                border: none;
+            }
+
+            .dropdown-item {
+                color: rgba(255, 255, 255, 0.8);
+            }
+
+            .dropdown-item:hover {
+                background: var(--primary-color);
+                color: var(--secondary-color);
+            }
+        }
+
+
+        .filter-bar {
+            background: var(--dark-bg);
+            padding: 15px 0;
+            text-align: center;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+            border-bottom: 3px solid var(--primary-color);
+            position: sticky;
+            top: 90px;
+
+            z-index: 90;
+
+
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .filter-bar a {
+            color: #ddd;
+            text-decoration: none;
+            padding: 10px 18px;
+            margin: 5px 8px;
+
+            border-radius: 25px;
+            font-weight: 600;
+            transition: background 0.3s, color 0.3s;
+            display: inline-block;
+        }
+
+        .filter-bar a:hover,
+        .filter-bar a.current {
+            background: var(--primary-color);
+            color: var(--text-light);
+        }
+
+        .cuisine-section {
+            padding: 40px 0;
+            border-bottom: 4px solid #ddd;
+        }
+
+        .cuisine-section:last-child {
+            border-bottom: none;
+        }
+
+        .cuisine-header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .cuisine-header h2 {
+            font-size: 40px;
+            color: var(--dark-bg);
+            margin-bottom: 10px;
+        }
+
+        .cuisine-header p {
+            color: #777;
+            font-style: italic;
+        }
+
+        .meal-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .meal-card {
+            background: var(--text-light);
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s, box-shadow 0.3s;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .meal-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+        }
+
+        .meal-card img {
+            width: 100%;
+            height: 220px;
+            object-fit: cover;
+        }
+
+        .meal-details {
+            padding: 20px;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .meal-details h3 {
+            color: var(--primary-color);
+            margin-top: 0;
+            font-size: 24px;
+        }
+
+        .meal-details p {
+            color: #555;
+            font-size: 15px;
+            margin-bottom: 15px;
+            flex-grow: 1;
+        }
+
+        .price-order {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: auto;
+            padding-top: 15px;
+            border-top: 1px dashed #eee;
+        }
+
+        .price-order span {
+            font-size: 24px;
+            font-weight: bold;
+            color: var(--secondary-color);
+        }
+
+
+        #modalDishImage {
+            width: 100%;
+            height: 300px;
+            object-fit: cover;
+        }
+
+
+        footer {
+            background: var(--dark-bg);
+            color: #aaa;
+            text-align: center;
+            padding: 20px;
+            font-size: 14px;
+            margin-top: 0;
+            border-top: 1px solid #333;
+        }
+
+
+        @media (max-width: 768px) {
+
+
+            .menu-hero h1 {
+                font-size: 40px;
+            }
+
+            .filter-bar a {
+                margin: 5px 5px;
+                padding: 8px 15px;
+            }
+
+
+            .meal-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .section-container {
+                padding: 40px 15px;
+            }
+
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <a class="navbar-brand" href="index.html">
+            <img src="./gallery/logo new.png"
+                onerror="this.src='https://cdn-icons-png.flaticon.com/512/1046/1046774.png'" alt="Vinegar Logo">
+            <span>Vinegar Food</span>
+        </a>
+
+        <div class="hamburger" id="mobile-toggle">
+            <i class="fas fa-bars"></i>
+        </div>
+
+        <ul class="nav-menu" id="nav-menu">
+            <li class="nav-item">
+                <a href="index.html" class="nav-link">Home</a>
+            </li>
+
+            <li class="nav-item dropdown-trigger">
+                <a href="#" class="nav-link">
+                    Pages <i class="fas fa-chevron-down"></i>
+                </a>
+                <ul class="dropdown-menu-custom">
+                    <li><a href="about .html" class="dropdown-item-custom">About Us</a></li>
+                    <li><a href="gallery.html" class="dropdown-item-custom">Photo Gallery</a></li>
+                    <li><a href="catering.html" class="dropdown-item-custom">Catering Services</a></li>
+                    <li><a href="locations.html" class="dropdown-item-custom">Our Locations</a></li>
+                    <li><a href="sitemap.html" class="dropdown-item-custom">Site Map</a></li>
+                    <li><a href="feedback.html" class="dropdown-item-custom">Feedback</a></li>
+                    <li><a href="recipe.html" class="dropdown-item-custom">Recipe</a></li>
+                    <li><a href="awards.html" class="dropdown-item-custom">Awards</a></li>
+                    <li><a href="online tablebook.html" class="dropdown-item-custom">Book Table</a></li>
+                    <li><a href="faq.html" class="dropdown-item-custom">FAQ</a></li>
+                </ul>
+            </li>
+
+            <li class="nav-item dropdown-trigger">
+                <a href="meal.html" class="nav-link">
+                    Meals <i class="fas fa-chevron-down"></i>
+                </a>
+                <ul class="dropdown-menu-custom">
+                    <li><a href="meal.html#lunch" class="dropdown-item-custom">lunch</a></li>
+                    <li><a href="meal.html#dessert" class="dropdown-item-custom">Dessert</a></li>
+                    <li><a href="meal.html#beverages" class="dropdown-item-custom">Beverages</a></li>
+                    <li><a href="meal.html#desi" class="dropdown-item-custom">Desi</a></li>
+                </ul>
+            </li>
+
+            <li class="nav-item">
+                <a href="contant.html" class="nav-link">Contact</a>
+            </li>
+
+            <li class="nav-item">
+                <a href="cart.html" class="nav-link">
+                    <i class="fas fa-shopping-cart"></i> Cart
+                    <span class="badge bg-warning text-dark ms-1 rounded-pill" id="cartCounter">0</span>
+                </a>
+            </li>
+            <li class="nav-item">
+                <a href="loginpage.html" class="nav-link">Login</a>
+            </li>
+            <li class="nav-item">
+                <a href="signin.html" class="nav-link">signin</a>
+            </li>
+
+
+            <li class="nav-item">
+                <a href="meal.html" class="nav-link nav-btn-link">Order Now</a>
+            </li>
+        </ul>
+    </header>
+    <section class="menu-hero">
+        <h1>The Grand Global Menu (100 Dishes)</h1>
+        <p>A handpicked selection of our finest dishes across 6 major cuisines.</p>
+    </section>
+
+    <div class="filter-bar">
+        <a href="desi.html" class="current">🇮🇳 Desi </a>
+        <a href="chinese.html">🇨🇳 Chinese </a>
+        <a href="turkish.html">🇹🇷 Turkish </a>
+        <a href="italian.html">🇮🇹 Italian </a>
+        <a href="japanese.html">🇯🇵 Japanese </a>
+        <a href="mexican.html">🇲🇽 Mexican </a>
+        <a href="lunch.html"> Lunch </a>
+        <a href="snacks.html"> Snacks</a>
+        <a href="dessert.html"> Desserts</a>
+        <a href="beverages.html"> Beverages</a>
+    </div>
+
+    <main class="section-container">
+
+        <section id="desi" class="cuisine-section">
+            <div class="cuisine-header">
+                <h2>Desi Delights 🇮🇳 (10 Dishes) - Regular</h2>
+                <p>Rich, aromatic, and deeply flavorful curries, biryanis, and tandoori classics from South Asia.</p>
+            </div>
+            <div class="meal-grid">
+                <div class="meal-card">
+                    <img src="./gallery/Hyderabadi Biryani 🇮🇳.webp" alt="Mutton Biryani">
+                    <div class="meal-details">
+                        <h3>Hyderabadi Biryani</h3>
+                        <p>Layers of slow-cooked mutton, aromatic Basmati rice, and secret spices. Served with raita.
+                        </p>
+                        <div class="price-order"><span>Rs. 950</span><a href="#" class="btn order-btn"
+                                data-bs-toggle="modal" data-bs-target="#dishModal" data-dish-id="1">Order Now</a></div>
+                    </div>
+                </div>
+                <div class="meal-card">
+                    <img src="./gallery/Palak Paneer.webp" alt="Palak Paneer">
+                    <div class="meal-details">
+                        <h3>Palak Paneer</h3>
+                        <p>Fresh spinach puree cooked with cubed cottage cheese, lightly spiced with ginger and garlic.
+                        </p>
+                        <div class="price-order"><span>Rs. 720</span><a href="#" class="btn order-btn"
+                                data-bs-toggle="modal" data-bs-target="#dishModal" data-dish-id="2">Order Now</a></div>
+                    </div>
+                </div>
+                <div class="meal-card">
+                    <img src="./gallery/Chicken Karahi.jpg" alt="Chicken Karahi">
+                    <div class="meal-details">
+                        <h3>Special Chicken Karahi</h3>
+                        <p>Wok-cooked chicken, tomatoes, green chilies, and fresh ginger. A true classic.</p>
+                        <div class="price-order"><span>Rs. 1,100</span><a href="#" class="btn order-btn"
+                                data-bs-toggle="modal" data-bs-target="#dishModal" data-dish-id="3">Order Now</a></div>
+                    </div>
+                </div>
+                <div class="meal-card">
+                    <img src="./gallery/Lahori Tandoori Fish.jpg" alt="Tandoori Fish">
+                    <div class="meal-details">
+                        <h3>Lahori Tandoori Fish</h3>
+                        <p>Marinated fish fillets grilled in a clay oven (tandoor), served with mint chutney.</p>
+                        <div class="price-order"><span>Rs. 1,350</span><a href="#" class="btn order-btn"
+                                data-bs-toggle="modal" data-bs-target="#dishModal" data-dish-id="4">Order Now</a></div>
+                    </div>
+                </div>
+                <div class="meal-card">
+                    <img src="./gallery/Royal Butter Chicken.jpg" alt="Butter Chicken">
+                    <div class="meal-details">
+                        <h3>Royal Butter Chicken</h3>
+                        <p>Tender chicken pieces simmered in a rich, creamy, and mildly spiced tomato sauce.</p>
+                        <div class="price-order"><span>Rs. 990</span><a href="#" class="btn order-btn"
+                                data-bs-toggle="modal" data-bs-target="#dishModal" data-dish-id="5">Order Now</a></div>
+                    </div>
+                </div>
+                <div class="meal-card">
+                    <img src="./gallery/Daal Makhani.jpg" alt="Daal Makhani">
+                    <div class="meal-details">
+                        <h3>Daal Makhani</h3>
+                        <p>Slow-cooked black lentils and kidney beans, finished with cream and butter. Vegetarian
+                            classic.</p>
+                        <div class="price-order"><span>Rs. 600</span><a href="#" class="btn order-btn"
+                                data-bs-toggle="modal" data-bs-target="#dishModal" data-dish-id="6">Order Now</a></div>
+                    </div>
+                </div>
+                <div class="meal-card">
+                    <img src="./gallery/Mutton Seekh Kebab.webp" alt="Seekh Kebab">
+                    <div class="meal-details">
+                        <h3>Mutton Seekh Kebab</h3>
+                        <p>Spiced minced mutton, skewered and grilled, served with fresh onions and chutney.</p>
+                        <div class="price-order"><span>Rs. 850</span><a href="#" class="btn order-btn"
+                                data-bs-toggle="modal" data-bs-target="#dishModal" data-dish-id="7">Order Now</a></div>
+                    </div>
+                </div>
+                <div class="meal-card">
+                    <img src="./gallery/Aloo Gobi Masala.jpg" alt="Aloo Gobi">
+                    <div class="meal-details">
+                        <h3>Aloo Gobi Masala</h3>
+                        <p>Cauliflower and potatoes cooked with cumin, turmeric, and coriander.</p>
+                        <div class="price-order"><span>Rs. 550</span><a href="#" class="btn order-btn"
+                                data-bs-toggle="modal" data-bs-target="#dishModal" data-dish-id="8">Order Now</a></div>
+                    </div>
+                </div>
+                <div class="meal-card">
+                    <img src="./gallery/Goan Prawn Curry.jpg" alt="Prawn Curry">
+                    <div class="meal-details">
+                        <h3>Goan Prawn Curry</h3>
+                        <p>Tangy and spicy coastal curry made with fresh prawns, coconut milk, and curry leaves.</p>
+                        <div class="price-order"><span>Rs. 1,400</span><a href="#" class="btn order-btn"
+                                data-bs-toggle="modal" data-bs-target="#dishModal" data-dish-id="9">Order Now</a></div>
+                    </div>
+                </div>
+                <div class="meal-card">
+                    <img src="./gallery/Shahi Tukra (Dessert).webp" alt="Shahi Tukra">
+                    <div class="meal-details">
+                        <h3>Shahi Tukra (Dessert)</h3>
+                        <p>Fried bread soaked in fragrant milk syrup (rabri), topped with nuts and saffron.</p>
+                        <div class="price-order"><span>Rs. 420</span><a href="#" class="btn order-btn"
+                                data-bs-toggle="modal" data-bs-target="#dishModal" data-dish-id="10">Order Now</a></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="chinese" class="cuisine-section">
+            <div class="cuisine-header">
+                <h2>Chinese Corner 🇨🇳 (10 Dishes)</h2>
+                <p>Sweet, sour, and savory dishes from the Far East. Quick, flavorful, and satisfying.</p>
+            </div>
+            <div class="meal-grid">
+                <div class="meal-card">
+                    <img src="./gallery/Chicken Hakka Noodles.jpg" alt="Hakka Noodles">
+                    <div class="meal-details">
+                        <h3>Chicken Hakka Noodles</h3>
+                        <p>Wok-tossed noodles with shredded chicken and fresh vegetables in a light soy sauce.</p>
+                        <div class="price-order"><span>Rs. 650</span><a href="#" class="btn order-btn"
+                                data-bs-toggle="modal" data-bs-target="#dishModal" data-dish-id="11">Order Now</a></div>
+                    </div>
+                </div>
+                <div class="meal-card">
+                    <img src="./gallery/Crispy Beef Chilli Dry.jpg" alt="Beef Chilli Dry">
+                    <div class="meal-details">
+                        <h3>Crispy Beef Chilli Dry</h3>
+                        <p>Thinly sliced beef, fried until crispy, tossed in a sweet and spicy chili sauce.</p>
+                        <div class="price-order"><span>Rs. 890</span><a href="#" class="btn order-btn"
+                                data-bs-toggle="modal" data-bs-target="#dishModal" data-dish-id="12">Order Now</a></div>
+                    </div>
+                </div>
+                <div class="meal-card">
+                    <img src="./gallery/Sweet and Sour Fish.jpg" alt="Sweet and Sour Fish">
+                    <div class="meal-details">
+                        <h3>Sweet and Sour Fish</h3>
+                        <p>Crisp fried fish fillets coated in a tangy, colorful sweet and sour sauce with bell peppers.
+                        </p>
+                        <div class="price-order"><span>Rs. 990</span><a href="#" class="btn order-btn"
+                                data-bs-toggle="modal" data-bs-target="#dishModal" data-dish-id="13">Order Now</a></div>
+                    </div>
+                </div>
+                <div class="meal-card">
+                    <img src="./gallery/Hot & Sour Soup.jpg" alt="Hot and Sour Soup">
+                    <div class="meal-details">
+                        <h3>Hot & Sour Soup</h3>
+                        <p>A classic dark soup with shredded vegetables, chicken, vinegar, and chili flakes.</p>
+                        <div class="price-order"><span>Rs. 450</span><a href="#" class="btn order-btn"
+                                data-bs-toggle="modal" data-bs-target="#dishModal" data-dish-id="14">Order Now</a></div>
+                    </div>
+                </div>
+                <div class="meal-card">
+                    <img src="./gallery/Kung Pao Chicken.webp" alt="Kung Pao Chicken">
+                    <div class="meal-details">
+                        <h3>Kung Pao Chicken</h3>
+                        <p>Spicy, stir-fried dish with chicken, peanuts, vegetables, and chili peppers.</p>
+                        <div class="price-order"><span>Rs. 920</span><a href="#" class="btn order-btn"
+                                data-bs-toggle="modal" data-bs-target="#dishModal" data-dish-id="15">Order Now</a></div>
+                    </div>
+                </div>
+                <div class="meal-card">
+                    <img src="./gallery/Chicken Manchurian.jpg" alt="Chicken Manchurian">
+                    <div class="meal-details">
+                        <h3>Chicken Manchurian</h3>
+                        <p>Fried chicken balls in a spicy, tangy sauce. Indo-Chinese favorite.</p>
+                        <div class="price-order"><span>Rs. 880</span><a href="#" class="btn order-btn"
+                                data-bs-toggle="modal" data-bs-target="#dishModal" data-dish-id="16">Order Now</a></div>
+                    </div>
+                </div>
+                <div class="meal-card">
+                    <img src="./gallery/Dynamite Prawns.jpg" alt="Prawn Tempura">
+                    <div class="meal-details">
+                        <h3>Dynamite Prawns</h3>
+                        <p>Crispy prawns coated in a creamy, spicy Sriracha mayo sauce.</p>
+                        <div class="price-order"><span>Rs. 1,200</span><a href="#" class="btn order-btn"
+                                data-bs-toggle="modal" data-bs-target="#dishModal" data-dish-id="17">Order Now</a></div>
+                    </div>
+                </div>
+                <div class="meal-card">
+                    <img src="./gallery/Classic Egg Fried Rice.jpg" alt="Egg Fried Rice">
+                    <div class="meal-details">
+                        <h3>Classic Egg Fried Rice</h3>
+                        <p>Basmati rice stir-fried with eggs, soy sauce, and spring onions.</p>
+                        <div class="price-order"><span>Rs. 580</span><a href="#" class="btn order-btn"
+                                data-bs-toggle="modal" data-bs-target="#dishModal" data-dish-id="18">Order Now</a></div>
+                    </div>
+                </div>
+                <div class="meal-card">
+                    <img src="./gallery/Vegetable Spring Rolls.jpg" alt="Vegetable Spring Rolls">
+                    <div class="meal-details">
+                        <h3>Vegetable Spring Rolls</h3>
+                        <p>Crispy fried rolls filled with fresh shredded vegetables. (4 pieces)</p>
+                        <div class="price-order"><span>Rs. 490</span><a href="#" class="btn order-btn"
+                                data-bs-toggle="modal" data-bs-target="#dishModal" data-dish-id="19">Order Now</a></div>
+                    </div>
+                </div>
+                <div class="meal-card">
+                    <img src="./gallery/Szechuan Chicken.jpg" alt="Mapo Tofu">
+                    <div class="meal-details">
+                        <h3>Szechuan Chicken</h3>
+                        <p>Diced chicken cooked in a bold, spicy, and numbing Szechuan pepper sauce.</p>
+                        <div class="price-order"><span>Rs. 950</span><a href="#" class="btn order-btn"
+                                data-bs-toggle="modal" data-bs-target="#dishModal" data-dish-id="20">Order Now</a></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="turkish" class="cuisine-section">
+            <div class="cuisine-header">
+                <h2>Turkish Feast 🇹🇷 (10 Dishes)</h2>
+                <p>Authentic kebabs, succulent grilled meats, and refreshing mezes from the heart of Anatolia.</p>
+            </div>
+            <div class="meal-grid">
+                <div class="meal-card">
+                    <img src="./gallery/Iskender Kebab.jpg" alt="Doner Kebab">
+                    <div class="meal-details">
+                        <h3>Iskender Kebab</h3>
+                        <p>Thinly sliced lamb or beef served over pieces of pita bread, topped with tomato sauce and
+                            yogurt.</p>
+                        <div class="price-order"><span>Rs. 1,450</span><a href="#" class="btn order-btn"
+                                data-bs-toggle="modal" data-bs-target="#dishModal" data-dish-id="21">Order Now</a></div>
+                    </div>
+                </div>
+                <div class="meal-card">
+                    <img src="./gallery/Lahmacun (Turkish Pizza).jpg" alt="Lahmacun">
+                    <div class="meal-details">
+                        <h3>Lahmacun (Turkish Pizza)</h3>
+                        <p>Thin, round piece of dough topped with minced meat, vegetables, and herbs.</p>
+                        <div class="price-order"><span>Rs. 580</span><a href="#" class="btn order-btn"
+                                data-bs-toggle="modal" data-bs-target="#dishModal" data-dish-id="22">Order Now</a></div>
+                    </div>
+                </div>
+                <div class="meal-card">
+                    <img src="./gallery/Pistachio Baklava (Dessert).jpg" alt="Baklava">
+                    <div class="meal-details">
+                        <h3>Pistachio Baklava (Dessert)</h3>
+                        <p>Layers of filo pastry filled with crushed pistachios, sweetened with syrup.</p>
+                        <div class="price-order"><span>Rs. 450</span><a href="#" class="btn order-btn"
+                                data-bs-toggle="modal" data-bs-target="#dishModal" data-dish-id="23">Order Now</a></div>
+                    </div>
+                </div>
+                <div class="meal-card">
+                    <img src="./gallery/Adana Kebab Platter.jpg" alt="Shish Kebab">
+                    <div class="meal-details">
+                        <h3>Adana Kebab Platter</h3>
+                        <p>Long, hand-minced meat skewer mounted on a wide iron skewer, grilled over charcoal.</p>
+                        <div class="price-order"><span>Rs. 1,300</span><a href="#" class="btn order-btn"
+                                data-bs-toggle="modal" data-bs-target="#dishModal" data-dish-id="24">Order Now</a></div>
+                    </div>
+                </div>
+                <div class="meal-card">
+                    <img src="./gallery/Turkish Meze Platter.jpg" alt="Meze Platter">
+                    <div class="meal-details">
+                        <h3>Turkish Meze Platter</h3>
+                        <p>A selection of Hummus, Haydari, and Babaganoush served with warm pita bread.</p>
+                        <div class="price-order"><span>Rs. 1,150</span><a href="#" class="btn order-btn"
+                                data-bs-toggle="modal" data-bs-target="#dishModal" data-dish-id="25">Order Now</a></div>
+                    </div>
+                </div>
+                <div class="meal-card">
+                    <img src="./gallery/Cheese & Egg Pide.jpg" alt="Pide">
+                    <div class="meal-details">
+                        <h3>Cheese & Egg Pide</h3>
+                        <p>Boat-shaped Turkish flatbread topped with melting cheese and an egg.</p>
+                        <div class="price-order"><span>Rs. 650</span><a href="#" class="btn order-btn"
+                                data-bs-toggle="modal" data-bs-target="#dishModal" data-dish-id="26">Order Now</a></div>
+                    </div>
+                </div>
+                <div class="meal-card">
+                    <img src="./gallery/Mercimek Corbasi (Lentil Soup).jpg" alt="Turkish Lentil Soup">
+                    <div class="meal-details">
+                        <h3>Mercimek Corbasi (Lentil Soup)</h3>
+                        <p>Creamy and flavorful Turkish red lentil soup, served with lemon wedges.</p>
+                        <div class="price-order"><span>Rs. 400</span><a href="#" class="btn order-btn"
+                                data-bs-toggle="modal" data-bs-target="#dishModal" data-dish-id="27">Order Now</a></div>
+                    </div>
+                </div>
+                <div class="meal-card">
+                    <img src="./gallery/Künefe (Cheese Pastry).webp" alt="Künefe">
+                    <div class="meal-details">
+                        <h3>Künefe (Cheese Pastry)</h3>
+                        <p>Sweet cheese pastry soaked in syrup, baked till golden. (Dessert)</p>
+                        <div class="price-order"><span>Rs. 550</span><a href="#" class="btn order-btn"
+                                data-bs-toggle="modal" data-bs-target="#dishModal" data-dish-id="28">Order Now</a></div>
+                    </div>
+                </div>
+                <div class="meal-card">
+                    <img src="./gallery/Coban Salatasi (Shepherd's Salad).jpg" alt="Turkish Salad">
+                    <div class="meal-details">
+                        <h3>Coban Salatasi (Shepherd's Salad)</h3>
+                        <p>Finely diced tomatoes, cucumbers, peppers, and onion with a lemon-oil dressing.</p>
+                        <div class="price-order"><span>Rs. 700</span><a href="#" class="btn order-btn"
+                                data-bs-toggle="modal" data-bs-target="#dishModal" data-dish-id="29">Order Now</a></div>
+                    </div>
+                </div>
+                <div class="meal-card">
+                    <img src="./gallery/Tavuk Sis (Chicken Skewers).jpg" alt="Tavuk Sis">
+                    <div class="meal-details">
+                        <h3>Tavuk Sis (Chicken Skewers)</h3>
+                        <p>Marinated chicken cubes grilled on skewers, served with rice and salad.</p>
+                        <div class="price-order"><span>Rs. 1,200</span><a href="#" class="btn order-btn"
+                                data-bs-toggle="modal" data-bs-target="#dishModal" data-dish-id="30">Order Now</a></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="italian" class="cuisine-section">
+            <div class="cuisine-header">
+                <h2>Italian Classics 🇮🇹 (10 Dishes)</h2>
+                <p>Authentic pasta, thin-crust pizzas, and rich sauces that bring the taste of Rome and Naples to your
+                    table.</p>
+            </div>
+            <div class="meal-grid">
+                <div class="meal-card">
+                    <img src="./gallery/Classic Pepperoni Pizza.jpg" alt="Pepperoni Pizza">
+                    <div class="meal-details">
+                        <h3>Classic Pepperoni Pizza</h3>
+                        <p>Thin crust, rich tomato sauce, mozzarella cheese, and generous slices of beef pepperoni.</p>
+                        <div class="price-order"><span>Rs. 1,300</span><a href="#" class="btn order-btn"
+                                data-bs-toggle="modal" data-bs-target="#dishModal" data-dish-id="31">Order Now</a></div>
+                    </div>
+                </div>
+                <div class="meal-card">
+                    <img src="./gallery/Fettuccine Alfredo.jpg" alt="Fettuccine Alfredo">
+                    <div class="meal-details">
+                        <h3>Fettuccine Alfredo</h3>
+                        <p>Creamy, rich sauce made with Parmesan cheese and butter, tossed with tender fettuccine pasta.
+                        </p>
+                        <div class="price-order"><span>Rs. 1,050</span><a href="#" class="btn order-btn"
+                                data-bs-toggle="modal" data-bs-target="#dishModal" data-dish-id="32">Order Now</a></div>
+                    </div>
+                </div>
+                <div class="meal-card">
+                    <img src="./gallery/Authentic Tiramisu (Dessert).avif" alt="Tiramisu">
+                    <div class="meal-details">
+                        <h3>Authentic Tiramisu (Dessert)</h3>
+                        <p>Coffee-soaked ladyfingers layered with a delicate mascarpone cream.</p>
+                        <div class="price-order"><span>Rs. 680</span><a href="#" class="btn order-btn"
+                                data-bs-toggle="modal" data-bs-target="#dishModal" data-dish-id="33">Order Now</a></div>
+                    </div>
+                </div>
+                <div class="meal-card">
+                    <img src="./gallery/Beef Lasagna al Forno.jpg" alt="Lasagna">
+                    <div class="meal-details">
+                        <h3>Beef Lasagna al Forno</h3>
+                        <p>Baked layers of pasta, rich Bolognese sauce, béchamel, and mozzarella cheese.</p>
+                        <div class="price-order"><span>Rs. 1,200</span><a href="#" class="btn order-btn"
+                                data-bs-toggle="modal" data-bs-target="#dishModal" data-dish-id="34">Order Now</a></div>
+                    </div>
+                </div>
+                <div class="meal-card">
+                    <img src="./gallery/Spaghetti Bolognese.jpg" alt="Spaghetti Bolognese">
+                    <div class="meal-details">
+                        <h3>Spaghetti Bolognese</h3>
+                        <p>Spaghetti tossed in a hearty meat (beef/lamb) and tomato sauce.</p>
+                        <div class="price-order"><span>Rs. 950</span><a href="#" class="btn order-btn"
+                                data-bs-toggle="modal" data-bs-target="#dishModal" data-dish-id="35">Order Now</a></div>
+                    </div>
+                </div>
+                <div class="meal-card">
+                    <img src="./gallery/Margherita Pizza.jpg" alt="Margherita Pizza">
+                    <div class="meal-details">
+                        <h3>Margherita Pizza</h3>
+                        <p>The original pizza: San Marzano tomatoes, mozzarella, fresh basil, and extra virgin olive
+                            oil.</p>
+                        <div class="price-order"><span>Rs. 1,100</span><a href="#" class="btn order-btn"
+                                data-bs-toggle="modal" data-bs-target="#dishModal" data-dish-id="36">Order Now</a></div>
+                    </div>
+                </div>
+                <div class="meal-card">
+                    <img src="./gallery/Penne Arrabbiata (Spicy).jpg" alt="Penne Arrabbiata">
+                    <div class="meal-details">
+                        <h3>Penne Arrabbiata (Spicy)</h3>
+                        <p>Penne pasta in a spicy tomato sauce cooked with garlic and dried red chili peppers.</p>
+                        <div class="price-order"><span>Rs. 850</span><a href="#" class="btn order-btn"
+                                data-bs-toggle="modal" data-bs-target="#dishModal" data-dish-id="37">Order Now</a></div>
+                    </div>
+                </div>
+                <div class="meal-card">
+                    <img src="./gallery/Classic Minestrone Soup.jpg" alt="Minestrone Soup">
+                    <div class="meal-details">
+                        <h3>Classic Minestrone Soup</h3>
+                        <p>Thick Italian vegetable soup, often containing pasta or rice.</p>
+                        <div class="price-order"><span>Rs. 500</span><a href="#" class="btn order-btn"
+                                data-bs-toggle="modal" data-bs-target="#dishModal" data-dish-id="38">Order Now</a></div>
+                    </div>
+                </div>
+                <div class="meal-card">
+                    <img src="./gallery/Caprese Salad.jpg" alt="Caprese Salad">
+                    <div class="meal-details">
+                        <h3>Caprese Salad</h3>
+                        <p>Simple Italian salad: fresh mozzarella, tomatoes, sweet basil, seasoned with olive oil.</p>
+                        <div class="price-order"><span>Rs. 750</span><a href="#" class="btn order-btn"
+                                data-bs-toggle="modal" data-bs-target="#dishModal" data-dish-id="39">Order Now</a></div>
+                    </div>
+                </div>
+                <div class="meal-card">
+                    <img src="./gallery/Mushroom Risotto.jpg" alt="Risotto with Mushrooms">
+                    <div class="meal-details">
+                        <h3>Mushroom Risotto</h3>
+                        <p>Creamy Italian rice dish cooked with broth, mushrooms, and Parmesan cheese.</p>
+                        <div class="price-order"><span>Rs. 1,150</span><a href="#" class="btn order-btn"
+                                data-bs-toggle="modal" data-bs-target="#dishModal" data-dish-id="40">Order Now</a></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="japanese" class="cuisine-section">
+            <div class="cuisine-header">
+                <h2>Japanese Sushi & Ramen 🇯🇵 (10 Dishes)</h2>
+                <p>Delicate and fresh flavors, featuring high-quality seafood, satisfying ramen bowls, and traditional
+                    sides.</p>
+            </div>
+            <div class="meal-grid">
+                <div class="meal-card">
+                    <img src="./gallery/Salmon Nigiri Set.jpg" alt="Salmon Nigiri">
+                    <div class="meal-details">
+                        <h3>Salmon Nigiri Set</h3>
+                        <p>Delicate slices of fresh Atlantic salmon served over seasoned sushi rice. (6 pieces)</p>
+                        <div class="price-order"><span>Rs. 1,600</span><a href="#" class="btn order-btn"
+                                data-bs-toggle="modal" data-bs-target="#dishModal" data-dish-id="41">Order Now</a></div>
+                    </div>
+                </div>
+                <div class="meal-card">
+                    <img src="./gallery/Spicy Tuna Roll.jpg" alt="Spicy Tuna Roll">
+                    <div class="meal-details">
+                        <h3>Spicy Tuna Roll</h3>
+                        <p>Tuna marinated in spicy mayo and rolled with cucumber and rice. (8 pieces)</p>
+                        <div class="price-order"><span>Rs. 1,450</span><a href="#" class="btn order-btn"
+                                data-bs-toggle="modal" data-bs-target="#dishModal" data-dish-id="42">Order Now</a></div>
+                    </div>
+                </div>
+                <div class="meal-card">
+                    <img src="./gallery/Mochi Ice Cream (Dessert).jpg" alt="Chocolate Mochi Ice Cream">
+                    <div class="meal-details">
+                        <h3>Mochi Ice Cream (Dessert)</h3>
+                        <p>Small, soft pounded sticky rice dumpling formed around an ice cream filling. (3 pieces)</p>
+                        <div class="price-order"><span>Rs. 550</span><a href="#" class="btn order-btn"
+                                data-bs-toggle="modal" data-bs-target="#dishModal" data-dish-id="43">Order Now</a></div>
+                    </div>
+                </div>
+                <div class="meal-card">
+                    <img src="./gallery/Classic Shoyu Ramen.jpg" alt="Shoyu Ramen">
+                    <div class="meal-details">
+                        <h3>Classic Shoyu Ramen</h3>
+                        <p>Soy sauce flavored broth, curly noodles, sliced pork, soft-boiled egg, and nori.</p>
+                        <div class="price-order"><span>Rs. 1,250</span><a href="#" class="btn order-btn"
+                                data-bs-toggle="modal" data-bs-target="#dishModal" data-dish-id="44">Order Now</a></div>
+                    </div>
+                </div>
+                <div class="meal-card">
+                    <img src="./gallery/Vegetable Tempura.jpg" alt="Vegetable Tempura">
+                    <div class="meal-details">
+                        <h3>Vegetable Tempura</h3>
+                        <p>Lightly battered and fried seasonal vegetables, served with tentsuyu dipping sauce.</p>
+                        <div class="price-order"><span>Rs. 750</span><a href="#" class="btn order-btn"
+                                data-bs-toggle="modal" data-bs-target="#dishModal" data-dish-id="45">Order Now</a></div>
+                    </div>
+                </div>
+                <div class="meal-card">
+                    <img src="./gallery/Salted Edamame.webp" alt="Edamame">
+                    <div class="meal-details">
+                        <h3>Salted Edamame</h3>
+                        <p>Steamed young soybeans in the pod, lightly sprinkled with sea salt.</p>
+                        <div class="price-order"><span>Rs. 400</span><a href="#" class="btn order-btn"
+                                data-bs-toggle="modal" data-bs-target="#dishModal" data-dish-id="46">Order Now</a></div>
+                    </div>
+                </div>
+                <div class="meal-card">
+                    <img src="./gallery/California Roll.jpg" alt="California Roll">
+                    <div class="meal-details">
+                        <h3>California Roll</h3>
+                        <p>Crab meat, avocado, and cucumber rolled in rice, topped with sesame seeds. (8 pieces)</p>
+                        <div class="price-order"><span>Rs. 1,350</span><a href="#" class="btn order-btn"
+                                data-bs-toggle="modal" data-bs-target="#dishModal" data-dish-id="47">Order Now</a></div>
+                    </div>
+                </div>
+                <div class="meal-card">
+                    <img src="./gallery/Ahi Tuna Tataki.jpg" alt="Ahi Tuna Tataki">
+                    <div class="meal-details">
+                        <h3>Ahi Tuna Tataki</h3>
+                        <p>Seared tuna slices with ponzu sauce, green onion, and grated daikon.</p>
+                        <div class="price-order"><span>Rs. 1,700</span><a href="#" class="btn order-btn"
+                                data-bs-toggle="modal" data-bs-target="#dishModal" data-dish-id="48">Order Now</a></div>
+                    </div>
+                </div>
+                <div class="meal-card">
+                    <img src="./gallery/Chicken Yakitori Skewers.webp" alt="Yakitori Skewers">
+                    <div class="meal-details">
+                        <h3>Chicken Yakitori Skewers</h3>
+                        <p>Grilled chicken skewers glazed with savory-sweet tare sauce. (4 pieces)</p>
+                        <div class="price-order"><span>Rs. 900</span><a href="#" class="btn order-btn"
+                                data-bs-toggle="modal" data-bs-target="#dishModal" data-dish-id="49">Order Now</a></div>
+                    </div>
+                </div>
+                <div class="meal-card">
+                    <img src="./gallery/Japanese Green Tea (Beverage).jpg" alt="Green Tea">
+                    <div class="meal-details">
+                        <h3>Japanese Green Tea (Beverage)</h3>
+                        <p>Authentic Sencha green tea, served hot or iced.</p>
+                        <div class="price-order"><span>Rs. 300</span><a href="#" class="btn order-btn"
+                                data-bs-toggle="modal" data-bs-target="#dishModal" data-dish-id="50">Order Now</a></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="mexican" class="cuisine-section">
+            <div class="cuisine-header">
+                <h2>Mexican Fiesta 🇲🇽 (10 Dishes)</h2>
+                <p>Bold and vibrant flavors with fresh salsas, sizzling meats, and zesty lime. Perfect for sharing.</p>
+            </div>
+            <div class="meal-grid">
+                <div class="meal-card">
+                    <img src="./gallery/Carne Asada Tacos.jpg" alt="Beef Tacos">
+                    <div class="meal-details">
+                        <h3>Carne Asada Tacos</h3>
+                        <p>Grilled marinated steak, onions, cilantro, and fresh salsa in soft corn tortillas. (3 pieces)
+                        </p>
+                        <div class="price-order"><span>Rs. 1,150</span><a href="#" class="btn order-btn"
+                                data-bs-toggle="modal" data-bs-target="#dishModal" data-dish-id="51">Order Now</a></div>
+                    </div>
+                </div>
+                <div class="meal-card">
+                    <img src="./gallery/Giant Chicken Burrito.jpg" alt="Chicken Burrito">
+                    <div class="meal-details">
+                        <h3>Giant Chicken Burrito</h3>
+                        <p>Large tortilla filled with grilled chicken, rice, beans, cheese, and sour cream.</p>
+                        <div class="price-order"><span>Rs. 1,300</span><a href="#" class="btn order-btn"
+                                data-bs-toggle="modal" data-bs-target="#dishModal" data-dish-id="52">Order Now</a></div>
+                    </div>
+                </div>
+                <div class="meal-card">
+                    <img src="./gallery/Cinnamon Churros (Dessert).jpg" alt="Churros">
+                    <div class="meal-details">
+                        <h3>Cinnamon Churros (Dessert)</h3>
+                        <p>Fried dough pastry, dusted with cinnamon sugar, served with chocolate sauce. (4 pieces)</p>
+                        <div class="price-order"><span>Rs. 450</span><a href="#" class="btn order-btn"
+                                data-bs-toggle="modal" data-bs-target="#dishModal" data-dish-id="53">Order Now</a></div>
+                    </div>
+                </div>
+                <div class="meal-card">
+                    <img src="./gallery/Nachos.jpg" alt="Nachos">
+                    <div class="meal-details">
+                        <h3>Supreme Nachos Grande</h3>
+                        <p>Crispy tortilla chips smothered in melted cheese, beans, jalapeños, and guacamole.</p>
+                        <div class="price-order"><span>Rs. 990</span><a href="#" class="btn order-btn"
+                                data-bs-toggle="modal" data-bs-target="#dishModal" data-dish-id="54">Order Now</a></div>
+                    </div>
+                </div>
+                <div class="meal-card">
+                    <img src="./gallery/Fresh Guacamole & Chips.jpg" alt="Guacamole">
+                    <div class="meal-details">
+                        <h3>Fresh Guacamole & Chips</h3>
+                        <p>Homemade avocado dip mixed with onions, tomato, cilantro, and lime juice.</p>
+                        <div class="price-order"><span>Rs. 700</span><a href="#" class="btn order-btn"
+                                data-bs-toggle="modal" data-bs-target="#dishModal" data-dish-id="55">Order Now</a></div>
+                    </div>
+                </div>
+                <div class="meal-card">
+                    <img src="./gallery/Cheesy Chicken Quesadilla.webp" alt="Quesadillas">
+                    <div class="meal-details">
+                        <h3>Cheesy Chicken Quesadilla</h3>
+                        <p>Grilled tortillas filled with melted cheese and seasoned chicken, served with salsa.</p>
+                        <div class="price-order"><span>Rs. 850</span><a href="#" class="btn order-btn"
+                                data-bs-toggle="modal" data-bs-target="#dishModal" data-dish-id="56">Order Now</a></div>
+                    </div>
+                </div>
+                <div class="meal-card">
+                    <img src="./gallery/Traditional Horchata (Beverage).jpg" alt="Horchata">
+                    <div class="meal-details">
+                        <h3>Traditional Horchata (Beverage)</h3>
+                        <p>Sweet, creamy rice milk drink flavored with cinnamon and vanilla.</p>
+                        <div class="price-order"><span>Rs. 350</span><a href="#" class="btn order-btn"
+                                data-bs-toggle="modal" data-bs-target="#dishModal" data-dish-id="57">Order Now</a></div>
+                    </div>
+                </div>
+                <div class="meal-card">
+                    <img src="./gallery/Beef Enchiladas Rojas.jpg" alt="Enchiladas">
+                    <div class="meal-details">
+                        <h3>Beef Enchiladas Rojas</h3>
+                        <p>Corn tortillas rolled around seasoned beef filling, topped with red chili sauce and cheese.
+                        </p>
+                        <div class="price-order"><span>Rs. 1,200</span><a href="#" class="btn order-btn"
+                                data-bs-toggle="modal" data-bs-target="#dishModal" data-dish-id="58">Order Now</a></div>
+                    </div>
+                </div>
+                <div class="meal-card">
+                    <img src="./gallery/Pico de Gallo.jpg" alt="Salsa">
+                    <div class="meal-details">
+                        <h3>Pico de Gallo</h3>
+                        <p>Fresh salsa made from chopped tomato, onion, cilantro, and jalapeño.</p>
+                        <div class="price-order"><span>Rs. 400</span><a href="#" class="btn order-btn"
+                                data-bs-toggle="modal" data-bs-target="#dishModal" data-dish-id="59">Order Now</a></div>
+                    </div>
+                </div>
+                <div class="meal-card">
+                    <img src="./gallery/Sizzling Chicken Fajitas.jpg" alt="Fajitas">
+                    <div class="meal-details">
+                        <h3>Sizzling Chicken Fajitas</h3>
+                        <p>Strips of chicken grilled with bell peppers and onions, served with tortillas.</p>
+                        <div class="price-order"><span>Rs. 1,500</span><a href="#" class="btn order-btn"
+                                data-bs-toggle="modal" data-bs-target="#dishModal" data-dish-id="60">Order Now</a></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="lunch" class="cuisine-section">
+            <div class="cuisine-header">
+                <h2>Quick Lunch Specials</h2>
+                <p>Perfectly portioned meals for a quick and satisfying lunch break.</p>
+            </div>
+            <div class="meal-grid">
+                <div class="meal-card">
+                    <img src="./gallery/Executive Chicken Thali.jpg" alt="Executive Chicken Thali">
+                    <div class="meal-details">
+                        <h3>Executive Chicken Thali</h3>
+                        <p>Chicken Curry, Daal Makhani, Rice, 2 Roti, Salad, and Dessert of the day.</p>
+                        <div class="price-order"><span>Rs. 1,199</span><a href="#" class="btn order-btn"
+                                data-bs-toggle="modal" data-bs-target="#dishModal" data-dish-id="61">Order Now</a></div>
+                    </div>
+                </div>
+                <div class="meal-card">
+                    <img src="./gallery/Italian Pasta Combo.webp" alt="Italian Pasta Combo">
+                    <div class="meal-details">
+                        <h3>Italian Pasta Combo</h3>
+                        <p>Penne Arrabbiata (small), Garlic Bread (2 pcs), and a soft drink.</p>
+                        <div class="price-order"><span>Rs. 950</span><a href="#" class="btn order-btn"
+                                data-bs-toggle="modal" data-bs-target="#dishModal" data-dish-id="62">Order Now</a></div>
+                    </div>
+                </div>
+                <div class="meal-card">
+                    <img src="./gallery/Veggie Bento Box.jpg" alt="Sushi Bento Box">
+                    <div class="meal-details">
+                        <h3>Veggie Bento Box</h3>
+                        <p>Avocado Maki, Veggie Tempura, Edamame, and Miso Soup.</p>
+                        <div class="price-order"><span>Rs. 1,400</span><a href="#" class="btn order-btn"
+                                data-bs-toggle="modal" data-bs-target="#dishModal" data-dish-id="63">Order Now</a></div>
+                    </div>
+                </div>
+                <div class="meal-card">
+                    <img src="./gallery/Kung Pao Chicken Rice Bowl.jpg" alt="Chinese Rice Bowl">
+                    <div class="meal-details">
+                        <h3>Kung Pao Chicken Rice Bowl</h3>
+                        <p>Wok-tossed Kung Pao Chicken served over steamed jasmine rice.</p>
+                        <div class="price-order"><span>Rs. 790</span><a href="#" class="btn order-btn"
+                                data-bs-toggle="modal" data-bs-target="#dishModal" data-dish-id="64">Order Now</a></div>
+                    </div>
+                </div>
+                <div class="meal-card">
+                    <img src="./gallery/Mini Chicken Burrito.jpg" alt="Mini Burrito">
+                    <div class="meal-details">
+                        <h3>Mini Chicken Burrito Meal</h3>
+                        <p>Small chicken burrito with rice and beans, served with a side of chips and salsa.</p>
+                        <div class="price-order"><span>Rs. 890</span><a href="#" class="btn order-btn"
+                                data-bs-toggle="modal" data-bs-target="#dishModal" data-dish-id="65">Order Now</a></div>
+                    </div>
+                </div>
+                <div class="meal-card">
+                    <img src="./gallery/Pizza Slice & Salad.jpg" alt="Mini Pizza Slice">
+                    <div class="meal-details">
+                        <h3>Pizza Slice & Salad</h3>
+                        <p>One large slice of Margherita Pizza served with a fresh Caprese side salad.</p>
+                        <div class="price-order"><span>Rs. 720</span><a href="#" class="btn order-btn"
+                                data-bs-toggle="modal" data-bs-target="#dishModal" data-dish-id="66">Order Now</a></div>
+                    </div>
+                </div>
+                <div class="meal-card">
+                    <img src="./gallery/Turkish Chicken Wrap.jpg" alt="Mini Kebab Wrap">
+                    <div class="meal-details">
+                        <h3>Turkish Chicken Wrap</h3>
+                        <p>Tavuk Sis (chicken cubes), fresh salad, and garlic sauce wrapped in a thin pita.</p>
+                        <div class="price-order"><span>Rs. 850</span><a href="#" class="btn order-btn"
+                                data-bs-toggle="modal" data-bs-target="#dishModal" data-dish-id="67">Order Now</a></div>
+                    </div>
+                </div>
+                <div class="meal-card">
+                    <img src="./gallery/Vegetarian Punjabi Thali.jpg" alt="Veg Thali">
+                    <div class="meal-details">
+                        <h3>Vegetarian Punjabi Thali</h3>
+                        <p>Paneer Curry, Chana Masala, Rice, 2 Roti, Salad, and Gulab Jamun (1 pc).</p>
+                        <div class="price-order"><span>Rs. 999</span><a href="#" class="btn order-btn"
+                                data-bs-toggle="modal" data-bs-target="#dishModal" data-dish-id="68">Order Now</a></div>
+                    </div>
+                </div>
+                <div class="meal-card">
+                    <img src="./gallery/Grilled Chicken Caesar Salad.jpg" alt="Lunch Salad">
+                    <div class="meal-details">
+                        <h3>Grilled Chicken Caesar Salad</h3>
+                        <p>Romaine lettuce, grilled chicken breast, Parmesan, croutons, and Caesar dressing.</p>
+                        <div class="price-order"><span>Rs. 1,050</span><a href="#" class="btn order-btn"
+                                data-bs-toggle="modal" data-bs-target="#dishModal" data-dish-id="69">Order Now</a></div>
+                    </div>
+                </div>
+                <div class="meal-card">
+                    <img src="./gallery/Club Sandwich & Fries.jpg" alt="Tuna Sandwich">
+                    <div class="meal-details">
+                        <h3>Club Sandwich & Fries</h3>
+                        <p>Triple-decker sandwich with chicken, egg, tomato, and lettuce. Served with a side of fries.
+                        </p>
+                        <div class="price-order"><span>Rs. 820</span><a href="#" class="btn order-btn"
+                                data-bs-toggle="modal" data-bs-target="#dishModal" data-dish-id="70">Order Now</a></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="snacks" class="cuisine-section">
+            <div class="cuisine-header">
+                <h2>Snacks & Appetizers</h2>
+                <p>Quick bites, crispy fried starters, and dips perfect for sharing with friends.</p>
+            </div>
+            <div class="meal-grid">
+                <div class="meal-card">
+                    <img src="./gallery/Buffalo Chicken Wings.jpg" alt="Chicken Wings">
+                    <div class="meal-details">
+                        <h3>Buffalo Chicken Wings</h3>
+                        <p>Crispy fried wings tossed in a spicy, tangy buffalo sauce. Served with ranch dip. (6 pcs)</p>
+                        <div class="price-order"><span>Rs. 790</span><a href="#" class="btn order-btn"
+                                data-bs-toggle="modal" data-bs-target="#dishModal" data-dish-id="71">Order Now</a></div>
+                    </div>
+                </div>
+                <div class="meal-card">
+                    <img src="./gallery/Garlic Parmesan Fries.jpg" alt="French Fries">
+                    <div class="meal-details">
+                        <h3>Garlic Parmesan Fries</h3>
+                        <p>Thick-cut fries topped with Parmesan cheese and garlic butter.</p>
+                        <div class="price-order"><span>Rs. 450</span><a href="#" class="btn order-btn"
+                                data-bs-toggle="modal" data-bs-target="#dishModal" data-dish-id="72">Order Now</a></div>
+                    </div>
+                </div>
+                <div class="meal-card">
+                    <img src="./gallery/Classic Hummus & Pita.jpg" alt="Hummus">
+                    <div class="meal-details">
+                        <h3>Classic Hummus & Pita</h3>
+                        <p>Smooth chickpea dip blended with tahini and lemon. Served with warm pita bread.</p>
+                        <div class="price-order"><span>Rs. 600</span><a href="#" class="btn order-btn"
+                                data-bs-toggle="modal" data-bs-target="#dishModal" data-dish-id="73">Order Now</a></div>
+                    </div>
+                </div>
+                <div class="meal-card">
+                    <img src="./gallery/Crispy Onion Rings.jpg" alt="Onion Rings">
+                    <div class="meal-details">
+                        <h3>Crispy Onion Rings</h3>
+                        <p>Thick slices of onion battered and deep-fried until golden brown.</p>
+                        <div class="price-order"><span>Rs. 490</span><a href="#" class="btn order-btn"
+                                data-bs-toggle="modal" data-bs-target="#dishModal" data-dish-id="74">Order Now</a></div>
+                    </div>
+                </div>
+                <div class="meal-card">
+                    <img src="./gallery/Vegetable Pakora Platter.jpg" alt="Vegetable Pakora">
+                    <div class="meal-details">
+                        <h3>Vegetable Pakora Platter</h3>
+                        <p>Assorted fresh vegetables dipped in spicy gram flour batter and fried. Served with chutney.
+                        </p>
+                        <div class="price-order"><span>Rs. 550</span><a href="#" class="btn order-btn"
+                                data-bs-toggle="modal" data-bs-target="#dishModal" data-dish-id="75">Order Now</a></div>
+                    </div>
+                </div>
+                <div class="meal-card">
+                    <img src="./gallery/Chicken Spring Rolls.webp" alt="Spring Rolls">
+                    <div class="meal-details">
+                        <h3>Chicken Spring Rolls</h3>
+                        <p>Crispy fried rolls filled with seasoned chicken mince and shredded cabbage. (4 pcs)</p>
+                        <div class="price-order"><span>Rs. 580</span><a href="#" class="btn order-btn"
+                                data-bs-toggle="modal" data-bs-target="#dishModal" data-dish-id="76">Order Now</a></div>
+                    </div>
+                </div>
+                <div class="meal-card">
+                    <img src="./gallery/Bruschetta.webp" alt="Bruschetta">
+                    <div class="meal-details">
+                        <h3>Italian Tomato Bruschetta</h3>
+                        <p>Toasted bread rubbed with garlic, topped with fresh diced tomatoes, basil, and olive oil.</p>
+                        <div class="price-order"><span>Rs. 620</span><a href="#" class="btn order-btn"
+                                data-bs-toggle="modal" data-bs-target="#dishModal" data-dish-id="77">Order Now</a></div>
+                    </div>
+                </div>
+                <div class="meal-card">
+                    <img src="./gallery/Crispy Aloo Samosas.webp" alt="Samosas">
+                    <div class="meal-details">
+                        <h3>Crispy Aloo Samosas</h3>
+                        <p>Triangular pastries filled with spiced potato and peas. Served with tamarind chutney. (2 pcs)
+                        </p>
+                        <div class="price-order"><span>Rs. 350</span><a href="#" class="btn order-btn"
+                                data-bs-toggle="modal" data-bs-target="#dishModal" data-dish-id="78">Order Now</a></div>
+                    </div>
+                </div>
+                <div class="meal-card">
+                    <img src="./gallery/Fried Mozzarella Sticks.jpg" alt="Mozzarella Sticks">
+                    <div class="meal-details">
+                        <h3>Fried Mozzarella Sticks</h3>
+                        <p>Breaded and fried cheese sticks, served with marinara sauce. (6 pcs)</p>
+                        <div class="price-order"><span>Rs. 750</span><a href="#" class="btn order-btn"
+                                data-bs-toggle="modal" data-bs-target="#dishModal" data-dish-id="79">Order Now</a></div>
+                    </div>
+                </div>
+                <div class="meal-card">
+                    <img src="./gallery/Cheesy Garlic Bread.jpg" alt="Garlic Bread">
+                    <div class="meal-details">
+                        <h3>Cheesy Garlic Bread</h3>
+                        <p>Toasted Italian bread topped with garlic butter, herbs, and melted mozzarella.</p>
+                        <div class="price-order"><span>Rs. 520</span><a href="#" class="btn order-btn"
+                                data-bs-toggle="modal" data-bs-target="#dishModal" data-dish-id="80">Order Now</a></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="dessert" class="cuisine-section">
+            <div class="cuisine-header">
+                <h2>Indulgent Desserts</h2>
+                <p>The perfect sweet ending to any meal, from rich chocolate to fruity classics.</p>
+            </div>
+            <div class="meal-grid">
+                <div class="meal-card">
+                    <img src="./gallery/Molten Lava Cake.webp" alt="Molten Lava Cake">
+                    <div class="meal-details">
+                        <h3>Molten Lava Cake</h3>
+                        <p>Warm chocolate cake with a gooey, melted center. Served with vanilla bean ice cream.</p>
+                        <div class="price-order"><span>Rs. 750</span><a href="#" class="btn order-btn"
+                                data-bs-toggle="modal" data-bs-target="#dishModal" data-dish-id="81">Order Now</a></div>
+                    </div>
+                </div>
+                <div class="meal-card">
+                    <img src="./gallery/Classic New York Cheesecake.jpg" alt="New York Cheesecake">
+                    <div class="meal-details">
+                        <h3>Classic New York Cheesecake</h3>
+                        <p>Rich, dense, and creamy cheesecake with a graham cracker crust. Served with berry compote.
+                        </p>
+                        <div class="price-order"><span>Rs. 820</span><a href="#" class="btn order-btn"
+                                data-bs-toggle="modal" data-bs-target="#dishModal" data-dish-id="82">Order Now</a></div>
+                    </div>
+                </div>
+                <div class="meal-card">
+                    <img src="./gallery/Hot Gulab Jamun.jpg" alt="Gulab Jamun">
+                    <div class="meal-details">
+                        <h3>Hot Gulab Jamun</h3>
+                        <p>Soft, deep-fried milk solids soaked in rose-flavored sugar syrup. (4 pieces)</p>
+                        <div class="price-order"><span>Rs. 400</span><a href="#" class="btn order-btn"
+                                data-bs-toggle="modal" data-bs-target="#dishModal" data-dish-id="83">Order Now</a></div>
+                    </div>
+                </div>
+                <div class="meal-card">
+                    <img src="./gallery/Fudgy Brownie Sundae.webp" alt="Brownies">
+                    <div class="meal-details">
+                        <h3>Fudgy Brownie Sundae</h3>
+                        <p>Warm chocolate brownie topped with vanilla ice cream, nuts, and hot fudge.</p>
+                        <div class="price-order"><span>Rs. 650</span><a href="#" class="btn order-btn"
+                                data-bs-toggle="modal" data-bs-target="#dishModal" data-dish-id="84">Order Now</a></div>
+                    </div>
+                </div>
+                <div class="meal-card">
+                    <img src="./gallery/Authentic Tiramisu (Dessert).avif" alt="Tiramisu">
+                    <div class="meal-details">
+                        <h3>Authentic Tiramisu</h3>
+                        <p>Coffee-soaked ladyfingers layered with a delicate mascarpone cream. (Italian Classic)</p>
+                        <div class="price-order"><span>Rs. 680</span><a href="#" class="btn order-btn"
+                                data-bs-toggle="modal" data-bs-target="#dishModal" data-dish-id="85">Order Now</a></div>
+                    </div>
+                </div>
+                <div class="meal-card">
+                    <img src="./gallery/French Crème Brûlée.webp" alt="Caramel Custard">
+                    <div class="meal-details">
+                        <h3>French Crème Brûlée</h3>
+                        <p>Rich vanilla custard base topped with a layer of hardened caramelized sugar.</p>
+                        <div class="price-order"><span>Rs. 590</span><a href="#" class="btn order-btn"
+                                data-bs-toggle="modal" data-bs-target="#dishModal" data-dish-id="86">Order Now</a></div>
+                    </div>
+                </div>
+                <div class="meal-card">
+                    <img src="./gallery/Cinnamon Churros (Dessert).jpg" alt="Churros">
+                    <div class="meal-details">
+                        <h3>Cinnamon Churros</h3>
+                        <p>Fried dough pastry, dusted with cinnamon sugar, served with chocolate sauce. (Mexican Treat)
+                        </p>
+                        <div class="price-order"><span>Rs. 450</span><a href="#" class="btn order-btn"
+                                data-bs-toggle="modal" data-bs-target="#dishModal" data-dish-id="87">Order Now</a></div>
+                    </div>
+                </div>
+                <div class="meal-card">
+                    <img src="./gallery/Artisan Scoop Ice Cream.jpg" alt="Ice Cream">
+                    <div class="meal-details">
+                        <h3>Artisan Scoop Ice Cream</h3>
+                        <p>Choose two scoops from our handcrafted flavors: Mango, Pistachio, or Dark Chocolate.</p>
+                        <div class="price-order"><span>Rs. 480</span><a href="#" class="btn order-btn"
+                                data-bs-toggle="modal" data-bs-target="#dishModal" data-dish-id="88">Order Now</a></div>
+                    </div>
+                </div>
+                <div class="meal-card">
+                    <img src="./gallery/Warm Apple Crumble.jpg" alt="Apple Crumble">
+                    <div class="meal-details">
+                        <h3>Warm Apple Crumble</h3>
+                        <p>Tender cinnamon apples topped with a crunchy oat crumble, served with fresh cream.</p>
+                        <div class="price-order"><span>Rs. 620</span><a href="#" class="btn order-btn"
+                                data-bs-toggle="modal" data-bs-target="#dishModal" data-dish-id="89">Order Now</a></div>
+                    </div>
+                </div>
+                <div class="meal-card">
+                    <img src="./gallery/Pistachio Baklava (Dessert).jpg" alt="Baklava">
+                    <div class="meal-details">
+                        <h3>Pistachio Baklava</h3>
+                        <p>Layers of filo pastry filled with crushed pistachios, sweetened with syrup. (Turkish Delight)
+                        </p>
+                        <div class="price-order"><span>Rs. 450</span><a href="#" class="btn order-btn"
+                                data-bs-toggle="modal" data-bs-target="#dishModal" data-dish-id="90">Order Now</a></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="beverages" class="cuisine-section">
+            <div class="cuisine-header">
+                <h2>Refreshing Beverages</h2>
+                <p>From freshly squeezed juices to gourmet coffees, the perfect drink to complement your meal.</p>
+            </div>
+            <div class="meal-grid">
+                <div class="meal-card">
+                    <img src="./gallery/Classic Mint Mojito.webp" alt="Mojito">
+                    <div class="meal-details">
+                        <h3>Classic Mint Mojito</h3>
+                        <p>Fresh lime juice, mint leaves, simple syrup, and sparkling soda.</p>
+                        <div class="price-order"><span>Rs. 350</span><a href="#" class="btn order-btn"
+                                data-bs-toggle="modal" data-bs-target="#dishModal" data-dish-id="91">Order Now</a></div>
+                    </div>
+                </div>
+                <div class="meal-card">
+                    <img src="./gallery/Iced Caramel Macchiato.webp" alt="Iced Latte">
+                    <div class="meal-details">
+                        <h3>Iced Caramel Macchiato</h3>
+                        <p>Vanilla syrup, milk, espresso, and rich caramel sauce over ice.</p>
+                        <div class="price-order"><span>Rs. 480</span><a href="#" class="btn order-btn"
+                                data-bs-toggle="modal" data-bs-target="#dishModal" data-dish-id="92">Order Now</a></div>
+                    </div>
+                </div>
+                <div class="meal-card">
+                    <img src="./gallery/Fresh Orange Juice.jpg" alt="Fresh Orange Juice">
+                    <div class="meal-details">
+                        <h3>Fresh Orange Juice</h3>
+                        <p>Hand-squeezed, 100% natural, no sugar added.</p>
+                        <div class="price-order"><span>Rs. 420</span><a href="#" class="btn order-btn"
+                                data-bs-toggle="modal" data-bs-target="#dishModal" data-dish-id="93">Order Now</a></div>
+                    </div>
+                </div>
+                <div class="meal-card">
+                    <img src="./gallery/Mango Lassi.jpg" alt="Mango Lassi">
+                    <div class="meal-details">
+                        <h3>Mango Lassi</h3>
+                        <p>Creamy, sweet Indian drink made with yogurt, mango pulp, and a touch of cardamom.</p>
+                        <div class="price-order"><span>Rs. 380</span><a href="#" class="btn order-btn"
+                                data-bs-toggle="modal" data-bs-target="#dishModal" data-dish-id="94">Order Now</a></div>
+                    </div>
+                </div>
+                <div class="meal-card">
+                    <img src="./gallery/Gourmet Hot Chocolate.jpg" alt="Hot Chocolate">
+                    <div class="meal-details">
+                        <h3>Gourmet Hot Chocolate</h3>
+                        <p>Rich dark chocolate melted into hot milk, topped with whipped cream and cocoa dust.</p>
+                        <div class="price-order"><span>Rs. 450</span><a href="#" class="btn order-btn"
+                                data-bs-toggle="modal" data-bs-target="#dishModal" data-dish-id="95">Order Now</a></div>
+                    </div>
+                </div>
+                <div class="meal-card">
+                    <img src="./gallery/Japanese Green Tea (Beverage).jpg" alt="Green Tea">
+                    <div class="meal-details">
+                        <h3>Japanese Green Tea</h3>
+                        <p>Authentic Sencha green tea, served hot or iced. (Japanese Classic)</p>
+                        <div class="price-order"><span>Rs. 300</span><a href="#" class="btn order-btn"
+                                data-bs-toggle="modal" data-bs-target="#dishModal" data-dish-id="96">Order Now</a></div>
+                    </div>
+                </div>
+                <div class="meal-card">
+                    <img src="./gallery/Diet Coke  Pepsi.webp" alt="Diet Soda">
+                    <div class="meal-details">
+                        <h3>Diet Coke / Pepsi</h3>
+                        <p>Your choice of chilled, refreshing diet soft drinks (can).</p>
+                        <div class="price-order"><span>Rs. 180</span><a href="#" class="btn order-btn"
+                                data-bs-toggle="modal" data-bs-target="#dishModal" data-dish-id="97">Order Now</a></div>
+                    </div>
+                </div>
+                <div class="meal-card">
+                    <img src="./gallery/Traditional Masala Chai.webp" alt="Masala Chai">
+                    <div class="meal-details">
+                        <h3>Traditional Masala Chai</h3>
+                        <p>Strong black tea brewed with milk and a blend of aromatic spices.</p>
+                        <div class="price-order"><span>Rs. 250</span><a href="#" class="btn order-btn"
+                                data-bs-toggle="modal" data-bs-target="#dishModal" data-dish-id="98">Order Now</a></div>
+                    </div>
+                </div>
+                <div class="meal-card">
+                    <img src="./gallery/Sparkling Strawberry Lemonade.jpg" alt="Lemonade">
+                    <div class="meal-details">
+                        <h3>Sparkling Strawberry Lemonade</h3>
+                        <p>Homemade lemonade mixed with sweet strawberry puree and sparkling water.</p>
+                        <div class="price-order"><span>Rs. 390</span><a href="#" class="btn order-btn"
+                                data-bs-toggle="modal" data-bs-target="#dishModal" data-dish-id="99">Order Now</a></div>
+                    </div>
+                </div>
+                <div class="meal-card">
+                    <img src="./gallery/Thick Oreo Milkshake.jpg" alt="Milkshake">
+                    <div class="meal-details">
+                        <h3>Thick Oreo Milkshake</h3>
+                        <p>Blended vanilla ice cream, milk, and crushed Oreo cookies.</p>
+                        <div class="price-order"><span>Rs. 520</span><a href="#" class="btn order-btn"
+                                data-bs-toggle="modal" data-bs-target="#dishModal" data-dish-id="100">Order Now</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <div class="modal fade" id="dishModal" tabindex="-1" aria-labelledby="dishModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="modalDishName"></h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <img id="modalDishImage" src="" alt="Dish Image" class="img-fluid mb-3">
+                    <p id="modalDishDescription" class="text-muted"></p>
+                    <div class="d-flex justify-content-between align-items-center mb-3">
+                        <h4 id="modalDishPrice" class="text-primary fw-bold mb-0"></h4>
+                        <div>
+                            <span id="modalDishRating" class="text-warning"></span>
+                            <small id="modalDishReviewCount" class="text-muted"></small>
+                        </div>
+                    </div>
+
+                    <div class="input-group mb-3">
+                        <label class="input-group-text">Quantity</label>
+                        <input type="number" id="dishQuantity" class="form-control" value="1" min="1" max="10">
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                    <button type="button" class="btn btn-primary" id="addToCartBtn">Add to Cart <i
+                            class="fas fa-shopping-cart"></i></button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="toast-container position-fixed bottom-0 end-0 p-3" style="z-index: 1100">
+        <div id="cartToast" class="toast" role="alert" aria-live="assertive" aria-atomic="true" data-bs-delay="3000">
+            <div class="toast-header">
+                <i class="fas fa-shopping-cart me-2 text-success"></i>
+                <strong class="me-auto">Cart Updated</strong>
+                <button type="button" class="btn-close" data-bs-dismiss="toast" aria-label="Close"></button>
+            </div>
+            <div class="toast-body" id="toastMessage">
+            </div>
+        </div>
+    </div>
+    <footer>
+        <div class="container">
+            © 2024 Vinegar Food Restaurant | All Rights Reserved
+        </div>
+    </footer>
+
+
+    <a href="cart.html" id="floatingCartBtn"
+        class="btn btn-warning shadow-lg rounded-pill position-fixed start-50 translate-middle-x bottom-0 mb-4 py-2 px-4 d-none"
+        style="z-index: 1050; font-weight: bold;">
+        <i class="fas fa-shopping-bag"></i> View Cart (<span id="floatCount">0</span>)
+    </a>
+
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script>
+
+        document.addEventListener('DOMContentLoaded', () => {
+            const mobileToggle = document.getElementById('mobile-toggle');
+            const navMenu = document.getElementById('nav-menu');
+            const dropdownTrigger = document.querySelector('.dropdown-trigger');
+
+            if (mobileToggle) {
+                mobileToggle.addEventListener('click', () => {
+                    navMenu.classList.toggle('active');
+                    const icon = mobileToggle.querySelector('i');
+                    if (navMenu.classList.contains('active')) {
+                        icon.classList.remove('fa-bars');
+                        icon.classList.add('fa-times');
+                    } else {
+                        icon.classList.remove('fa-times');
+                        icon.classList.add('fa-bars');
+                    }
+                });
+            }
+
+            if (dropdownTrigger) {
+                dropdownTrigger.addEventListener('click', (e) => {
+                    if (window.innerWidth <= 992) {
+                        if (e.target.closest('.nav-link')) {
+                            e.preventDefault();
+                            dropdownTrigger.classList.toggle('dropdown-active');
+                        }
+                    }
+                });
+            }
+
+            document.addEventListener('click', (e) => {
+                if (navMenu && mobileToggle && !navMenu.contains(e.target) && !mobileToggle.contains(e.target)) {
+                    navMenu.classList.remove('active');
+                    const icon = mobileToggle.querySelector('i');
+                    if (icon) {
+                        icon.classList.remove('fa-times');
+                        icon.classList.add('fa-bars');
+                    }
+                }
+            });
+        });
+
+
+        $(document).ready(function () {
+
+
+            $('.filter-bar a, .dropdown-menu a').on('click', function (e) {
+                var hash = this.hash;
+                if (hash) {
+                    e.preventDefault();
+                    $('html, body').animate({ scrollTop: $(hash).offset().top - 100 }, 800);
+                }
+            });
+
+
+            $(window).on('scroll', function () {
+                var scrollPos = $(document).scrollTop() + 100;
+                $('.cuisine-section').each(function () {
+                    var currId = $(this).attr('id');
+                    if ($(this).position().top <= scrollPos && $(this).position().top + $(this).height() > scrollPos) {
+                        $('.filter-bar a').removeClass("current");
+                        $('.filter-bar a[href="#' + currId + '"]').addClass("current");
+                    }
+                });
+            }).trigger('scroll');
+
+            var dishModalElement = document.getElementById('dishModal');
+            var cartToastElement = document.getElementById('cartToast');
+            var cartToast = cartToastElement ? new bootstrap.Toast(cartToastElement) : null;
+
+            if (dishModalElement) {
+                dishModalElement.addEventListener('show.bs.modal', function (event) {
+                    var button = event.relatedTarget;
+                    var $mealCard = $(button).closest('.meal-card');
+
+
+                    var dishId = $(button).data('dish-id');
+                    var dishName = $mealCard.find('h3').text();
+                    var dishPriceText = $mealCard.find('.price-order span').text();
+                    var dishImageSrc = $mealCard.find('img').attr('src');
+                    var dishDescription = $mealCard.find('p').text();
+                    var price = parseFloat(dishPriceText.replace('Rs. ', '').replace(',', ''));
+
+
+                    var rating = (Math.random() * (5.0 - 3.5) + 3.5).toFixed(1);
+                    var starIcons = '';
+                    for (let i = 0; i < 5; i++) {
+                        if (rating - i >= 1) starIcons += '<i class="fas fa-star"></i>';
+                        else if (rating - i >= 0.5) starIcons += '<i class="fas fa-star-half-alt"></i>';
+                        else starIcons += '<i class="far fa-star"></i>';
+                    }
+                    var reviewCount = '(' + (Math.floor(Math.random() * 80) + 20) + ' reviews)';
+
+                    var modal = $(this);
+                    modal.find('#modalDishName').text(dishName);
+                    modal.find('#modalDishImage').attr('src', dishImageSrc);
+                    modal.find('#modalDishDescription').text(dishDescription);
+                    modal.find('#modalDishPrice').text('Price: ' + dishPriceText);
+                    modal.find('#modalDishRating').html(starIcons);
+                    modal.find('#modalDishReviewCount').text(reviewCount);
+                    modal.find('#dishQuantity').val(1);
+
+                    var addToCartButton = modal.find('#addToCartBtn');
+                    addToCartButton.data({
+                        'dish-id': dishId,
+                        'dish-name': dishName,
+                        'dish-price-text': dishPriceText,
+                        'dish-image': dishImageSrc,
+                        'price': price
+                    });
+                });
+            }
+
+
+            $('#addToCartBtn').on('click', function () {
+                var $this = $(this);
+
+                var dishId = $this.data('dish-id');
+                var dishName = $this.data('dish-name');
+                var dishPriceText = $this.data('dish-price-text');
+                var dishImage = $this.data('dish-image');
+                var price = $this.data('price');
+                var quantity = parseInt($('#dishQuantity').val()) || 1;
+
+                let cart = JSON.parse(localStorage.getItem('vinegarCart')) || [];
+                let existingItemIndex = cart.findIndex(item => item.id == dishId);
+
+                if (existingItemIndex > -1) {
+                    cart[existingItemIndex].quantity += quantity;
+                } else {
+                    cart.push({
+                        id: dishId,
+                        name: dishName,
+                        price: price,
+                        priceText: dishPriceText,
+                        image: dishImage,
+                        quantity: quantity
+                    });
+                }
+
+                localStorage.setItem('vinegarCart', JSON.stringify(cart));
+
+                if (cartToast) {
+                    $('#toastMessage').text(quantity + ' x ' + dishName + ' added to cart.');
+                    cartToast.show();
+                }
+
+
+                var modalInstance = bootstrap.Modal.getInstance(dishModalElement);
+                if (modalInstance) modalInstance.hide();
+
+
+                updateCartCount();
+            });
+
+
+            updateCartCount();
+        });
+
+        function updateCartCount() {
+            let cart = JSON.parse(localStorage.getItem('vinegarCart')) || [];
+            let totalCount = cart.reduce((sum, item) => sum + item.quantity, 0);
+
+
+            let cartLink = $('a[href="cart.html"]');
+
+            if (cartLink.length && cartLink.find('#cartCounter').length === 0) {
+
+                if (!cartLink.is('#floatingCartBtn')) {
+                    cartLink.append(' <span class="badge bg-light text-dark ms-1" id="cartCounter">0</span>');
+                }
+            }
+            $('#cartCounter').text(totalCount);
+
+
+            $('#floatCount').text(totalCount);
+            if (totalCount > 0) {
+                $('#floatingCartBtn').removeClass('d-none').addClass('d-flex align-items-center gap-2');
+            } else {
+                $('#floatingCartBtn').addClass('d-none');
+            }
+        }
+    </script>
+</body>
+
+</html>

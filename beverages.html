@@ -1,0 +1,738 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Beverages Menu | Vinegar Food Restaurant</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&family=Roboto:wght@300;400;700&display=swap"
+        rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: "Roboto", sans-serif;
+            background: #f4f4f4;
+            color: #333;
+            overflow-x: hidden;
+        }
+
+        h1,
+        h2,
+        h3,
+        h4 {
+            font-family: 'Poppins', sans-serif;
+            font-weight: 700;
+        }
+
+        :root {
+            --primary-color: #c8102e;
+            --secondary-color: #ffcc00;
+            --dark-bg: #1a1a1a;
+            --text-light: #fff;
+            --dropdown-bg: #1a1a1a;
+        }
+
+        header {
+            background-color: var(--primary-color);
+            padding: 0 30px;
+            height: 80px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.4);
+        }
+
+        .navbar-brand {
+            display: flex;
+            align-items: center;
+            text-decoration: none;
+            color: var(--text-light);
+            font-family: 'Poppins', sans-serif;
+            font-weight: 700;
+            font-size: 1.3rem;
+            z-index: 1001;
+        }
+
+        .navbar-brand img {
+            height: 55px;
+            margin-right: 12px;
+        }
+
+        .nav-menu {
+            display: flex;
+            list-style: none;
+            margin: 0;
+            padding: 0;
+            align-items: center;
+            height: 100%;
+        }
+
+        .nav-item {
+            position: relative;
+            height: 100%;
+            display: flex;
+            align-items: center;
+        }
+
+        .nav-link {
+            color: var(--text-light);
+            text-decoration: none;
+            padding: 0 20px;
+            font-weight: 600;
+            font-size: 16px;
+            transition: color 0.3s;
+            display: flex;
+            align-items: center;
+            height: 100%;
+            cursor: pointer;
+        }
+
+        .nav-link:hover {
+            color: var(--secondary-color);
+            background-color: rgba(0, 0, 0, 0.1);
+        }
+
+        .nav-btn-link {
+            background-color: var(--secondary-color);
+            color: #000 !important;
+            padding: 10px 25px !important;
+            border-radius: 30px;
+            margin-left: 15px;
+            font-weight: 700 !important;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+            transition: all 0.3s ease;
+            height: auto !important;
+            align-self: center;
+        }
+
+        .nav-btn-link:hover {
+            background-color: #fff;
+            transform: translateY(-3px);
+        }
+
+        .dropdown-menu-custom {
+            position: absolute;
+            top: 100%;
+            left: 50%;
+            transform: translateX(-50%) translateY(20px);
+            background-color: var(--dropdown-bg);
+            min-width: 240px;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.7);
+            border-radius: 0 0 8px 8px;
+            border-top: 3px solid var(--secondary-color);
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease;
+            padding: 10px 0;
+            list-style: none;
+            z-index: 999;
+        }
+
+        .nav-item:hover .dropdown-menu-custom {
+            opacity: 1;
+            visibility: visible;
+            transform: translateX(-50%) translateY(0);
+        }
+
+        .dropdown-item-custom {
+            display: block;
+            padding: 12px 25px;
+            color: #ccc;
+            text-decoration: none;
+            font-size: 14px;
+            transition: all 0.2s;
+            border-left: 3px solid transparent;
+        }
+
+        .dropdown-item-custom:hover {
+            background-color: rgba(255, 255, 255, 0.05);
+            color: var(--secondary-color);
+            border-left: 3px solid var(--secondary-color);
+            padding-left: 35px;
+        }
+
+        .hamburger {
+            display: none;
+            cursor: pointer;
+            font-size: 24px;
+            color: var(--text-light);
+            z-index: 1001;
+        }
+
+        @media (max-width: 992px) {
+            .hamburger {
+                display: block;
+            }
+
+            .nav-menu {
+                position: fixed;
+                top: 0;
+                right: -100%;
+                width: 80%;
+                max-width: 300px;
+                height: 100vh;
+                background-color: #151515;
+                flex-direction: column;
+                align-items: flex-start;
+                padding-top: 90px;
+                transition: right 0.4s ease;
+                box-shadow: -5px 0 15px rgba(0, 0, 0, 0.7);
+                overflow-y: auto;
+            }
+
+            .nav-menu.active {
+                right: 0;
+            }
+
+            .nav-item {
+                width: 100%;
+                height: auto;
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .nav-link {
+                width: 100%;
+                padding: 20px;
+                justify-content: space-between;
+                border-bottom: 1px solid #222;
+            }
+
+            .nav-btn-link {
+                margin: 20px;
+                width: calc(100% - 40px);
+                text-align: center;
+                justify-content: center;
+                background-color: var(--secondary-color);
+            }
+
+            .dropdown-menu-custom {
+                position: static;
+                transform: none;
+                width: 100%;
+                box-shadow: none;
+                border-top: none;
+                background-color: #0f0f0f;
+                display: none;
+                opacity: 1;
+                visibility: visible;
+                padding: 0;
+            }
+
+            .nav-item.dropdown-active .dropdown-menu-custom {
+                display: block;
+            }
+        }
+
+        .menu-hero {
+            background: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)), url('https://images.unsplash.com/photo-1600891964599-f61ba0e24092?auto=format&fit=crop&w=1600&q=80');
+            background-size: cover;
+            background-position: center;
+            padding: 100px 20px;
+            text-align: center;
+            color: var(--text-light);
+        }
+
+        .menu-hero h1 {
+            font-size: 60px;
+            color: var(--secondary-color);
+            margin-bottom: 10px;
+        }
+
+        .filter-bar {
+            background: var(--dark-bg);
+            padding: 15px 0;
+            text-align: center;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+            border-bottom: 3px solid var(--primary-color);
+            position: sticky;
+            top: 80px;
+            z-index: 90;
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .filter-bar a {
+            color: #ddd;
+            text-decoration: none;
+            padding: 10px 18px;
+            margin: 5px 8px;
+            border-radius: 25px;
+            font-weight: 600;
+            transition: background 0.3s, color 0.3s;
+            display: inline-block;
+        }
+
+        .filter-bar a:hover,
+        .filter-bar a.current {
+            background: var(--primary-color);
+            color: var(--text-light);
+        }
+
+        .section-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 60px 20px;
+        }
+
+        .cuisine-section {
+            padding: 40px 0;
+            border-bottom: 4px solid #ddd;
+        }
+
+        .cuisine-header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .cuisine-header h2 {
+            font-size: 40px;
+            color: var(--dark-bg);
+            margin-bottom: 10px;
+        }
+
+        .meal-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .meal-card {
+            background: var(--text-light);
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s, box-shadow 0.3s;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .meal-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+        }
+
+        .meal-card img {
+            width: 100%;
+            height: 220px;
+            object-fit: cover;
+        }
+
+        .meal-details {
+            padding: 20px;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .meal-details h3 {
+            color: var(--primary-color);
+            margin-top: 0;
+            font-size: 24px;
+        }
+
+        .price-order {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: auto;
+            padding-top: 15px;
+            border-top: 1px dashed #eee;
+        }
+
+        .price-order span {
+            font-size: 24px;
+            font-weight: bold;
+            color: var(--secondary-color);
+        }
+
+        .order-btn {
+            background: var(--secondary-color);
+            color: var(--primary-color);
+            padding: 8px 20px;
+            border-radius: 20px;
+            text-decoration: none;
+            font-weight: bold;
+            border: 2px solid var(--secondary-color);
+            transition: 0.3s;
+        }
+
+        .order-btn:hover {
+            background: transparent;
+            border-color: var(--secondary-color);
+            color: var(--dark-bg);
+        }
+
+        footer {
+            background: var(--dark-bg);
+            color: #aaa;
+            text-align: center;
+            padding: 20px;
+            border-top: 1px solid #333;
+        }
+
+        #modalDishImage {
+            width: 100%;
+            height: 300px;
+            object-fit: cover;
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <a class="navbar-brand" href="index.html">
+            <img src="/gallery/logo new.png"
+                onerror="this.src='https://cdn-icons-png.flaticon.com/512/1046/1046774.png'" alt="Vinegar Logo">
+            <span>Vinegar Food</span>
+        </a>
+
+        <div class="hamburger" id="mobile-toggle">
+            <i class="fas fa-bars"></i>
+        </div>
+
+        <ul class="nav-menu" id="nav-menu">
+            <li class="nav-item">
+                <a href="index.html" class="nav-link">Home</a>
+            </li>
+
+            <li class="nav-item dropdown-trigger">
+                <a href="#" class="nav-link">
+                    Pages <i class="fas fa-chevron-down"></i>
+                </a>
+                <ul class="dropdown-menu-custom">
+                    <li><a href="about .html" class="dropdown-item-custom">About Us</a></li>
+                    <li><a href="gallery.html" class="dropdown-item-custom">Photo Gallery</a></li>
+                    <li><a href="catering.html" class="dropdown-item-custom">Catering Services</a></li>
+                    <li><a href="locations.html" class="dropdown-item-custom">Our Locations</a></li>
+                    <li><a href="sitemap.html" class="dropdown-item-custom">Site Map</a></li>
+                    <li><a href="feedback.html" class="dropdown-item-custom">Feedback</a></li>
+                    <li><a href="recipe.html" class="dropdown-item-custom">Recipe</a></li>
+                    <li><a href="awards.html" class="dropdown-item-custom">Awards</a></li>
+                    <li><a href="online tablebook.html" class="dropdown-item-custom">Book Table</a></li>
+                    <li><a href="faq.html" class="dropdown-item-custom">FAQ</a></li>
+                </ul>
+            </li>
+
+            <li class="nav-item dropdown-trigger">
+                <a href="meal.html" class="nav-link">
+                    Meals <i class="fas fa-chevron-down"></i>
+                </a>
+                <ul class="dropdown-menu-custom">
+                    <li><a href="meal.html#lunch" class="dropdown-item-custom">lunch</a></li>
+                    <li><a href="meal.html#dessert" class="dropdown-item-custom">Dessert</a></li>
+                    <li><a href="meal.html#beverages" class="dropdown-item-custom">Beverages</a></li>
+                    <li><a href="meal.html#desi" class="dropdown-item-custom">Desi</a></li>
+                </ul>
+            </li>
+
+            <li class="nav-item">
+                <a href="contant.html" class="nav-link">Contact</a>
+            </li>
+
+            <li class="nav-item">
+                <a href="cart.html" class="nav-link">
+                    <i class="fas fa-shopping-cart"></i> Cart
+                    <span class="badge bg-warning text-dark ms-1 rounded-pill" id="cartCounter">0</span>
+                </a>
+            </li>
+            <li class="nav-item">
+                <a href="loginpage.html" class="nav-link">Login</a>
+            </li>
+            <li class="nav-item">
+                <a href="signin.html" class="nav-link">signin</a>
+            </li>
+
+
+            <li class="nav-item">
+                <a href="meal.html" class="nav-link nav-btn-link">Order Now</a>
+            </li>
+        </ul>
+    </header>
+
+    <section class="menu-hero">
+        <h1>Refreshing Beverages</h1>
+        <p>From freshly squeezed juices to gourmet coffees, the perfect drink to complement your meal.</p>
+    </section>
+
+    <div class="filter-bar">
+        <a href="desi.html">🇮🇳 Desi </a>
+        <a href="chinese.html">🇨🇳 Chinese</a>
+        <a href="turkish.html">🇹🇷 Turkish </a>
+        <a href="italian.html">🇮🇹 Italian </a>
+        <a href="japanese.html">🇯🇵 Japanese </a>
+        <a href="mexican.html">🇲🇽 Mexican </a>
+        <a href="lunch.html"> Lunch </a>
+        <a href="snacks.html"> Snacks</a>
+        <a href="dessert.html"> Desserts</a>
+        <a href="beverages.html" class="current"> Beverages</a>
+    </div>
+
+    <main class="section-container">
+        <section id="beverages" class="cuisine-section">
+            <div class="cuisine-header">
+                <h2>Beverages Menu (10 Items)</h2>
+                <p>Thirst quenchers prepared with fresh ingredients.</p>
+            </div>
+            <div class="meal-grid">
+                <div class="meal-card">
+                    <img src="/gallery/Classic Mint Mojito.webp" alt="Mojito">
+                    <div class="meal-details">
+                        <h3>Classic Mint Mojito</h3>
+                        <p>Fresh lime juice, mint leaves, simple syrup, and sparkling soda.</p>
+                        <div class="price-order"><span>Rs. 350</span><a href="#" class="btn order-btn"
+                                data-bs-toggle="modal" data-bs-target="#dishModal" data-dish-id="91">Order Now</a></div>
+                    </div>
+                </div>
+                <div class="meal-card">
+                    <img src="/gallery/Iced Caramel Macchiato.webp" alt="Iced Latte">
+                    <div class="meal-details">
+                        <h3>Iced Caramel Macchiato</h3>
+                        <p>Vanilla syrup, milk, espresso, and rich caramel sauce over ice.</p>
+                        <div class="price-order"><span>Rs. 480</span><a href="#" class="btn order-btn"
+                                data-bs-toggle="modal" data-bs-target="#dishModal" data-dish-id="92">Order Now</a></div>
+                    </div>
+                </div>
+                <div class="meal-card">
+                    <img src="/gallery/Fresh Orange Juice.jpg" alt="Fresh Orange Juice">
+                    <div class="meal-details">
+                        <h3>Fresh Orange Juice</h3>
+                        <p>Hand-squeezed, 100% natural, no sugar added.</p>
+                        <div class="price-order"><span>Rs. 420</span><a href="#" class="btn order-btn"
+                                data-bs-toggle="modal" data-bs-target="#dishModal" data-dish-id="93">Order Now</a></div>
+                    </div>
+                </div>
+                <div class="meal-card">
+                    <img src="/gallery/Mango Lassi.jpg" alt="Mango Lassi">
+                    <div class="meal-details">
+                        <h3>Mango Lassi</h3>
+                        <p>Creamy, sweet Indian drink made with yogurt, mango pulp, and a touch of cardamom.</p>
+                        <div class="price-order"><span>Rs. 380</span><a href="#" class="btn order-btn"
+                                data-bs-toggle="modal" data-bs-target="#dishModal" data-dish-id="94">Order Now</a></div>
+                    </div>
+                </div>
+                <div class="meal-card">
+                    <img src="/gallery/Gourmet Hot Chocolate.jpg" alt="Hot Chocolate">
+                    <div class="meal-details">
+                        <h3>Gourmet Hot Chocolate</h3>
+                        <p>Rich dark chocolate melted into hot milk, topped with whipped cream and cocoa dust.</p>
+                        <div class="price-order"><span>Rs. 450</span><a href="#" class="btn order-btn"
+                                data-bs-toggle="modal" data-bs-target="#dishModal" data-dish-id="95">Order Now</a></div>
+                    </div>
+                </div>
+                <div class="meal-card">
+                    <img src="/gallery/Japanese Green Tea (Beverage).jpg" alt="Green Tea">
+                    <div class="meal-details">
+                        <h3>Japanese Green Tea</h3>
+                        <p>Authentic Sencha green tea, served hot or iced. (Japanese Classic)</p>
+                        <div class="price-order"><span>Rs. 300</span><a href="#" class="btn order-btn"
+                                data-bs-toggle="modal" data-bs-target="#dishModal" data-dish-id="96">Order Now</a></div>
+                    </div>
+                </div>
+                <div class="meal-card">
+                    <img src="/gallery/Diet Coke  Pepsi.webp" alt="Diet Soda">
+                    <div class="meal-details">
+                        <h3>Diet Coke / Pepsi</h3>
+                        <p>Your choice of chilled, refreshing diet soft drinks (can).</p>
+                        <div class="price-order"><span>Rs. 180</span><a href="#" class="btn order-btn"
+                                data-bs-toggle="modal" data-bs-target="#dishModal" data-dish-id="97">Order Now</a></div>
+                    </div>
+                </div>
+                <div class="meal-card">
+                    <img src="/gallery/Traditional Masala Chai.webp" alt="Masala Chai">
+                    <div class="meal-details">
+                        <h3>Traditional Masala Chai</h3>
+                        <p>Strong black tea brewed with milk and a blend of aromatic spices.</p>
+                        <div class="price-order"><span>Rs. 250</span><a href="#" class="btn order-btn"
+                                data-bs-toggle="modal" data-bs-target="#dishModal" data-dish-id="98">Order Now</a></div>
+                    </div>
+                </div>
+                <div class="meal-card">
+                    <img src="/gallery/Sparkling Strawberry Lemonade.jpg" alt="Lemonade">
+                    <div class="meal-details">
+                        <h3>Sparkling Strawberry Lemonade</h3>
+                        <p>Homemade lemonade mixed with sweet strawberry puree and sparkling water.</p>
+                        <div class="price-order"><span>Rs. 390</span><a href="#" class="btn order-btn"
+                                data-bs-toggle="modal" data-bs-target="#dishModal" data-dish-id="99">Order Now</a></div>
+                    </div>
+                </div>
+                <div class="meal-card">
+                    <img src="/gallery/Thick Oreo Milkshake.jpg" alt="Milkshake">
+                    <div class="meal-details">
+                        <h3>Thick Oreo Milkshake</h3>
+                        <p>Blended vanilla ice cream, milk, and crushed Oreo cookies.</p>
+                        <div class="price-order"><span>Rs. 520</span><a href="#" class="btn order-btn"
+                                data-bs-toggle="modal" data-bs-target="#dishModal" data-dish-id="100">Order Now</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <div class="modal fade" id="dishModal" tabindex="-1" aria-labelledby="dishModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="modalDishName"></h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <img id="modalDishImage" src="" alt="Dish Image" class="img-fluid mb-3">
+                    <p id="modalDishDescription" class="text-muted"></p>
+                    <div class="d-flex justify-content-between align-items-center mb-3">
+                        <h4 id="modalDishPrice" class="text-primary fw-bold mb-0"></h4>
+                        <div>
+                            <span id="modalDishRating" class="text-warning"></span>
+                            <small id="modalDishReviewCount" class="text-muted"></small>
+                        </div>
+                    </div>
+                    <div class="input-group mb-3">
+                        <label class="input-group-text">Quantity</label>
+                        <input type="number" id="dishQuantity" class="form-control" value="1" min="1" max="10">
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                    <button type="button" class="btn btn-primary" id="addToCartBtn">Add to Cart <i
+                            class="fas fa-shopping-cart"></i></button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="toast-container position-fixed bottom-0 end-0 p-3" style="z-index: 1100">
+        <div id="cartToast" class="toast" role="alert" aria-live="assertive" aria-atomic="true" data-bs-delay="3000">
+            <div class="toast-header">
+                <i class="fas fa-shopping-cart me-2 text-success"></i>
+                <strong class="me-auto">Cart Updated</strong>
+                <button type="button" class="btn-close" data-bs-dismiss="toast" aria-label="Close"></button>
+            </div>
+            <div class="toast-body" id="toastMessage"></div>
+        </div>
+    </div>
+
+    <footer>
+        <div class="container">
+            © 2024 Vinegar Food Restaurant | All Rights Reserved
+        </div>
+    </footer>
+
+    <a href="cart.html" id="floatingCartBtn"
+        class="btn btn-warning shadow-lg rounded-pill position-fixed start-50 translate-middle-x bottom-0 mb-4 py-2 px-4 d-none"
+        style="z-index: 1050; font-weight: bold;">
+        <i class="fas fa-shopping-bag"></i> View Cart (<span id="floatCount">0</span>)
+    </a>
+
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const mobileToggle = document.getElementById('mobile-toggle');
+            const navMenu = document.getElementById('nav-menu');
+            const dropdownTrigger = document.querySelector('.dropdown-trigger');
+
+            if (mobileToggle) {
+                mobileToggle.addEventListener('click', () => {
+                    navMenu.classList.toggle('active');
+                    const icon = mobileToggle.querySelector('i');
+                    if (navMenu.classList.contains('active')) {
+                        icon.classList.remove('fa-bars'); icon.classList.add('fa-times');
+                    } else {
+                        icon.classList.remove('fa-times'); icon.classList.add('fa-bars');
+                    }
+                });
+            }
+            if (dropdownTrigger) {
+                dropdownTrigger.addEventListener('click', (e) => {
+                    if (window.innerWidth <= 992) {
+                        if (e.target.closest('.nav-link')) { e.preventDefault(); dropdownTrigger.classList.toggle('dropdown-active'); }
+                    }
+                });
+            }
+        });
+
+        $(document).ready(function () {
+            var dishModalElement = document.getElementById('dishModal');
+            var cartToastElement = document.getElementById('cartToast');
+            var cartToast = cartToastElement ? new bootstrap.Toast(cartToastElement) : null;
+
+            if (dishModalElement) {
+                dishModalElement.addEventListener('show.bs.modal', function (event) {
+                    var button = event.relatedTarget;
+                    var $mealCard = $(button).closest('.meal-card');
+                    var dishId = $(button).data('dish-id');
+                    var dishName = $mealCard.find('h3').text();
+                    var dishPriceText = $mealCard.find('.price-order span').text();
+                    var dishImageSrc = $mealCard.find('img').attr('src');
+                    var dishDescription = $mealCard.find('p').text();
+                    var price = parseFloat(dishPriceText.replace('Rs. ', '').replace(',', ''));
+
+                    var rating = (Math.random() * (5.0 - 3.5) + 3.5).toFixed(1);
+                    var starIcons = '';
+                    for (let i = 0; i < 5; i++) {
+                        if (rating - i >= 1) starIcons += '<i class="fas fa-star"></i>';
+                        else if (rating - i >= 0.5) starIcons += '<i class="fas fa-star-half-alt"></i>';
+                        else starIcons += '<i class="far fa-star"></i>';
+                    }
+
+                    var modal = $(this);
+                    modal.find('#modalDishName').text(dishName);
+                    modal.find('#modalDishImage').attr('src', dishImageSrc);
+                    modal.find('#modalDishDescription').text(dishDescription);
+                    modal.find('#modalDishPrice').text('Price: ' + dishPriceText);
+                    modal.find('#modalDishRating').html(starIcons);
+                    modal.find('#dishQuantity').val(1);
+
+                    modal.find('#addToCartBtn').data({
+                        'dish-id': dishId, 'dish-name': dishName, 'dish-price-text': dishPriceText,
+                        'dish-image': dishImageSrc, 'price': price
+                    });
+                });
+            }
+
+            $('#addToCartBtn').on('click', function () {
+                var $this = $(this);
+                var dishId = $this.data('dish-id');
+                var dishName = $this.data('dish-name');
+                var dishPriceText = $this.data('dish-price-text');
+                var dishImage = $this.data('dish-image');
+                var price = $this.data('price');
+                var quantity = parseInt($('#dishQuantity').val()) || 1;
+
+                let cart = JSON.parse(localStorage.getItem('vinegarCart')) || [];
+                let existingItemIndex = cart.findIndex(item => item.id == dishId);
+
+                if (existingItemIndex > -1) { cart[existingItemIndex].quantity += quantity; }
+                else { cart.push({ id: dishId, name: dishName, price: price, priceText: dishPriceText, image: dishImage, quantity: quantity }); }
+
+                localStorage.setItem('vinegarCart', JSON.stringify(cart));
+                if (cartToast) { $('#toastMessage').text(quantity + ' x ' + dishName + ' added to cart.'); cartToast.show(); }
+                var modalInstance = bootstrap.Modal.getInstance(dishModalElement);
+                if (modalInstance) modalInstance.hide();
+                updateCartCount();
+            });
+            updateCartCount();
+        });
+
+        function updateCartCount() {
+            let cart = JSON.parse(localStorage.getItem('vinegarCart')) || [];
+            let totalCount = cart.reduce((sum, item) => sum + item.quantity, 0);
+            $('#cartCounter').text(totalCount);
+            $('#floatCount').text(totalCount);
+            if (totalCount > 0) { $('#floatingCartBtn').removeClass('d-none').addClass('d-flex align-items-center gap-2'); }
+            else { $('#floatingCartBtn').addClass('d-none'); }
+        }
+    </script>
+</body>
+
+</html>

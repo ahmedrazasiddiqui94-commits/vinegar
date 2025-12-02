@@ -1,0 +1,770 @@
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vinegar Food Gallery</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&family=Roboto:wght@300;400;700&display=swap"
+        rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <style>
+       :root {
+    --primary-color: #c8102e;
+    --secondary-color: #ffcc00;
+    --dark-bg: #111;
+    --text-light: #fff;
+   
+    --dropdown-bg: #1e1e1e; 
+}
+        body {
+            font-family: "Roboto", sans-serif;
+            margin: 0;
+            background: #f4f4f4;
+            color: #333;
+        }
+
+        h1,
+        h2,
+        h3,
+        h4 {
+            font-family: 'Poppins', sans-serif;
+            font-weight: 700;
+        }
+
+        header {
+            background-color: var(--primary-color);
+            padding: 0 30px;
+            height: 80px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.4);
+        }
+
+        .navbar-brand {
+            display: flex;
+            align-items: center;
+            color: var(--text-light);
+            font-weight: 700;
+            text-decoration: none;
+        }
+
+        .navbar-brand img {
+            height: 55px;
+            margin-right: 12px;
+        }
+
+        .nav-menu {
+            display: flex;
+            list-style: none;
+            margin: 0;
+            padding: 0;
+            align-items: center;
+            height: 100%;
+        }
+
+        .nav-item {
+            position: relative;
+            height: 100%;
+            display: flex;
+            align-items: center;
+        }
+
+        .nav-link {
+            color: var(--text-light);
+            text-decoration: none;
+            padding: 0 20px;
+            font-weight: 600;
+            font-size: 16px;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            cursor: pointer;
+        }
+
+        .nav-link:hover {
+            color: var(--secondary-color);
+            background-color: rgba(0, 0, 0, 0.1);
+        }
+
+        .nav-btn-link {
+            background-color: var(--secondary-color);
+            color: #000 !important;
+            padding: 10px 25px;
+            border-radius: 30px;
+            margin-left: 15px;
+            font-weight: 700;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+        }
+
+        .nav-btn-link:hover {
+            background-color: #fff;
+            transform: translateY(-3px);
+            box-shadow: 0 6px 15px rgba(0, 0, 0, 0.5);
+        }
+
+        .hamburger {
+            display: none;
+            cursor: pointer;
+            font-size: 24px;
+            color: var(--text-light);
+        }
+
+        @media(max-width:992px) {
+            .hamburger {
+                display: block;
+            }
+
+            .nav-menu {
+                position: fixed;
+                top: 0;
+                right: -100%;
+                width: 80%;
+                max-width: 300px;
+                height: 100vh;
+                background: #151515;
+                flex-direction: column;
+                padding-top: 90px;
+                transition: right 0.4s ease;
+            }
+
+            .nav-menu.active {
+                right: 0;
+            }
+
+            .nav-item {
+                width: 100%;
+                height: auto;
+                flex-direction: column;
+            }
+
+            .nav-link {
+                width: 100%;
+                padding: 20px;
+                border-bottom: 1px solid #222;
+            }
+
+            .nav-btn-link {
+                margin: 20px;
+                width: calc(100%-40px);
+                text-align: center;
+            }
+        }
+
+
+        header {
+            background-color: var(--primary-color);
+            padding: 0 30px;
+            height: 80px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.4);
+        }
+
+        .navbar-brand {
+            display: flex;
+            align-items: center;
+            text-decoration: none;
+            color: var(--text-light);
+            font-family: 'Poppins', sans-serif;
+            font-weight: 700;
+            font-size: 1.3rem;
+            z-index: 1001;
+        }
+
+        .navbar-brand img {
+            height: 55px;
+            margin-right: 12px;
+            border-radius: 0;
+            object-fit: contain;
+        }
+
+        .nav-menu {
+            display: flex;
+            list-style: none;
+            margin: 0;
+            padding: 0;
+            align-items: center;
+            height: 100%;
+        }
+
+        .nav-item {
+            position: relative;
+            height: 100%;
+            display: flex;
+            align-items: center;
+        }
+
+        .nav-link {
+            color: var(--text-light);
+            text-decoration: none;
+            padding: 0 20px;
+            font-weight: 600;
+            font-size: 16px;
+            transition: color 0.3s;
+            display: flex;
+            align-items: center;
+            height: 100%;
+            cursor: pointer;
+        }
+
+        .nav-link:hover {
+            color: var(--secondary-color);
+            background-color: rgba(0, 0, 0, 0.1);
+        }
+
+        .nav-link i {
+            margin-left: 8px;
+            font-size: 12px;
+            transition: transform 0.3s;
+        }
+
+        .nav-btn-link {
+            background-color: var(--secondary-color);
+            color: #000 !important;
+            padding: 10px 25px !important;
+            border-radius: 30px;
+            margin-left: 15px;
+            font-weight: 700 !important;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+            transition: all 0.3s ease;
+            height: auto !important;
+            align-self: center;
+        }
+
+        .nav-btn-link:hover {
+            background-color: #fff;
+            transform: translateY(-3px);
+            box-shadow: 0 6px 15px rgba(0, 0, 0, 0.5);
+        }
+
+        .dropdown-menu-custom {
+            position: absolute;
+            top: 100%;
+            left: 50%;
+            transform: translateX(-50%) translateY(20px);
+            background-color: var(--dropdown-bg);
+            min-width: 240px;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.7);
+            border-radius: 0 0 8px 8px;
+            border-top: 3px solid var(--secondary-color);
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease;
+            padding: 10px 0;
+            list-style: none;
+            z-index: 999;
+        }
+
+        .nav-item:hover .dropdown-menu-custom {
+            opacity: 1;
+            visibility: visible;
+            transform: translateX(-50%) translateY(0);
+        }
+
+        .nav-item:hover .nav-link i {
+            transform: rotate(180deg);
+        }
+
+        .dropdown-item-custom {
+            display: block;
+            padding: 12px 25px;
+            color: #ccc;
+            text-decoration: none;
+            font-size: 14px;
+            transition: all 0.2s;
+            border-left: 3px solid transparent;
+        }
+
+        .dropdown-item-custom:hover {
+            background-color: rgba(255, 255, 255, 0.05);
+            color: var(--secondary-color);
+            border-left: 3px solid var(--secondary-color);
+            padding-left: 35px;
+        }
+
+        .hamburger {
+            display: none;
+            cursor: pointer;
+            font-size: 24px;
+            color: var(--text-light);
+            z-index: 1001;
+        }
+
+        @media (max-width: 992px) {
+            .hamburger {
+                display: block;
+            }
+
+            .nav-menu {
+                position: fixed;
+                top: 0;
+                right: -100%;
+                width: 80%;
+                max-width: 300px;
+                height: 100vh;
+                background-color: #151515;
+                flex-direction: column;
+                align-items: flex-start;
+                padding-top: 90px;
+                transition: right 0.4s ease;
+                box-shadow: -5px 0 15px rgba(0, 0, 0, 0.7);
+                overflow-y: auto;
+            }
+
+            .nav-menu.active {
+                right: 0;
+            }
+
+            .nav-item {
+                width: 100%;
+                height: auto;
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .nav-link {
+                width: 100%;
+                padding: 20px;
+                justify-content: space-between;
+                border-bottom: 1px solid #222;
+            }
+
+            .nav-btn-link {
+                margin: 20px;
+                width: calc(100% - 40px);
+                text-align: center;
+                justify-content: center;
+                background-color: var(--secondary-color);
+            }
+
+            .dropdown-menu-custom {
+                position: static;
+                transform: none;
+                width: 100%;
+                box-shadow: none;
+                border-top: none;
+                background-color: #0f0f0f;
+                display: none;
+                opacity: 1;
+                visibility: visible;
+                padding: 0;
+            }
+
+            .nav-item.dropdown-active .dropdown-menu-custom {
+                display: block;
+            }
+
+            .nav-item.dropdown-active .nav-link i {
+                transform: rotate(180deg);
+            }
+
+            .dropdown-item-custom {
+                padding-left: 40px;
+                border-bottom: 1px solid #1a1a1a;
+            }
+        }
+
+        .section-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 60px 20px;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 38px;
+            color: var(--primary-color);
+            margin-bottom: 50px;
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 3px;
+            background: var(--secondary-color);
+        }
+
+        .gallery-filters {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .gallery-filters button {
+            padding: 10px 20px;
+            margin: 5px;
+            border: none;
+            border-radius: 30px;
+            background: var(--primary-color);
+            color: white;
+            cursor: pointer;
+            font-weight: 600;
+            transition: 0.3s;
+        }
+
+        .gallery-filters button.active,
+        .gallery-filters button:hover {
+            background: var(--secondary-color);
+            color: #000;
+        }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 20px;
+        }
+
+        .gallery-grid img {
+            width: 100%;
+            height: 180px;
+            object-fit: cover;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .gallery-grid img:hover {
+            transform: scale(1.05);
+        }
+
+        .lightbox {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.8);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            visibility: hidden;
+            opacity: 0;
+            transition: 0.3s;
+            z-index: 999;
+        }
+
+        .lightbox.active {
+            visibility: visible;
+            opacity: 1;
+        }
+
+        .lightbox img {
+            max-width: 100%;
+            max-height: 60%;
+            border-radius: 10px;
+        }
+
+        .lightbox .close {
+            position: absolute;
+            top: 20px;
+            right: 30px;
+            font-size: 32px;
+            color: white;
+            cursor: pointer;
+            font-weight: bold;
+        }
+    </style>
+
+</head>
+
+<body>
+
+<header>
+    <a class="navbar-brand" href="index.html">
+        <img src="./gallery/logo new.png" onerror="this.src='https://cdn-icons-png.flaticon.com/512/1046/1046774.png'" alt="Vinegar Logo"> 
+        <span>Vinegar Food</span>
+    </a>
+
+    <div class="hamburger" id="mobile-toggle">
+        <i class="fas fa-bars"></i>
+    </div>
+    
+    <ul class="nav-menu" id="nav-menu">
+        <li class="nav-item">
+            <a href="index.html" class="nav-link">Home</a>
+        </li>
+
+        <li class="nav-item dropdown-trigger">
+            <a href="#" class="nav-link">
+                Pages <i class="fas fa-chevron-down"></i>
+            </a>
+            <ul class="dropdown-menu-custom">
+                <li><a href="about .html" class="dropdown-item-custom">About Us</a></li>
+                <li><a href="gallery.html" class="dropdown-item-custom">Photo Gallery</a></li>
+                <li><a href="catering.html" class="dropdown-item-custom">Catering Services</a></li>
+                <li><a href="locations.html" class="dropdown-item-custom">Our Locations</a></li>
+                <li><a href="sitemap.html" class="dropdown-item-custom">Site Map</a></li>
+                <li><a href="feedback.html" class="dropdown-item-custom">Feedback</a></li>
+                <li><a href="recipe.html" class="dropdown-item-custom">Recipe</a></li>
+                <li><a href="awards.html" class="dropdown-item-custom">Awards</a></li>
+                <li><a href="online tablebook.html" class="dropdown-item-custom">Book Table</a></li>
+                <li><a href="faq.html" class="dropdown-item-custom">FAQ</a></li>
+            </ul>
+        </li>
+
+        <li class="nav-item dropdown-trigger">
+            <a href="meal.html" class="nav-link">
+                Meals <i class="fas fa-chevron-down"></i>
+            </a>
+            <ul class="dropdown-menu-custom">
+                <li><a href="meal.html#lunch" class="dropdown-item-custom">lunch</a></li>
+                <li><a href="meal.html#dessert" class="dropdown-item-custom">Dessert</a></li>
+                <li><a href="meal.html#beverages" class="dropdown-item-custom">Beverages</a></li>
+                <li><a href="meal.html#desi" class="dropdown-item-custom">Desi</a></li>
+            </ul>
+        </li>
+
+        <li class="nav-item">
+            <a href="contant.html" class="nav-link">Contact</a>
+        </li>
+
+        <li class="nav-item">
+            <a href="cart.html" class="nav-link">
+                <i class="fas fa-shopping-cart"></i> Cart 
+                <span class="badge bg-warning text-dark ms-1 rounded-pill" id="cartCounter">0</span>
+            </a>
+        </li>
+        <li class="nav-item">
+            <a href="loginpage.html" class="nav-link">Login</a>
+        </li>
+<li class="nav-item">
+            <a href="signin.html" class="nav-link">signin</a>
+        </li>
+
+        
+        <li class="nav-item">
+            <a href="meal.html" class="nav-link nav-btn-link">Order Now</a>
+        </li>
+    </ul>
+</header>
+
+    <section class="section-container">
+        <h2 class="section-title">Our Gallery</h2>
+        <div class="gallery-filters">
+            <button class="filter-btn active" data-cat="all">All</button>
+            <button class="filter-btn" data-cat="desi">Desi</button>
+            <button class="filter-btn" data-cat="chinese">Chinese</button>
+            <button class="filter-btn" data-cat="italian">Italian</button>
+            <button class="filter-btn" data-cat="japanese">Japanese</button>
+            <button class="filter-btn" data-cat="mexican">Mexican</button>
+            <button class="filter-btn" data-cat="turkish">Turkish</button>
+        </div>
+        <div class="gallery-grid" id="gallery">
+       
+            <img src="https://i.pinimg.com/1200x/1a/59/f0/1a59f0e988c227075ce7a6e261f9f362.jpg" alt="Desi Dish 1"
+                data-cat="desi">
+            <img src="https://i.pinimg.com/736x/81/63/c6/8163c63b81f732fb93fe03951c7a6306.jpg" alt="Desi Dish 2"
+                data-cat="desi">
+            <img src="https://i.pinimg.com/736x/b4/7f/cd/b47fcdbfe6bef8fb71117b5d66f1a170.jpg" alt="Desi Dish 1"
+                data-cat="desi">
+            <img src="https://i.pinimg.com/1200x/7f/6d/3e/7f6d3ebdca842e61864b698a277c5418.jpg" alt="Desi Dish 1"
+                data-cat="desi">
+            <img src="https://i.pinimg.com/736x/ef/bd/1b/efbd1be57963bb713cd0db8ada022001.jpg" alt="Desi Dish 1"
+                data-cat="desi">
+            <img src="https://i.pinimg.com/736x/71/f3/7c/71f37cc000a3b55bf478763e265c2757.jpg" alt="Desi Dish 1"
+                data-cat="desi">
+            <img src="https://i.pinimg.com/736x/45/cc/cb/45cccb962317ee614674469f0a8760c7.jpg" alt="Desi Dish 1"
+                data-cat="desi">
+            <img src="https://i.pinimg.com/736x/13/a2/e5/13a2e5e8b1df61e188c324ceae6c0941.jpg" alt="Desi Dish 1"
+                data-cat="desi">
+            <img src="https://i.pinimg.com/1200x/82/5c/01/825c01786eead0aa450390265a1a704a.jpg" alt="Desi Dish 1"
+                data-cat="desi">
+            <img src="https://i.pinimg.com/736x/f5/f9/62/f5f96253d8457dc7a107157ceae08470.jpg" alt="Desi Dish 1"
+                data-cat="desi">
+            <img src="https://i.pinimg.com/736x/a9/3d/77/a93d77d3e242262f2c919bf66aef5b39.jpg" alt="Desi Dish 1"
+                data-cat="desi">
+            <img src="https://i.pinimg.com/736x/e3/80/16/e3801693808a0d13580dea4c934980f2.jpg" alt="Desi Dish 1"
+                data-cat="desi">
+
+            <!-- Chinese Category -->
+            <img src="https://i.pinimg.com/1200x/b4/b1/44/b4b14477b497e09997d3a74671e7f71d.jpg" alt="Chinese Dish 1"
+                data-cat="chinese">
+            <img src="https://i.pinimg.com/1200x/e0/dd/c0/e0ddc0615de172b35cc1d5b838772c4e.jpg" alt="Chinese Dish 2"
+                data-cat="chinese">
+            <img src="https://i.pinimg.com/1200x/8a/56/32/8a56328ebca78d438efe1a8ce466fc6b.jpg" alt="Chinese Dish 2"
+                data-cat="chinese">
+            <img src="https://i.pinimg.com/1200x/45/1b/d7/451bd7e0dac0b777a8eafb96a1162114.jpg" alt="Chinese Dish 2"
+                data-cat="chinese">
+            <img src="https://i.pinimg.com/1200x/c1/2e/ce/c12ecef2e5ec42ceec6d250e38c1476d.jpg" alt="Chinese Dish 2"
+                data-cat="chinese">
+            <img src="https://i.pinimg.com/1200x/b5/f6/1c/b5f61cafee9f2bad1302949adb7af66f.jpg" alt="Chinese Dish 2"
+                data-cat="chinese">
+            <img src="https://i.pinimg.com/736x/0d/6f/5e/0d6f5e7c0ad4a6d5a039577458c79166.jpg" alt="Chinese Dish 2"
+                data-cat="chinese">
+            <img src="https://i.pinimg.com/1200x/e5/0c/2a/e50c2a3e83fad00c8144671c6fcdeca2.jpg" alt="Chinese Dish 2"
+                data-cat="chinese">
+            <img src="https://i.pinimg.com/1200x/18/81/78/1881780089b1b78192277740618e3c51.jpg" alt="Chinese Dish 2"
+                data-cat="chinese">
+            <img src="https://i.pinimg.com/736x/5c/4d/aa/5c4daa4e61476ee3cbf6cc9828e842ed.jpg" alt="Chinese Dish 2"
+                data-cat="chinese">
+            <img src="https://i.pinimg.com/1200x/46/4c/d7/464cd7b759efa52eb7c1305caed09dcd.jpg" alt="Chinese Dish 2"
+                data-cat="chinese">
+            <img src="https://i.pinimg.com/736x/86/b0/60/86b060ae51129bc728941842bffba502.jpg" alt="Chinese Dish 2"
+                data-cat="chinese">
+            <!-- Italian -->
+            <img src="https://i.pinimg.com/736x/b7/32/84/b732847d2b6dba5ec3f7a43199704574.jpg" alt="Italian Dish 1"
+                data-cat="italian">
+            <img src="https://i.pinimg.com/1200x/3c/a9/9a/3ca99a55d718100b7dc154093d704410.jpg" alt="Italian Dish 2"
+                data-cat="italian">
+            <img src="https://i.pinimg.com/1200x/df/6f/76/df6f76a785a000a1cb95387cbfd2d39d.jpg" alt="Italian Dish 2"
+                data-cat="italian">
+            <img src="https://i.pinimg.com/1200x/8d/6f/37/8d6f3766ce5f7a3653471b22c95347bb.jpg" alt="Italian Dish 2"
+                data-cat="italian">
+            <img src="https://i.pinimg.com/736x/70/34/be/7034beb803ecec9119f7ce33ad643445.jpg" alt="Italian Dish 2"
+                data-cat="italian">
+            <img src="https://i.pinimg.com/736x/68/c3/1e/68c31e7ad0d285e0e5dd8ce574d75af0.jpg" alt="Italian Dish 2"
+                data-cat="italian">
+            <img src="https://i.pinimg.com/736x/bd/89/55/bd895524a79b1aca98714213335adb28.jpg" alt="Italian Dish 2"
+                data-cat="italian">
+            <img src="https://i.pinimg.com/1200x/9d/2f/62/9d2f62b46c1a23bd26df0d455c3a388f.jpg" alt="Italian Dish 2"
+                data-cat="italian">
+            <img src="https://i.pinimg.com/1200x/24/1f/40/241f40cdb81ee38b3d1e87a593c5ace7.jpg" alt="Italian Dish 2"
+                data-cat="italian">
+            <img src="https://i.pinimg.com/1200x/a1/cf/56/a1cf56db16d6d2d53465dbece6d86d62.jpg" alt="Italian Dish 2"
+                data-cat="italian">
+            <img src="https://i.pinimg.com/1200x/9a/97/ce/9a97ce6a4cb1e8dc37d7f78ad67715a6.jpg" alt="Italian Dish 2"
+                data-cat="italian">
+            <img src="https://i.pinimg.com/736x/4b/4e/69/4b4e69f098d6633e60d7ef38ae719b6b.jpg" alt="Italian Dish 2"
+                data-cat="italian">
+            <!-- Japanese -->
+            <img src="https://i.pinimg.com/1200x/d6/8a/be/d68abeeccb103fdff55b6f662650a63c.jpg" alt="Japanese Dish 1"
+                data-cat="japanese">
+            <img src="https://i.pinimg.com/1200x/f5/fa/67/f5fa677cbc0190cea0a7a8f46551c789.jpg" alt="Japanese Dish 2"
+                data-cat="japanese">
+            <img src="https://i.pinimg.com/1200x/0f/02/23/0f02235e0a8ceb2ec5253431fe84c43a.jpg" alt="Japanese Dish 2"
+                data-cat="japanese">
+            <img src="https://i.pinimg.com/1200x/f0/3a/c2/f03ac25fc5b2052d013fde80741c4a62.jpg" alt="Japanese Dish 2"
+                data-cat="japanese">
+            <img src="https://i.pinimg.com/1200x/07/85/25/078525735761c9876b1a011b21c55078.jpg" alt="Japanese Dish 2"
+                data-cat="japanese">
+            <img src="https://i.pinimg.com/736x/6b/10/ad/6b10ad74439945865103dd7dfb30a027.jpg" alt="Japanese Dish 2"
+                data-cat="japanese">
+            <img src="https://i.pinimg.com/736x/d3/da/4a/d3da4ab206093cff167a4f413bacb8fa.jpg" alt="Japanese Dish 2"
+                data-cat="japanese">
+            <img src="https://i.pinimg.com/1200x/f3/0f/51/f30f516ac98b57a83926dd6b40ba9e75.jpg" alt="Japanese Dish 2"
+                data-cat="japanese">
+            <img src="https://i.pinimg.com/736x/62/b9/c4/62b9c4490d8a04460e47467a86ec9f1d.jpg" alt="Japanese Dish 2"
+                data-cat="japanese">
+            <img src="https://i.pinimg.com/1200x/23/34/09/23340976a7d4b02237281e2db52b9c33.jpg" alt="Japanese Dish 2"
+                data-cat="japanese">
+            <img src="https://i.pinimg.com/736x/74/58/a1/7458a174ba04fd5cdb817c8236815fd8.jpg" alt="Japanese Dish 2"
+                data-cat="japanese">
+            <img src="https://i.pinimg.com/1200x/fb/b6/d1/fbb6d19a37a644fc569db801030ad65c.jpg" alt="Japanese Dish 2"
+                data-cat="japanese">
+            <!-- Mexican -->
+            <img src="https://i.pinimg.com/736x/1a/32/0a/1a320a19e5bc811a07853527ab5ce1be.jpg" alt="Mexican Dish 1"
+                data-cat="mexican">
+            <img src="https://i.pinimg.com/1200x/76/47/f7/7647f746ae62ff7d0b1dbd4e6a32c6cd.jpg" alt="Mexican Dish 2"
+                data-cat="mexican">
+            <img src="https://i.pinimg.com/736x/e6/62/87/e662870343c629b252d86429996ba2f9.jpg" alt="Mexican Dish 2"
+                data-cat="mexican">
+            <img src="https://i.pinimg.com/736x/50/3e/85/503e8514ec39a64e3632b3136aa2b6d6.jpg" alt="Mexican Dish 2"
+                data-cat="mexican">
+            <img src="https://i.pinimg.com/736x/78/4b/a6/784ba61406c5415aef1577f7f113991c.jpg" alt="Mexican Dish 2"
+                data-cat="mexican">
+            <img src="https://i.pinimg.com/736x/6d/c2/d3/6dc2d3bc4336ce63b7ab188b0bd128c2.jpg" alt="Mexican Dish 2"
+                data-cat="mexican">
+            <img src="https://i.pinimg.com/736x/47/53/2e/47532e7b8db5338c63e56e91c26d7909.jpg" alt="Mexican Dish 2"
+                data-cat="mexican">
+            <img src="https://i.pinimg.com/1200x/76/70/00/7670006e3f943ef0ba93c3638ead53cb.jpg" alt="Mexican Dish 2"
+                data-cat="mexican">
+            <img src="https://i.pinimg.com/1200x/75/08/54/750854d47858acdb2a0fbe19d81b33f7.jpg" alt="Mexican Dish 2"
+                data-cat="mexican">
+            <img src="https://i.pinimg.com/736x/61/6d/44/616d44ae20ea2eb2df4b81b7cae0637b.jpg" alt="Mexican Dish 2"
+                data-cat="mexican">
+            <img src="https://i.pinimg.com/736x/1c/1c/51/1c1c51daef7442a8dd05bfe82037cdf5.jpg" alt="Mexican Dish 2"
+                data-cat="mexican">
+            <img src="https://i.pinimg.com/736x/9a/b6/d8/9ab6d89d6539a5fd5f684f3e80ae2e3e.jpg" alt="Mexican Dish 2"
+                data-cat="mexican">
+            <!-- Turkish -->
+            <img src="https://i.pinimg.com/1200x/61/78/99/617899f6895146944a4d10489c1abb1a.jpg" alt="Turkish Dish 1"
+                data-cat="turkish">
+            <img src="https://i.pinimg.com/1200x/23/8e/fa/238efa7fc0a285594281526095656b5f.jpg" alt="Turkish Dish 2"
+                data-cat="turkish">
+            <img src="https://i.pinimg.com/1200x/de/cb/84/decb84b9672ecaf14db72f877a333a86.jpg" alt="Turkish Dish 2"
+                data-cat="turkish">
+            <img src="https://i.pinimg.com/736x/60/c1/81/60c1816ea3f95da83c9cb3cea0c85b94.jpg" alt="Turkish Dish 2"
+                data-cat="turkish">
+            <img src="https://i.pinimg.com/736x/03/2f/6c/032f6c3314ca36a15c8d2eb589935a40.jpg" alt="Turkish Dish 2"
+                data-cat="turkish">
+            <img src="https://i.pinimg.com/736x/23/b6/42/23b642216bf3bf31fcfdb373b0cf4c68.jpg" alt="Turkish Dish 2"
+                data-cat="turkish">
+            <img src="https://i.pinimg.com/1200x/03/0e/ea/030eea54fb012d1d5ab14001b347c022.jpg" alt="Turkish Dish 2"
+                data-cat="turkish">
+            <img src="https://i.pinimg.com/1200x/4f/97/98/4f9798704d2d000fd662483379cddb70.jpg" alt="Turkish Dish 2"
+                data-cat="turkish">
+            <img src="https://i.pinimg.com/736x/d2/9b/0b/d29b0b4388940df274e36433fbb33c41.jpg" alt="Turkish Dish 2"
+                data-cat="turkish">
+            <img src="https://i.pinimg.com/736x/d5/f3/bc/d5f3bc4b7956cf263c2d1db5a7c55970.jpg" alt="Turkish Dish 2"
+                data-cat="turkish">
+            <img src="https://i.pinimg.com/736x/cb/1c/ce/cb1cce1a6fe82f7d33bca0bc18dcdb10.jpg" alt="Turkish Dish 2"
+                data-cat="turkish">
+            <img src="https://i.pinimg.com/736x/64/af/fb/64affbee7a5a353821b6f97b76d43c53.jpg" alt="Turkish Dish 2"
+                data-cat="turkish">
+            
+        </div>
+    </section>
+
+    <div class="lightbox" id="lightbox">
+        <span class="close" id="lightbox-close">&times;</span>
+        <img src="" alt="Large View" id="lightbox-img">
+    </div>
+
+    <footer
+        style="background:var(--dark-bg); color:#aaa; text-align:center; padding:20px; margin-top:0; border-top:1px solid #333;">
+        © 2025 Vinegar Food Restaurant — The Taste You Deserve | JADONS Ltd.
+    </footer>
+
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+
+    <script>
+        $(document).ready(function () {
+         
+            $('#mobile-toggle').click(function () {
+                $('#nav-menu').toggleClass('active');
+                $(this).find('i').toggleClass('fa-bars fa-times');
+            });
+
+        
+            $('.filter-btn').click(function () {
+                $('.filter-btn').removeClass('active');
+                $(this).addClass('active');
+                const cat = $(this).data('cat');
+                $('#gallery img').each(function () {
+                    if (cat === 'all' || $(this).data('cat') === cat) $(this).show();
+                    else $(this).hide();
+                });
+            });
+
+            $('#gallery img').click(function () {
+                $('#lightbox-img').attr('src', $(this).attr('src'));
+                $('#lightbox').addClass('active');
+            });
+            $('#lightbox-close, #lightbox').click(function (e) {
+                if (e.target.id === 'lightbox' || e.target.id === 'lightbox-close') {
+                    $('#lightbox').removeClass('active');
+                }
+            });
+        });
+    </script>
+
+</body>
+
+</html>

@@ -1,0 +1,614 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vinegar Food | Frequently Asked Questions</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&family=Roboto:wght@300;400;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <style>
+        :root {
+            --primary-color: #c8102e;
+            --secondary-color: #ffcc00;
+            --dark-bg: #111;
+            --text-light: #fff;
+            --dropdown-bg: #1a1a1a;
+            --bg-color: #f4f7f6;
+        }
+
+        body {
+            margin: 0;
+            font-family: "Roboto", sans-serif;
+            background: var(--bg-color);
+            color: #333;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        h1,
+        h2,
+        h3,
+        h4 {
+            font-family: 'Poppins', sans-serif;
+            font-weight: 700;
+        }
+
+        header {
+            background-color: var(--primary-color);
+            padding: 0 30px;
+            height: 80px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.4);
+        }
+
+        .navbar-brand {
+            display: flex;
+            align-items: center;
+            text-decoration: none;
+            color: var(--text-light);
+            font-family: 'Poppins', sans-serif;
+            font-weight: 700;
+            font-size: 1.3rem;
+            z-index: 1001;
+        }
+
+        .navbar-brand img {
+            height: 55px;
+            margin-right: 12px;
+            object-fit: contain;
+        }
+
+        .nav-menu {
+            display: flex;
+            list-style: none;
+            margin: 0;
+            padding: 0;
+            align-items: center;
+            height: 100%;
+        }
+
+        .nav-item {
+            position: relative;
+            height: 100%;
+            display: flex;
+            align-items: center;
+        }
+
+        .nav-link {
+            color: var(--text-light);
+            text-decoration: none;
+            padding: 0 20px;
+            font-weight: 600;
+            font-size: 16px;
+            transition: color 0.3s;
+            display: flex;
+            align-items: center;
+            height: 100%;
+            cursor: pointer;
+        }
+
+        .nav-link:hover {
+            color: var(--secondary-color);
+            background-color: rgba(0, 0, 0, 0.1);
+        }
+
+        .nav-btn-link {
+            background-color: var(--secondary-color);
+            color: #000 !important;
+            padding: 10px 25px !important;
+            border-radius: 30px;
+            margin-left: 15px;
+            font-weight: 700 !important;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+            transition: all 0.3s ease;
+            height: auto !important;
+            align-self: center;
+        }
+
+        .nav-btn-link:hover {
+            background-color: #fff;
+            transform: translateY(-3px);
+            box-shadow: 0 6px 15px rgba(0, 0, 0, 0.5);
+        }
+
+        .dropdown-menu-custom {
+            position: absolute;
+            top: 100%;
+            left: 50%;
+            transform: translateX(-50%) translateY(20px);
+            background-color: var(--dropdown-bg);
+            min-width: 240px;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.7);
+            border-radius: 0 0 8px 8px;
+            border-top: 3px solid var(--secondary-color);
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease;
+            padding: 10px 0;
+            list-style: none;
+            z-index: 999;
+        }
+
+        .nav-item:hover .dropdown-menu-custom {
+            opacity: 1;
+            visibility: visible;
+            transform: translateX(-50%) translateY(0);
+        }
+
+        .dropdown-item-custom {
+            display: block;
+            padding: 12px 25px;
+            color: #ccc;
+            text-decoration: none;
+            font-size: 14px;
+            transition: all 0.2s;
+            border-left: 3px solid transparent;
+        }
+
+        .dropdown-item-custom:hover {
+            background-color: rgba(255, 255, 255, 0.05);
+            color: var(--secondary-color);
+            border-left: 3px solid var(--secondary-color);
+            padding-left: 35px;
+        }
+
+
+        .hamburger {
+            display: none;
+            cursor: pointer;
+            font-size: 24px;
+            color: var(--text-light);
+            z-index: 1001;
+        }
+
+        @media (max-width: 992px) {
+            .hamburger {
+                display: block;
+            }
+
+            .nav-menu {
+                position: fixed;
+                top: 0;
+                right: -100%;
+                width: 80%;
+                max-width: 300px;
+                height: 100vh;
+                background-color: #151515;
+                flex-direction: column;
+                align-items: flex-start;
+                padding-top: 90px;
+                transition: right 0.4s ease;
+                box-shadow: -5px 0 15px rgba(0, 0, 0, 0.7);
+                overflow-y: auto;
+            }
+
+            .nav-menu.active {
+                right: 0;
+            }
+
+            .nav-item {
+                width: 100%;
+                height: auto;
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .nav-link {
+                width: 100%;
+                padding: 20px;
+                border-bottom: 1px solid #222;
+                justify-content: space-between;
+            }
+
+            .dropdown-menu-custom {
+                position: static;
+                transform: none;
+                width: 100%;
+                display: none;
+                opacity: 1;
+                visibility: visible;
+                padding: 0;
+            }
+
+            .nav-item.dropdown-active .dropdown-menu-custom {
+                display: block;
+            }
+        }
+
+
+        .faq-header {
+            background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)), url('https://images.unsplash.com/photo-1552566626-52f8b828add9?auto=format&fit=crop&w=1600&q=80');
+            background-size: cover;
+            background-position: center;
+            padding: 120px 20px 80px;
+            text-align: center;
+            color: #fff;
+        }
+
+        .faq-header h1 {
+            font-size: 3rem;
+            margin-bottom: 10px;
+            color: var(--secondary-color);
+        }
+
+        .faq-header p {
+            font-size: 1.2rem;
+            max-width: 700px;
+            margin: 0 auto;
+            font-weight: 300;
+        }
+
+        .faq-container {
+            max-width: 900px;
+            margin: 60px auto;
+            padding: 0 20px;
+            flex: 1;
+        }
+
+        .accordion-item {
+            border: 1px solid #e0e0e0;
+            margin-bottom: 15px;
+            border-radius: 12px !important;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+            transition: all 0.3s ease;
+        }
+
+        .accordion-button {
+            font-weight: 600;
+            color: var(--dark-bg);
+            background-color: #fff;
+            padding: 20px 25px;
+            font-size: 17px;
+            border-radius: 12px !important;
+            transition: all 0.3s ease;
+        }
+
+
+        .accordion-button:not(.collapsed) {
+            background-color: var(--primary-color);
+            color: #fff;
+            box-shadow: none;
+            border-bottom: 1px solid var(--primary-color);
+            /* Separator on collapse */
+            border-radius: 12px 12px 0 0 !important;
+        }
+
+        .accordion-button:not(.collapsed)::after {
+            background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='%23ffffff'%3e%3cpath fill-rule='evenodd' d='M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z'/%3e%3c/svg%3e");
+        }
+
+        .accordion-button:focus {
+            box-shadow: none;
+            border-color: rgba(0, 0, 0, 0.1);
+        }
+
+        /* Answer Body */
+        .accordion-body {
+            font-size: 16px;
+            line-height: 1.7;
+            color: #555;
+            background: #fff;
+            padding: 25px;
+            border-top: 1px solid #eee;
+        }
+
+        .accordion-body a {
+            color: var(--primary-color);
+            font-weight: 500;
+            text-decoration: none;
+        }
+
+        .accordion-body a:hover {
+            text-decoration: underline;
+        }
+
+
+        /* Still Have Questions Section (CTA) */
+        .help-section {
+            text-align: center;
+            margin-top: 50px;
+            margin-bottom: 50px;
+            padding: 40px;
+            background: var(--dark-bg);
+            border-radius: 10px;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
+            color: #fff;
+        }
+
+        .help-section h3 {
+            color: var(--secondary-color);
+            margin-bottom: 15px;
+            font-size: 2rem;
+        }
+
+        .help-section p {
+            color: #ccc;
+            margin-bottom: 25px;
+        }
+
+        .help-section .btn-contact {
+            background: var(--primary-color);
+            color: white;
+            padding: 12px 30px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: background 0.3s;
+        }
+
+        .help-section .btn-contact:hover {
+            background: #a50d24;
+        }
+
+        /* Footer */
+        footer {
+            background: var(--dark-bg);
+            color: #aaa;
+            text-align: center;
+            padding: 20px;
+            font-size: 14px;
+            margin-top: auto;
+            border-top: 1px solid #333;
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <a class="navbar-brand" href="index.html">
+            <img src="./gallery/logo new.png"
+                onerror="this.src='https://cdn-icons-png.flaticon.com/512/1046/1046774.png'" alt="Vinegar Logo">
+            <span>Vinegar Food</span>
+        </a>
+
+        <div class="hamburger" id="mobile-toggle">
+            <i class="fas fa-bars"></i>
+        </div>
+
+        <ul class="nav-menu" id="nav-menu">
+            <li class="nav-item">
+                <a href="index.html" class="nav-link">Home</a>
+            </li>
+
+            <li class="nav-item dropdown-trigger">
+                <a href="#" class="nav-link">
+                    Pages <i class="fas fa-chevron-down"></i>
+                </a>
+                <ul class="dropdown-menu-custom">
+                    <li><a href="about .html" class="dropdown-item-custom">About Us</a></li>
+                    <li><a href="gallery.html" class="dropdown-item-custom">Photo Gallery</a></li>
+                    <li><a href="catering.html" class="dropdown-item-custom">Catering Services</a></li>
+                    <li><a href="locations.html" class="dropdown-item-custom">Our Locations</a></li>
+                    <li><a href="sitemap.html" class="dropdown-item-custom">Site Map</a></li>
+                    <li><a href="feedback.html" class="dropdown-item-custom">Feedback</a></li>
+                    <li><a href="recipe.html" class="dropdown-item-custom">Recipe</a></li>
+                    <li><a href="awards.html" class="dropdown-item-custom">Awards</a></li>
+                    <li><a href="online tablebook.html" class="dropdown-item-custom">Book Table</a></li>
+                    <li><a href="faq.html" class="dropdown-item-custom">FAQ</a></li>
+                </ul>
+            </li>
+
+            <li class="nav-item dropdown-trigger">
+                <a href="meal.html" class="nav-link">
+                    Meals <i class="fas fa-chevron-down"></i>
+                </a>
+                <ul class="dropdown-menu-custom">
+                    <li><a href="meal.html#lunch" class="dropdown-item-custom">lunch</a></li>
+                    <li><a href="meal.html#dessert" class="dropdown-item-custom">Dessert</a></li>
+                    <li><a href="meal.html#beverages" class="dropdown-item-custom">Beverages</a></li>
+                    <li><a href="meal.html#desi" class="dropdown-item-custom">Desi</a></li>
+                </ul>
+            </li>
+
+            <li class="nav-item">
+                <a href="contant.html" class="nav-link">Contact</a>
+            </li>
+
+            <li class="nav-item">
+                <a href="cart.html" class="nav-link">
+                    <i class="fas fa-shopping-cart"></i> Cart
+                    <span class="badge bg-warning text-dark ms-1 rounded-pill" id="cartCounter">0</span>
+                </a>
+            </li>
+            <li class="nav-item">
+                <a href="loginpage.html" class="nav-link">Login</a>
+            </li>
+            <li class="nav-item">
+                <a href="signin.html" class="nav-link">signin</a>
+            </li>
+
+
+            <li class="nav-item">
+                <a href="meal.html" class="nav-link nav-btn-link">Order Now</a>
+            </li>
+        </ul>
+    </header>
+
+    <div class="faq-header">
+        <h1 class="display-3">Your Questions, Answered.</h1>
+        <p class="lead">Find quick information about our services, reservations, dining policies, and more.</p>
+    </div>
+
+    <div class="faq-container">
+        <div class="accordion" id="faqAccordion">
+
+            <div class="accordion-item">
+                <h2 class="accordion-header">
+                    <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#faq1">
+                        <i class="fas fa-clock fa-fw me-2"></i> What are your current operating hours?
+                    </button>
+                </h2>
+                <div id="faq1" class="accordion-collapse collapse show" data-bs-parent="#faqAccordion">
+                    <div class="accordion-body">
+                        We welcome you every day! <br>
+                        <strong>Weekdays (Mon - Thu):</strong> 11:00 AM – 11:00 PM <br>
+                        <strong>Weekends (Fri - Sun):</strong> 11:00 AM – 12:30 AM <br>
+                        (Please note that last orders are taken 30 minutes before closing).
+                    </div>
+                </div>
+            </div>
+
+            <div class="accordion-item">
+                <h2 class="accordion-header">
+                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+                        data-bs-target="#faq2">
+                        <i class="fas fa-calendar-check fa-fw me-2"></i> How can I make a table reservation?
+                    </button>
+                </h2>
+                <div id="faq2" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                    <div class="accordion-body">
+                        You can easily reserve your table using our online system. Simply visit our <a
+                            href="online tablebook.html">Book Table Page</a>. Reservations are highly recommended for
+                        groups and during peak dinner hours.
+                    </div>
+                </div>
+            </div>
+
+            <div class="accordion-item">
+                <h2 class="accordion-header">
+                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+                        data-bs-target="#faq3">
+                        <i class="fas fa-utensils fa-fw me-2"></i> Is your food Halal, and do you offer vegetarian
+                        options?
+                    </button>
+                </h2>
+                <div id="faq3" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                    <div class="accordion-body">
+                        Yes, all meat products at Vinegar Food Restaurant are **100% Halal certified**. We also offer a
+                        wide variety of delicious vegetarian and vegan options. Please inform your server about any
+                        allergies or dietary restrictions.
+                    </div>
+                </div>
+            </div>
+
+            <div class="accordion-item">
+                <h2 class="accordion-header">
+                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+                        data-bs-target="#faq4">
+                        <i class="fas fa-motorcycle fa-fw me-2"></i> Do you provide home delivery services?
+                    </button>
+                </h2>
+                <div id="faq4" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                    <div class="accordion-body">
+                        Absolutely. We offer fast and reliable home delivery. You can place your order directly through
+                        our <a href="meal.html">Menu Page</a> or call us at the contact number listed below.
+                    </div>
+                </div>
+            </div>
+
+            <div class="accordion-item">
+                <h2 class="accordion-header">
+                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+                        data-bs-target="#faq5">
+                        <i class="fas fa-parking fa-fw me-2"></i> Where can I park my car?
+                    </button>
+                </h2>
+                <div id="faq5" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                    <div class="accordion-body">
+                        We provide ample **free parking** space for all our patrons right outside the restaurant
+                        premises. Valet service is also available after 7 PM.
+                    </div>
+                </div>
+            </div>
+
+            <div class="accordion-item">
+                <h2 class="accordion-header">
+                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+                        data-bs-target="#faq6">
+                        <i class="fas fa-credit-card fa-fw me-2"></i> What forms of payment do you accept?
+                    </button>
+                </h2>
+                <div id="faq6" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                    <div class="accordion-body">
+                        We accept Cash, all major Credit/Debit Cards (Visa, MasterCard, Amex), and mobile payment
+                        methods (like EasyPaisa/JazzCash).
+                    </div>
+                </div>
+            </div>
+
+            <div class="accordion-item">
+                <h2 class="accordion-header">
+                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+                        data-bs-target="#faq7">
+                        <i class="fas fa-champagne-glasses fa-fw me-2"></i> Can I book the venue for a private event or
+                        party?
+                    </button>
+                </h2>
+                <div id="faq7" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                    <div class="accordion-body">
+                        Yes, our venue is perfect for private events, birthday parties, and corporate dinners. Please
+                        check our dedicated <a href="catering.html">Catering & Events page</a> or contact us directly
+                        for personalized packages.
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <div class="help-section">
+            <h3><i class="fas fa-headset me-2"></i> Can't Find What You Need?</h3>
+            <p>If your question isn't listed here, our dedicated customer service team is ready to help you instantly.
+            </p>
+            <a href="contant.html" class="btn-contact">Get In Touch Now</a>
+        </div>
+    </div>
+
+    <footer>
+        © 2025 Vinegar Food Restaurant — The Taste You Deserve | JADONS Ltd.
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+
+        document.addEventListener('DOMContentLoaded', () => {
+            const mobileToggle = document.getElementById('mobile-toggle');
+            const navMenu = document.getElementById('nav-menu');
+            const dropdownTrigger = document.querySelector('.dropdown-trigger');
+
+            if (mobileToggle) {
+                mobileToggle.addEventListener('click', () => {
+                    navMenu.classList.toggle('active');
+                    const icon = mobileToggle.querySelector('i');
+                    icon.classList.toggle('fa-bars');
+                    icon.classList.toggle('fa-times');
+                });
+            }
+            if (dropdownTrigger) {
+                dropdownTrigger.addEventListener('click', (e) => {
+
+                    if (window.innerWidth <= 992 && e.target.closest('.nav-link')) {
+                        e.preventDefault();
+                        dropdownTrigger.classList.toggle('dropdown-active');
+                    }
+                });
+            }
+            document.addEventListener('click', (e) => {
+                if (navMenu && mobileToggle && !navMenu.contains(e.target) && !mobileToggle.contains(e.target)) {
+                    navMenu.classList.remove('active');
+                    const icon = mobileToggle.querySelector('i');
+                    if (icon.classList.contains('fa-times')) {
+                        icon.classList.remove('fa-times');
+                        icon.classList.add('fa-bars');
+                    }
+                }
+            });
+        });
+    </script>
+
+</body>
+
+</html>

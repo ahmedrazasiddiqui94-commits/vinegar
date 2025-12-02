@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard | Vinegar Food</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        body {
+            background-color: #f4f6f9;
+            font-family: 'Segoe UI', sans-serif;
+        }
+
+        .sidebar {
+            min-height: 100vh;
+            background: #212529;
+            color: #fff;
+            position: fixed;
+            width: 250px;
+            top: 0;
+            left: 0;
+            padding-top: 20px;
+            z-index: 100;
+        }
+
+        .sidebar h4 {
+            padding-bottom: 20px;
+            border-bottom: 1px solid #444;
+            margin-bottom: 20px;
+        }
+
+        .sidebar a {
+            color: #cfd8dc;
+            text-decoration: none;
+            padding: 12px 20px;
+            display: block;
+            transition: 0.3s;
+        }
+
+        .sidebar a:hover,
+        .sidebar a.active {
+            background: #c8102e;
+            color: #fff;
+            border-left: 4px solid #ffcc00;
+        }
+
+        .main-content {
+            margin-left: 250px;
+            padding: 30px;
+        }
+
+        .card {
+            border: none;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+            border-radius: 10px;
+            margin-bottom: 20px;
+        }
+
+        .table thead {
+            background-color: #343a40;
+            color: #fff;
+        }
+
+
+        @media (max-width: 768px) {
+            .sidebar {
+                width: 100%;
+                height: auto;
+                position: relative;
+                min-height: auto;
+            }
+
+            .main-content {
+                margin-left: 0;
+            }
+        }
+    </style>
+</head>
+
+<body onload="loadAllData()">
+
+    <div class="sidebar" id="sidebar">
+        <h4 class="text-center fw-bold text-light">Vinegar<span class="text-danger">Admin</span></h4>
+        <a href="#" class="nav-link" onclick="showSection('orders')"><i class="fas fa-shopping-basket me-2"></i> Online
+            Orders</a>
+        <a href="#" class="nav-link active" onclick="showSection('reservations')"><i
+                class="fas fa-calendar-check me-2"></i> Table Bookings</a>
+        <a href="#" class="nav-link" onclick="showSection('catering')"><i class="fas fa-utensils me-2"></i> Catering</a>
+        <a href="#" class="nav-link" onclick="showSection('users')"><i class="fas fa-users me-2"></i> Registered
+            Users</a>
+        <a href="#" class="nav-link" onclick="showSection('resets')"><i class="fas fa-key me-2"></i> Password Resets</a>
+        <a href="#" class="nav-link" onclick="showSection('contact')"><i class="fas fa-envelope me-2"></i> Messages</a>
+        <a href="#" class="nav-link" onclick="showSection('feedback')"><i class="fas fa-star me-2"></i> Feedback</a>
+        <a href="#" class="nav-link text-danger mt-5"
+            onclick="alert('Logged out!'); window.location.href='index.html';"><i class="fas fa-sign-out-alt me-2"></i>
+            Logout</a>
+    </div>
+
+    <div class="main-content" id="mainContent">
+
+        <div id="orders-section" class="content-section" style="display:none;">
+            <h2 class="mb-4 fw-bold"> Delivery Orders</h2>
+            <div class="card p-4">
+                <div class="table-responsive">
+                    <table class="table table-hover align-middle">
+                        <thead>
+                            <tr>
+                                <th>Order ID</th>
+                                <th>Date</th>
+                                <th>Customer</th>
+                                <th>Items</th>
+                                <th>Total</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody id="ordersTableBody"></tbody>
+                    </table>
+                    <div id="noOrders" class="text-center text-muted p-3">No active orders.</div>
+                </div>
+            </div>
+        </div>
+
+        <div id="reservations-section" class="content-section">
+            <h2 class="mb-4 fw-bold"> Premium Table Bookings</h2>
+            <div class="card p-4">
+                <div class="table-responsive">
+                    <table class="table table-bordered align-middle">
+                        <thead class="bg-dark text-white">
+                            <tr>
+                                <th>Booking ID</th>
+                                <th>Guest Details</th>
+                                <th>Table Info</th>
+                                <th>Date & Time</th>
+                                <th>Payment</th>
+                                <th>Notes</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody id="resTableBody"></tbody>
+                    </table>
+                    <div id="noRes" class="text-center text-muted p-3">No table bookings yet.</div>
+                </div>
+            </div>
+        </div>
+
+        <div id="catering-section" class="content-section" style="display:none;">
+            <h2 class="mb-4 fw-bold"> Catering Requests</h2>
+            <div class="card p-4">
+                <div class="table-responsive">
+                    <table class="table table-striped">
+                        <thead>
+                            <tr>
+                                <th>Submitted</th>
+                                <th>Event</th>
+                                <th>Date</th>
+                                <th>Pax</th>
+                                <th>Contact</th>
+                                <th>Details</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody id="cateringTableBody"></tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <div id="users-section" class="content-section" style="display:none;">
+            <h2 class="mb-4 fw-bold"> Registered Users</h2>
+            <div class="card p-4">
+                <div class="table-responsive">
+                    <table class="table table-striped align-middle">
+                        <thead class="bg-dark text-white">
+                            <tr>
+                                <th>Name</th>
+                                <th>Email</th>
+                                <th>Phone</th>
+                                <th>Address</th>
+                                <th>Joined Date</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody id="usersTableBody"></tbody>
+                    </table>
+                    <div id="noUsers" class="text-center text-muted p-3">No registered users found.</div>
+                </div>
+            </div>
+        </div>
+
+        <div id="resets-section" class="content-section" style="display:none;">
+            <h2 class="mb-4 fw-bold"> Password Reset Requests</h2>
+            <div class="card p-4">
+                <div class="table-responsive">
+                    <table class="table table-hover align-middle">
+                        <thead class="bg-warning text-dark">
+                            <tr>
+                                <th>Email</th>
+                                <th>Requested At</th>
+                                <th>Status</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody id="resetsTableBody"></tbody>
+                    </table>
+                    <div id="noResets" class="text-center text-muted p-3">No password reset requests.</div>
+                </div>
+            </div>
+        </div>
+
+        <div id="contact-section" class="content-section" style="display:none;">
+            <h2 class="mb-4 fw-bold"> Messages</h2>
+            <div class="card p-4">
+                <table class="table table-hover">
+                    <thead>
+                        <tr>
+                            <th>Date</th>
+                            <th>Name</th>
+                            <th>Email</th>
+                            <th>Message</th>
+                        </tr>
+                    </thead>
+                    <tbody id="contactTableBody"></tbody>
+                </table>
+            </div>
+        </div>
+
+        <div id="feedback-section" class="content-section" style="display:none;">
+            <h2 class="mb-4 fw-bold"> Customer Feedback</h2>
+            <div class="row" id="feedbackContainer"></div>
+        </div>
+
+    </div>
+
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script>
+      
+
+    
+        function showSection(id) {
+            $('.content-section').hide();
+            $('#' + id + '-section').fadeIn();
+            $('.nav-link').removeClass('active');
+            $(event.target).addClass('active');
+        }
+
+      
+        function loadAllData() {
+            showSection('reservations');
+            loadOrders();
+            loadReservations();
+            loadCatering();
+            loadContact();
+            loadFeedback();
+            loadUsers();
+            loadResets();
+        }
+
+    
+        function loadUsers() {
+            let data = JSON.parse(localStorage.getItem('vinegar_users')) || [];
+            let tbody = $('#usersTableBody');
+            tbody.empty();
+            if (data.length > 0) $('#noUsers').hide(); else $('#noUsers').show();
+
+            data.reverse().forEach((u, i) => {
+                tbody.append(`<tr>
+                    <td class="fw-bold">${u.name}</td>
+                    <td>${u.email}</td>
+                    <td>${u.phone}</td>
+                    <td><small>${u.address}</small></td>
+                    <td><small>${u.joinedAt}</small></td>
+                    <td><button class="btn btn-sm btn-danger" onclick="del('vinegar_users', ${i}, 'users')"><i class="fas fa-trash"></i></button></td>
+                </tr>`);
+            });
+        }
+
+        function loadResets() {
+            let data = JSON.parse(localStorage.getItem('vinegar_pass_resets')) || [];
+            let tbody = $('#resetsTableBody');
+            tbody.empty();
+            if (data.length > 0) $('#noResets').hide(); else $('#noResets').show();
+
+            data.reverse().forEach((r, i) => {
+                tbody.append(`<tr>
+                    <td class="fw-bold text-primary">${r.email}</td>
+                    <td>${r.requestedAt}</td>
+                    <td><span class="badge bg-warning text-dark">${r.status}</span></td>
+                    <td>
+                        <button class="btn btn-sm btn-success me-1" onclick="alert('Reset link sent to ${r.email}')"><i class="fas fa-check"></i></button>
+                        <button class="btn btn-sm btn-outline-danger" onclick="del('vinegar_pass_resets', ${i}, 'resets')"><i class="fas fa-trash"></i></button>
+                    </td>
+                </tr>`);
+            });
+        }
+
+        function loadReservations() {
+            let data = JSON.parse(localStorage.getItem('vinegar_bookings')) || [];
+            let tbody = $('#resTableBody'); tbody.empty();
+            if (data.length > 0) $('#noRes').hide(); else $('#noRes').show();
+
+            data.reverse().forEach((r, i) => {
+                let tableInfo = r.floor ? `${r.floor} <br> <span class="badge bg-warning text-dark">Table ${r.table}</span>` : `Table ${r.table || 'N/A'}`;
+                let paymentInfo = r.totalAmount ? `<span class="fw-bold text-success">${r.totalAmount}</span><br><small class="text-muted">Paid Online</small>` : `<span class="text-muted">Pay at Restaurant</span>`;
+
+                tbody.append(`<tr>
+                    <td class="fw-bold text-danger">${r.id}</td>
+                    <td><div class="fw-bold">${r.name}</div><small><i class="fas fa-phone"></i> ${r.phone}</small><br><small class="text-muted">${r.guests} Guests</small></td>
+                    <td>${tableInfo}</td>
+                    <td><div class="fw-bold">${r.date}</div><span class="badge bg-secondary">${r.time}</span></td>
+                    <td>${paymentInfo}</td>
+                    <td><small class="fst-italic text-muted">${r.notes || '-'}</small></td>
+                    <td><button class="btn btn-sm btn-outline-danger" onclick="del('vinegar_bookings', ${i}, 'reservations')"><i class="fas fa-trash"></i></button></td>
+                </tr>`);
+            });
+        }
+
+        function loadOrders() {
+            let data = JSON.parse(localStorage.getItem('vinegarRestaurantOrders')) || [];
+            let tbody = $('#ordersTableBody'); tbody.empty();
+            if (data.length > 0) $('#noOrders').hide(); else $('#noOrders').show();
+            data.reverse().forEach((o, i) => {
+                let items = o.items ? o.items.map(x => `${x.quantity}x ${x.name}`).join(', ') : 'No items';
+                tbody.append(`<tr>
+                    <td class="fw-bold text-danger">${o.id}</td><td><small>${o.date}</small></td>
+                    <td>${o.customer}<br><small>${o.phone}</small></td><td><small>${items}</small></td>
+                    <td class="fw-bold">${o.totalAmount}</td>
+                    <td><button class="btn btn-sm btn-outline-danger" onclick="del('vinegarRestaurantOrders', ${i}, 'orders')"><i class="fas fa-trash"></i></button></td>
+                </tr>`);
+            });
+        }
+
+        function loadCatering() {
+            let data = JSON.parse(localStorage.getItem('vinegar_catering')) || [];
+            let tbody = $('#cateringTableBody'); tbody.empty();
+            if (data.length > 0) $('#noCatering').hide(); else $('#noCatering').show();
+            tbody.html(data.reverse().map((c, i) => `<tr>
+                <td>${c.submittedAt}</td><td>${c.eventName}</td><td>${c.eventDate}</td><td>${c.pax}</td>
+                <td>${c.contactName}<br><small>${c.phone}</small></td><td><small>${c.details}</small></td>
+                <td><button class="btn btn-sm btn-danger" onclick="del('vinegar_catering', ${i}, 'catering')">Delete</button></td>
+            </tr>`).join(''));
+        }
+
+        function loadContact() {
+            let data = JSON.parse(localStorage.getItem('vinegar_contact')) || [];
+            let tbody = $('#contactTableBody'); tbody.empty();
+            if (data.length > 0) $('#noContact').hide(); else $('#noContact').show();
+            tbody.html(data.reverse().map(c => `<tr>
+                <td>${c.submittedAt}</td><td>${c.name}</td><td>${c.email}</td><td>${c.message}</td>
+            </tr>`).join(''));
+        }
+
+        function loadFeedback() {
+            let data = JSON.parse(localStorage.getItem('vinegar_feedback')) || [];
+            let container = $('#feedbackContainer'); container.empty();
+            if (data.length === 0) {
+                container.html(`<div class="col-12 text-center py-5"><i class="fas fa-comments fa-3x text-muted mb-3"></i><p class="text-muted">No feedback received yet.</p></div>`);
+                return;
+            }
+            data.reverse().forEach((item, index) => {
+                let stars = ''; for (let i = 1; i <= 5; i++) { stars += (i <= item.rating) ? '<i class="fas fa-star text-warning"></i>' : '<i class="far fa-star text-muted"></i>'; }
+                let borderColor = item.rating >= 4 ? 'border-success' : (item.rating <= 2 ? 'border-danger' : 'border-warning');
+                container.append(`
+                    <div class="col-md-6 col-lg-4 mb-4">
+                        <div class="card h-100 shadow-sm border-start border-4 ${borderColor}" style="position: relative;">
+                            <button class="btn btn-sm text-danger position-absolute top-0 end-0 m-2" onclick="del('vinegar_feedback', ${index}, 'feedback')"><i class="fas fa-times"></i></button>
+                            <div class="card-body">
+                                <div class="d-flex align-items-center mb-3">
+                                    <div class="bg-light rounded-circle d-flex align-items-center justify-content-center me-3" style="width: 50px; height: 50px;"><i class="fas fa-user text-secondary fa-lg"></i></div>
+                                    <div><h6 class="fw-bold mb-0 text-dark">${item.name}</h6><small class="text-muted" style="font-size: 12px;"><i class="far fa-clock me-1"></i>${item.submittedAt}</small></div>
+                                </div>
+                                <div class="mb-2 fs-5">${stars} <span class="text-muted small ms-1">(${item.rating}/5)</span></div>
+                                <div class="bg-light p-3 rounded mb-3"><p class="card-text fst-italic text-secondary mb-0"><i class="fas fa-quote-left text-muted me-2 opacity-50"></i>${item.feedback}<i class="fas fa-quote-right text-muted ms-2 opacity-50"></i></p></div>
+                                <div class="d-grid"><a href="mailto:${item.email}" class="btn btn-outline-primary btn-sm rounded-pill"><i class="fas fa-envelope me-2"></i> ${item.email}</a></div>
+                            </div>
+                        </div>
+                    </div>
+                `);
+            });
+        }
+
+
+        window.del = function (key, index, type) {
+            if (confirm("Delete this entry?")) {
+                let list = JSON.parse(localStorage.getItem(key));
+                let realIndex = (list.length - 1) - index;
+                list.splice(realIndex, 1);
+                localStorage.setItem(key, JSON.stringify(list));
+                if (type === 'orders') loadOrders();
+                if (type === 'reservations') loadReservations();
+                if (type === 'catering') loadCatering();
+                if (type === 'feedback') loadFeedback();
+                if (type === 'users') loadUsers();
+                if (type === 'resets') loadResets();
+            }
+        }
+    </script>
+</body>
+
+</html>

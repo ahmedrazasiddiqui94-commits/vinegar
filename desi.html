@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Menu | Vinegar Food Restaurant</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&family=Roboto:wght@300;400;700&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+    <style>
+        
+        body { margin: 0; font-family: "Roboto", sans-serif; background: #f4f4f4; color: #333; overflow-x: hidden; }
+        h1, h2, h3, h4 { font-family: 'Poppins', sans-serif; font-weight: 700; }
+        :root { --primary-color: #c8102e; --secondary-color: #ffcc00; --dark-bg: #1a1a1a; --text-light: #fff; --dropdown-bg: #1a1a1a; }
+
+        header { background-color: var(--primary-color); padding: 0 30px; height: 80px; display: flex; align-items: center; justify-content: space-between; position: sticky; top: 0; z-index: 1000; box-shadow: 0 4px 15px rgba(0, 0, 0, 0.4); }
+        .navbar-brand { display: flex; align-items: center; text-decoration: none; color: var(--text-light); font-family: 'Poppins', sans-serif; font-weight: 700; font-size: 1.3rem; z-index: 1001; }
+        .navbar-brand img { height: 55px; margin-right: 12px; }
+        .nav-menu { display: flex; list-style: none; margin: 0; padding: 0; align-items: center; height: 100%; }
+        .nav-link { color: var(--text-light); text-decoration: none; padding: 0 20px; font-weight: 600; font-size: 16px; display: flex; align-items: center; height: 100%; }
+        .nav-link:hover { color: var(--secondary-color); background-color: rgba(0,0,0,0.1); }
+        .nav-btn-link { background-color: var(--secondary-color); color: #000 !important; padding: 10px 25px !important; border-radius: 30px; font-weight: 700 !important; margin-left: 15px; }
+
+        
+        .dropdown-menu-custom { position: absolute; top: 100%; left: 50%; transform: translateX(-50%) translateY(20px); background: var(--dropdown-bg); min-width: 240px; border-top: 3px solid var(--secondary-color); opacity: 0; visibility: hidden; transition: 0.3s; padding: 10px 0; list-style: none; z-index: 999; }
+        .nav-item:hover .dropdown-menu-custom { opacity: 1; visibility: visible; transform: translateX(-50%) translateY(0); }
+        .dropdown-item-custom { display: block; padding: 12px 25px; color: #ccc; text-decoration: none; border-left: 3px solid transparent; }
+        .dropdown-item-custom:hover { background: rgba(255,255,255,0.05); color: var(--secondary-color); border-left: 3px solid var(--secondary-color); }
+        
+    
+        .hamburger { display: none; cursor: pointer; font-size: 24px; color: #fff; z-index: 1001; }
+        @media (max-width: 992px) { 
+            .hamburger { display: block; } 
+            .nav-menu { position: fixed; top: 0; right: -100%; width: 80%; max-width: 300px; height: 100vh; background: #151515; flex-direction: column; padding-top: 90px; transition: 0.4s; }
+            .nav-menu.active { right: 0; }
+            .nav-item { width: 100%; flex-direction: column; align-items: flex-start; }
+            .dropdown-menu-custom { position: static; transform: none; display: none; width: 100%; opacity: 1; visibility: visible; }
+            .nav-item.dropdown-active .dropdown-menu-custom { display: block; }
+        }
+
+        .menu-hero { background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), url('https://images.unsplash.com/photo-1600891964599-f61ba0e24092?auto=format&fit=crop&w=1600&q=80'); background-size: cover; padding: 100px 20px; text-align: center; color: #fff; }
+        .menu-hero h1 { font-size: 60px; color: var(--secondary-color); }
+        .filter-bar { background: var(--dark-bg); padding: 15px 0; text-align: center; border-bottom: 3px solid var(--primary-color); position: sticky; top: 80px; z-index: 90; display: flex; justify-content: center; flex-wrap: wrap; }
+        .filter-bar a { color: #ddd; text-decoration: none; padding: 10px 18px; margin: 5px; border-radius: 25px; font-weight: 600; transition: 0.3s; }
+        .filter-bar a:hover, .filter-bar a.current { background: var(--primary-color); color: #fff; }
+
+      
+        .section-container { max-width: 1200px; margin: 0 auto; padding: 60px 20px; }
+        .cuisine-section { padding: 40px 0; border-bottom: 4px solid #ddd; }
+        .cuisine-header { text-align: center; margin-bottom: 40px; }
+        .meal-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 30px; }
+        .meal-card { background: #fff; border-radius: 10px; overflow: hidden; box-shadow: 0 4px 15px rgba(0,0,0,0.1); display: flex; flex-direction: column; transition: 0.3s; }
+        .meal-card:hover { transform: translateY(-5px); box-shadow: 0 8px 20px rgba(0,0,0,0.2); }
+        .meal-card img { width: 100%; height: 220px; object-fit: cover; }
+        .meal-details { padding: 20px; flex-grow: 1; display: flex; flex-direction: column; }
+        .price-order { display: flex; justify-content: space-between; align-items: center; margin-top: auto; padding-top: 15px; border-top: 1px dashed #eee; }
+        .price-order span { font-size: 24px; font-weight: bold; color: var(--secondary-color); }
+        .btn-order { background: var(--secondary-color); color: var(--primary-color); padding: 8px 20px; border-radius: 20px; text-decoration: none; font-weight: bold; border: 2px solid var(--secondary-color); }
+        .btn-order:hover { background: transparent; border-color: var(--secondary-color); color: var(--dark-bg); }
+
+        footer { background: var(--dark-bg); color: #aaa; text-align: center; padding: 20px; margin-top: 50px; }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <a class="navbar-brand" href="index.html">
+        <img src="./gallery/logo new.png" onerror="this.src='https://cdn-icons-png.flaticon.com/512/1046/1046774.png'" alt="Vinegar Logo"> 
+        <span>Vinegar Food</span>
+    </a>
+
+    <div class="hamburger" id="mobile-toggle">
+        <i class="fas fa-bars"></i>
+    </div>
+    
+    <ul class="nav-menu" id="nav-menu">
+        <li class="nav-item">
+            <a href="index.html" class="nav-link">Home</a>
+        </li>
+
+        <li class="nav-item dropdown-trigger">
+            <a href="#" class="nav-link">
+                Pages <i class="fas fa-chevron-down"></i>
+            </a>
+            <ul class="dropdown-menu-custom">
+                <li><a href="about .html" class="dropdown-item-custom">About Us</a></li>
+                <li><a href="gallery.html" class="dropdown-item-custom">Photo Gallery</a></li>
+                <li><a href="catering.html" class="dropdown-item-custom">Catering Services</a></li>
+                <li><a href="locations.html" class="dropdown-item-custom">Our Locations</a></li>
+                <li><a href="sitemap.html" class="dropdown-item-custom">Site Map</a></li>
+                <li><a href="feedback.html" class="dropdown-item-custom">Feedback</a></li>
+                <li><a href="recipe.html" class="dropdown-item-custom">Recipe</a></li>
+                <li><a href="awards.html" class="dropdown-item-custom">Awards</a></li>
+                <li><a href="online tablebook.html" class="dropdown-item-custom">Book Table</a></li>
+                <li><a href="faq.html" class="dropdown-item-custom">FAQ</a></li>
+            </ul>
+        </li>
+
+        <li class="nav-item dropdown-trigger">
+            <a href="meal.html" class="nav-link">
+                Meals <i class="fas fa-chevron-down"></i>
+            </a>
+            <ul class="dropdown-menu-custom">
+                <li><a href="meal.html#lunch" class="dropdown-item-custom">lunch</a></li>
+                <li><a href="meal.html#dessert" class="dropdown-item-custom">Dessert</a></li>
+                <li><a href="meal.html#beverages" class="dropdown-item-custom">Beverages</a></li>
+                <li><a href="meal.html#desi" class="dropdown-item-custom">Desi</a></li>
+            </ul>
+        </li>
+
+        <li class="nav-item">
+            <a href="contant.html" class="nav-link">Contact</a>
+        </li>
+
+        <li class="nav-item">
+            <a href="cart.html" class="nav-link">
+                <i class="fas fa-shopping-cart"></i> Cart 
+                <span class="badge bg-warning text-dark ms-1 rounded-pill" id="cartCounter">0</span>
+            </a>
+        </li>
+        <li class="nav-item">
+            <a href="loginpage.html" class="nav-link">Login</a>
+        </li>
+<li class="nav-item">
+            <a href="signin.html" class="nav-link">signin</a>
+        </li>
+
+        
+        <li class="nav-item">
+            <a href="meal.html" class="nav-link nav-btn-link">Order Now</a>
+        </li>
+    </ul>
+</header>
+
+    <section class="menu-hero">
+        <h1>The Grand Global Menu</h1>
+        <p>A handpicked selection of our finest dishes.</p>
+    </section>
+
+    <div class="filter-bar">
+        <a href="desi.html" id="link-desi">🇮🇳 Desi</a>
+        <a href="chinese.html" id="link-chinese">🇨🇳 Chinese</a>
+        <a href="turkish.html" id="link-turkish">🇹🇷 Turkish</a>
+        <a href="italian.html" id="link-italian">🇮🇹 Italian</a>
+        <a href="japanese.html" id="link-japanese">🇯🇵 Japanese</a>
+        <a href="mexican.html" id="link-mexican">🇲🇽 Mexican</a>
+        <a href="lunch.html" id="link-lunch"> Lunch</a>
+        <a href="snacks.html" id="link-snacks"> Snacks</a>
+        <a href="dessert.html" id="link-dessert"> Desserts</a>
+        <a href="beverages.html" id="link-beverages"> Beverages</a>
+    </div>
+
+    <main class="section-container">
+        
+<section id="desi" class="cuisine-section">
+    <div class="cuisine-header">
+        <h2>Desi Delights 🇮🇳</h2>
+        <p>Rich, aromatic, and deeply flavorful curries, biryanis, and tandoori classics.</p>
+    </div>
+    <div class="meal-grid">
+        <div class="meal-card">
+            <img src="./gallery/Hyderabadi Biryani 🇮🇳.webp" alt="Biryani">
+            <div class="meal-details">
+                <h3>Hyderabadi Biryani</h3>
+                <p>Layers of slow-cooked mutton, aromatic Basmati rice, and secret spices.</p>
+                <div class="price-order"><span>Rs. 950</span><a href="#" class="btn btn-order" data-bs-toggle="modal" data-bs-target="#dishModal" data-dish-id="desi-1">Order Now</a></div>
+            </div>
+        </div>
+        <div class="meal-card">
+            <img src="/gallery/Palak Paneer.webp" alt="Palak Paneer">
+            <div class="meal-details">
+                <h3>Palak Paneer</h3>
+                <p>Fresh spinach puree cooked with cubed cottage cheese, lightly spiced.</p>
+                <div class="price-order"><span>Rs. 720</span><a href="#" class="btn btn-order" data-bs-toggle="modal" data-bs-target="#dishModal" data-dish-id="desi-2">Order Now</a></div>
+            </div>
+        </div>
+        <div class="meal-card">
+            <img src="./gallery/Chicken Karahi.jpg" alt="Chicken Karahi">
+            <div class="meal-details">
+                <h3>Special Chicken Karahi</h3>
+                <p>Wok-cooked chicken, tomatoes, green chilies, and fresh ginger.</p>
+                <div class="price-order"><span>Rs. 1,100</span><a href="#" class="btn btn-order" data-bs-toggle="modal" data-bs-target="#dishModal" data-dish-id="desi-3">Order Now</a></div>
+            </div>
+        </div>
+        <div class="meal-card">
+            <img src="./gallery/Lahori Tandoori Fish.jpg" alt="Fish">
+            <div class="meal-details">
+                <h3>Lahori Tandoori Fish</h3>
+                <p>Marinated fish fillets grilled in a clay oven (tandoor).</p>
+                <div class="price-order"><span>Rs. 1,350</span><a href="#" class="btn btn-order" data-bs-toggle="modal" data-bs-target="#dishModal" data-dish-id="desi-4">Order Now</a></div>
+            </div>
+        </div>
+        <div class="meal-card">
+            <img src="./gallery/Royal Butter Chicken.jpg" alt="Butter Chicken">
+            <div class="meal-details">
+                <h3>Royal Butter Chicken</h3>
+                <p>Tender chicken pieces simmered in a rich, creamy tomato sauce.</p>
+                <div class="price-order"><span>Rs. 990</span><a href="#" class="btn btn-order" data-bs-toggle="modal" data-bs-target="#dishModal" data-dish-id="desi-5">Order Now</a></div>
+            </div>
+        </div>
+        <div class="meal-card">
+            <img src="./gallery/Daal Makhani.jpg" alt="Daal">
+            <div class="meal-details">
+                <h3>Daal Makhani</h3>
+                <p>Slow-cooked black lentils and kidney beans, finished with cream.</p>
+                <div class="price-order"><span>Rs. 600</span><a href="#" class="btn btn-order" data-bs-toggle="modal" data-bs-target="#dishModal" data-dish-id="desi-6">Order Now</a></div>
+            </div>
+        </div>
+         <div class="meal-card">
+            <img src="./gallery/Mutton Seekh Kebab.webp" alt="Kebab">
+            <div class="meal-details">
+                <h3>Mutton Seekh Kebab</h3>
+                <p>Spiced minced mutton, skewered and grilled, served with fresh onions.</p>
+                <div class="price-order"><span>Rs. 850</span><a href="#" class="btn btn-order" data-bs-toggle="modal" data-bs-target="#dishModal" data-dish-id="desi-7">Order Now</a></div>
+            </div>
+        </div>
+        <div class="meal-card">
+            <img src="./gallery/Aloo Gobi Masala.jpg" alt="Aloo Gobi">
+            <div class="meal-details">
+                <h3>Aloo Gobi Masala</h3>
+                <p>Cauliflower and potatoes cooked with cumin, turmeric, and coriander.</p>
+                <div class="price-order"><span>Rs. 550</span><a href="#" class="btn btn-order" data-bs-toggle="modal" data-bs-target="#dishModal" data-dish-id="desi-8">Order Now</a></div>
+            </div>
+        </div>
+        <div class="meal-card">
+            <img src="./gallery/Goan Prawn Curry.jpg" alt="Prawn">
+            <div class="meal-details">
+                <h3>Goan Prawn Curry</h3>
+                <p>Tangy and spicy coastal curry made with fresh prawns.</p>
+                <div class="price-order"><span>Rs. 1,400</span><a href="#" class="btn btn-order" data-bs-toggle="modal" data-bs-target="#dishModal" data-dish-id="desi-9">Order Now</a></div>
+            </div>
+        </div>
+        <div class="meal-card">
+            <img src="./gallery/Shahi Tukra (Dessert).webp" alt="Shahi Tukra">
+            <div class="meal-details">
+                <h3>Shahi Tukra</h3>
+                <p>Fried bread soaked in fragrant milk syrup (rabri), topped with nuts.</p>
+                <div class="price-order"><span>Rs. 420</span><a href="#" class="btn btn-order" data-bs-toggle="modal" data-bs-target="#dishModal" data-dish-id="desi-10">Order Now</a></div>
+            </div>
+        </div>
+    </div>
+</section>
+
+        </main>
+
+    <footer>
+        <div class="container">© 2025 Vinegar Food Restaurant | JADONS Ltd.</div>
+    </footer>
+
+    <div class="modal fade" id="dishModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="modalDishName"></h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <img id="modalDishImage" src="" class="img-fluid mb-3" style="width:100%; height:250px; object-fit:cover;">
+                    <p id="modalDishDescription" class="text-muted"></p>
+                    <h4 id="modalDishPrice" class="text-primary fw-bold"></h4>
+                    <div class="input-group mb-3">
+                        <label class="input-group-text">Qty</label>
+                        <input type="number" id="dishQuantity" class="form-control" value="1" min="1" max="10">
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                    <button type="button" class="btn btn-primary" id="addToCartBtn">Add to Cart</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="toast-container position-fixed bottom-0 end-0 p-3" style="z-index: 1100">
+        <div id="cartToast" class="toast" role="alert" data-bs-delay="3000">
+            <div class="toast-header">
+                <strong class="me-auto text-success"><i class="fas fa-check"></i> Added</strong>
+                <button type="button" class="btn-close" data-bs-dismiss="toast"></button>
+            </div>
+            <div class="toast-body" id="toastMessage"></div>
+        </div>
+    </div>
+    
+    <a href="cart.html" id="floatingCartBtn" class="btn btn-warning shadow-lg rounded-pill position-fixed start-50 translate-middle-x bottom-0 mb-4 py-2 px-4 d-none" style="z-index: 1050; font-weight: bold;">
+        <i class="fas fa-shopping-bag"></i> View Cart (<span id="floatCount">0</span>)
+    </a>
+
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script>
+     
+        document.addEventListener('DOMContentLoaded', () => {
+           
+            const mobileToggle = document.getElementById('mobile-toggle');
+            const navMenu = document.getElementById('nav-menu');
+            if (mobileToggle) { mobileToggle.addEventListener('click', () => { navMenu.classList.toggle('active'); }); }
+            
+            const path = window.location.pathname;
+            const page = path.split("/").pop();
+            const link = document.querySelector(`.filter-bar a[href="${page}"]`);
+            if(link) link.classList.add('current');
+        });
+
+        $(document).ready(function () {
+         
+            var dishModalElement = document.getElementById('dishModal');
+            var cartToastElement = document.getElementById('cartToast');
+            var cartToast = cartToastElement ? new bootstrap.Toast(cartToastElement) : null;
+
+            if (dishModalElement) {
+                dishModalElement.addEventListener('show.bs.modal', function (event) {
+                    var button = event.relatedTarget;
+                    var $card = $(button).closest('.meal-card');
+                    var dishId = $(button).data('dish-id');
+                    var name = $card.find('h3').text();
+                    var desc = $card.find('p').text();
+                    var priceText = $card.find('.price-order span').text();
+                    var img = $card.find('img').attr('src');
+                    var price = parseFloat(priceText.replace(/[^0-9.]/g, ''));
+
+                    var modal = $(this);
+                    modal.find('#modalDishName').text(name);
+                    modal.find('#modalDishDescription').text(desc);
+                    modal.find('#modalDishImage').attr('src', img);
+                    modal.find('#modalDishPrice').text(priceText);
+                    modal.find('#dishQuantity').val(1);
+                    
+                    $('#addToCartBtn').data({ id: dishId, name: name, price: price, img: img });
+                });
+            }
+
+         
+            $('#addToCartBtn').on('click', function () {
+                var data = $(this).data();
+                var qty = parseInt($('#dishQuantity').val()) || 1;
+                let cart = JSON.parse(localStorage.getItem('vinegarCart')) || [];
+                let existing = cart.findIndex(item => item.id == data.id);
+
+                if (existing > -1) cart[existing].quantity += qty;
+                else cart.push({ id: data.id, name: data.name, price: data.price, image: data.img, quantity: qty });
+
+                localStorage.setItem('vinegarCart', JSON.stringify(cart));
+                
+                $('#toastMessage').text(qty + ' x ' + data.name + ' added!');
+                if(cartToast) cartToast.show();
+                
+                bootstrap.Modal.getInstance(dishModalElement).hide();
+                updateCartCount();
+            });
+
+            updateCartCount();
+        });
+
+        function updateCartCount() {
+            let cart = JSON.parse(localStorage.getItem('vinegarCart')) || [];
+            let total = cart.reduce((sum, item) => sum + item.quantity, 0);
+            $('#cartCounter, #floatCount').text(total);
+            if(total > 0) $('#floatingCartBtn').removeClass('d-none'); else $('#floatingCartBtn').addClass('d-none');
+        }
+
+
+
+        
+    </script>
+</body>
+</html>

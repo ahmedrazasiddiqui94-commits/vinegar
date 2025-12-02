@@ -1,0 +1,944 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Special Offers | Vinegar Food Restaurant</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&family=Roboto:wght@300;400;700&display=swap"
+        rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: "Roboto", sans-serif;
+            background: #f4f4f4;
+            color: #333;
+            overflow-x: hidden;
+        }
+
+        h1,
+        h2,
+        h3,
+        h4 {
+            font-family: 'Poppins', sans-serif;
+            font-weight: 700;
+        }
+
+        :root {
+            --primary-color: #c8102e;
+            --secondary-color: #ffcc00;
+            --dark-bg: #1a1a1a;
+            --text-light: #fff;
+            --dropdown-bg: #1a1a1a;
+        }
+
+
+        header {
+            background-color: var(--primary-color);
+            padding: 0 30px;
+            height: 80px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.4);
+        }
+
+        .navbar-brand {
+            display: flex;
+            align-items: center;
+            text-decoration: none;
+            color: var(--text-light);
+            font-family: 'Poppins', sans-serif;
+            font-weight: 700;
+            font-size: 1.3rem;
+            z-index: 1001;
+        }
+
+        .navbar-brand img {
+            height: 55px;
+            margin-right: 12px;
+            object-fit: contain;
+        }
+
+        .nav-menu {
+            display: flex;
+            list-style: none;
+            margin: 0;
+            padding: 0;
+            align-items: center;
+            height: 100%;
+        }
+
+        .nav-item {
+            position: relative;
+            height: 100%;
+            display: flex;
+            align-items: center;
+        }
+
+        .nav-link {
+            color: var(--text-light);
+            text-decoration: none;
+            padding: 0 20px;
+            font-weight: 600;
+            font-size: 16px;
+            transition: color 0.3s;
+            display: flex;
+            align-items: center;
+            height: 100%;
+            cursor: pointer;
+        }
+
+        .nav-link:hover {
+            color: var(--secondary-color);
+            background-color: rgba(0, 0, 0, 0.1);
+        }
+
+        .nav-link i {
+            margin-left: 8px;
+            font-size: 12px;
+            transition: transform 0.3s;
+        }
+
+        .nav-btn-link {
+            background-color: var(--secondary-color);
+            color: #000 !important;
+            padding: 10px 25px !important;
+            border-radius: 30px;
+            margin-left: 15px;
+            font-weight: 700 !important;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+            transition: all 0.3s ease;
+            height: auto !important;
+            align-self: center;
+        }
+
+        .nav-btn-link:hover {
+            background-color: #fff;
+            transform: translateY(-3px);
+            box-shadow: 0 6px 15px rgba(0, 0, 0, 0.5);
+        }
+
+        .dropdown-menu-custom {
+            position: absolute;
+            top: 100%;
+            left: 50%;
+            transform: translateX(-50%) translateY(20px);
+            background-color: var(--dropdown-bg);
+            min-width: 240px;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.7);
+            border-radius: 0 0 8px 8px;
+            border-top: 3px solid var(--secondary-color);
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease;
+            padding: 10px 0;
+            list-style: none;
+            z-index: 999;
+        }
+
+        .nav-item:hover .dropdown-menu-custom {
+            opacity: 1;
+            visibility: visible;
+            transform: translateX(-50%) translateY(0);
+        }
+
+        .nav-item:hover .nav-link i {
+            transform: rotate(180deg);
+        }
+
+        .dropdown-item-custom {
+            display: block;
+            padding: 12px 25px;
+            color: #ccc;
+            text-decoration: none;
+            font-size: 14px;
+            transition: all 0.2s;
+            border-left: 3px solid transparent;
+        }
+
+        .dropdown-item-custom:hover {
+            background-color: rgba(255, 255, 255, 0.05);
+            color: var(--secondary-color);
+            border-left: 3px solid var(--secondary-color);
+            padding-left: 35px;
+        }
+
+        .hamburger {
+            display: none;
+            cursor: pointer;
+            font-size: 24px;
+            color: var(--text-light);
+            z-index: 1001;
+        }
+
+        @media (max-width: 992px) {
+            .hamburger {
+                display: block;
+            }
+
+            .nav-menu {
+                position: fixed;
+                top: 0;
+                right: -100%;
+                width: 80%;
+                max-width: 300px;
+                height: 100vh;
+                background-color: #151515;
+                flex-direction: column;
+                align-items: flex-start;
+                padding-top: 90px;
+                transition: right 0.4s ease;
+                box-shadow: -5px 0 15px rgba(0, 0, 0, 0.7);
+                overflow-y: auto;
+            }
+
+            .nav-menu.active {
+                right: 0;
+            }
+
+            .nav-item {
+                width: 100%;
+                height: auto;
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .nav-link {
+                width: 100%;
+                padding: 20px;
+                justify-content: space-between;
+                border-bottom: 1px solid #222;
+            }
+
+            .nav-btn-link {
+                margin: 20px;
+                width: calc(100% - 40px);
+                justify-content: center;
+                background-color: var(--secondary-color);
+            }
+
+            .dropdown-menu-custom {
+                position: static;
+                transform: none;
+                width: 100%;
+                box-shadow: none;
+                border-top: none;
+                background-color: #0f0f0f;
+                display: none;
+                opacity: 1;
+                visibility: visible;
+                padding: 0;
+            }
+
+            .nav-item.dropdown-active .dropdown-menu-custom {
+                display: block;
+            }
+
+            .dropdown-item-custom {
+                padding-left: 40px;
+                border-bottom: 1px solid #1a1a1a;
+            }
+        }
+
+
+        .section-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 60px 20px;
+        }
+
+        .menu-hero {
+            background: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)),
+                url('https://images.unsplash.com/photo-1600891964599-f61ba0e24092?auto=format&fit=crop&w=1600&q=80');
+            background-size: cover;
+            background-position: center;
+            padding: 100px 20px;
+            text-align: center;
+            color: var(--text-light);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+        }
+
+        .menu-hero h1 {
+            font-size: 60px;
+            color: var(--secondary-color);
+            margin-bottom: 10px;
+        }
+
+        .filter-bar {
+            background: var(--dark-bg);
+            padding: 15px 0;
+            text-align: center;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+            border-bottom: 3px solid var(--primary-color);
+            position: sticky;
+            top: 80px;
+            z-index: 90;
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .filter-bar a {
+            color: #ddd;
+            text-decoration: none;
+            padding: 10px 18px;
+            margin: 5px 8px;
+            border-radius: 25px;
+            font-weight: 600;
+            transition: background 0.3s, color 0.3s;
+            display: inline-block;
+        }
+
+        .filter-bar a:hover,
+        .filter-bar a.current {
+            background: var(--primary-color);
+            color: var(--text-light);
+        }
+
+        .cuisine-section {
+            padding: 40px 0;
+            border-bottom: 4px solid #ddd;
+        }
+
+        .cuisine-header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .cuisine-header h2 {
+            font-size: 40px;
+            color: var(--dark-bg);
+            margin-bottom: 10px;
+        }
+
+        .cuisine-header p {
+            color: #777;
+            font-style: italic;
+        }
+
+        .meal-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .meal-card {
+            background: var(--text-light);
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s, box-shadow 0.3s;
+            display: flex;
+            flex-direction: column;
+            position: relative;
+        }
+
+        .meal-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+        }
+
+        .meal-card img {
+            width: 100%;
+            height: 220px;
+            object-fit: cover;
+        }
+
+        .meal-details {
+            padding: 20px;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .meal-details h3 {
+            color: var(--primary-color);
+            margin-top: 0;
+            font-size: 24px;
+        }
+
+        .meal-details p {
+            color: #555;
+            font-size: 15px;
+            margin-bottom: 15px;
+            flex-grow: 1;
+        }
+
+
+        .discount-tag {
+            position: absolute;
+            top: 0;
+            right: 0;
+            background-color: var(--primary-color);
+            color: var(--text-light);
+            padding: 5px 12px;
+            border-radius: 0 10px 0 10px;
+            font-size: 14px;
+            font-weight: 700;
+            z-index: 5;
+            box-shadow: -2px 2px 5px rgba(0, 0, 0, 0.2);
+        }
+
+        .price-order {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: auto;
+            padding-top: 15px;
+            border-top: 1px dashed #eee;
+        }
+
+        .price-order>div {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+        }
+
+        .old-price {
+            font-size: 16px;
+            color: #999;
+            text-decoration: line-through;
+            font-weight: 400;
+            line-height: 1;
+            margin-bottom: 2px;
+        }
+
+        .new-price {
+            font-size: 24px;
+            font-weight: bold;
+            color: var(--primary-color);
+            line-height: 1.2;
+        }
+
+        .btn-order {
+            background: var(--secondary-color);
+            color: var(--primary-color);
+            padding: 8px 20px;
+            border-radius: 20px;
+            text-decoration: none;
+            font-weight: bold;
+            border: 2px solid var(--secondary-color);
+        }
+
+        .btn-order:hover {
+            background: transparent;
+            border-color: var(--secondary-color);
+            color: var(--dark-bg);
+        }
+
+        #modalDishImage {
+            width: 100%;
+            height: 300px;
+            object-fit: cover;
+        }
+
+        footer {
+            background: var(--dark-bg);
+            color: #aaa;
+            text-align: center;
+            padding: 20px;
+            font-size: 14px;
+            margin-top: 0;
+            border-top: 1px solid #333;
+        }
+
+        @media (max-width: 768px) {
+            .menu-hero h1 {
+                font-size: 40px;
+            }
+
+            .meal-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .section-container {
+                padding: 40px 15px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <a class="navbar-brand" href="index.html">
+            <img src="./gallery/logo new.png"
+                onerror="this.src='https://cdn-icons-png.flaticon.com/512/1046/1046774.png'" alt="Vinegar Logo">
+            <span>Vinegar Food</span>
+        </a>
+
+        <div class="hamburger" id="mobile-toggle">
+            <i class="fas fa-bars"></i>
+        </div>
+
+        <ul class="nav-menu" id="nav-menu">
+            <li class="nav-item">
+                <a href="index.html" class="nav-link">Home</a>
+            </li>
+
+            <li class="nav-item dropdown-trigger">
+                <a href="#" class="nav-link">
+                    Pages <i class="fas fa-chevron-down"></i>
+                </a>
+                <ul class="dropdown-menu-custom">
+                    <li><a href="about .html" class="dropdown-item-custom">About Us</a></li>
+                    <li><a href="gallery.html" class="dropdown-item-custom">Photo Gallery</a></li>
+                    <li><a href="catering.html" class="dropdown-item-custom">Catering Services</a></li>
+                    <li><a href="locations.html" class="dropdown-item-custom">Our Locations</a></li>
+                    <li><a href="sitemap.html" class="dropdown-item-custom">Site Map</a></li>
+                    <li><a href="feedback.html" class="dropdown-item-custom">Feedback</a></li>
+                    <li><a href="recipe.html" class="dropdown-item-custom">Recipe</a></li>
+                    <li><a href="awards.html" class="dropdown-item-custom">Awards</a></li>
+                    <li><a href="online tablebook.html" class="dropdown-item-custom">Book Table</a></li>
+                    <li><a href="faq.html" class="dropdown-item-custom">FAQ</a></li>
+                </ul>
+            </li>
+
+            <li class="nav-item dropdown-trigger">
+                <a href="meal.html" class="nav-link">
+                    Meals <i class="fas fa-chevron-down"></i>
+                </a>
+                <ul class="dropdown-menu-custom">
+                    <li><a href="meal.html#lunch" class="dropdown-item-custom">lunch</a></li>
+                    <li><a href="meal.html#dessert" class="dropdown-item-custom">Dessert</a></li>
+                    <li><a href="meal.html#beverages" class="dropdown-item-custom">Beverages</a></li>
+                    <li><a href="meal.html#desi" class="dropdown-item-custom">Desi</a></li>
+                </ul>
+            </li>
+
+            <li class="nav-item">
+                <a href="contant.html" class="nav-link">Contact</a>
+            </li>
+
+            <li class="nav-item">
+                <a href="cart.html" class="nav-link">
+                    <i class="fas fa-shopping-cart"></i> Cart
+                    <span class="badge bg-warning text-dark ms-1 rounded-pill" id="cartCounter">0</span>
+                </a>
+            </li>
+            <li class="nav-item">
+                <a href="loginpage.html" class="nav-link">Login</a>
+            </li>
+            <li class="nav-item">
+                <a href="signin.html" class="nav-link">signin</a>
+            </li>
+
+
+            <li class="nav-item">
+                <a href="meal.html" class="nav-link nav-btn-link">Order Now</a>
+            </li>
+        </ul>
+    </header>
+
+    <section class="menu-hero">
+        <h1>Special Offers Menu</h1>
+        <p>Enjoy our Grand Global Menu with exclusive discounts.</p>
+    </section>
+
+    <div class="filter-bar">
+        <a href="#desi" class="current">🇮🇳 Desi</a>
+        <a href="#chinese">🇨🇳 Chinese</a>
+        <a href="#turkish">🇹🇷 Turkish</a>
+        <a href="#italian">🇮🇹 Italian</a>
+        <a href="#japanese">🇯🇵 Japanese</a>
+        <a href="#mexican">🇲🇽 Mexican</a>
+        <a href="#lunch">Lunch</a>
+        <a href="#snacks">Snacks</a>
+        <a href="#dessert">Desserts</a>
+        <a href="#beverages">Beverages</a>
+    </div>
+
+    <div class="container mt-4 mb-4">
+        <div class="alert alert-danger text-center shadow-sm" role="alert">
+            <h4 class="alert-heading fw-bold"><i class="fas fa-percent me-2"></i> SUPER SALE!</h4>
+            <p class="mb-0 fs-5">Flat <strong>10% DISCOUNT</strong> on ALL items in the menu below!</p>
+        </div>
+    </div>
+
+    <main class="section-container">
+
+        <section id="desi" class="cuisine-section">
+            <div class="cuisine-header">
+                <h2>Desi Delights 🇮🇳 (10 Dishes)</h2>
+                <p>Rich, aromatic curries and biryanis.</p>
+            </div>
+            <div class="meal-grid" id="desi-grid">
+            </div>
+        </section>
+
+        <section id="chinese" class="cuisine-section">
+            <div class="cuisine-header">
+                <h2>Chinese Corner 🇨🇳 (10 Dishes)</h2>
+                <p>Sweet, sour, and savory dishes.</p>
+            </div>
+            <div class="meal-grid" id="chinese-grid"></div>
+        </section>
+
+        <section id="turkish" class="cuisine-section">
+            <div class="cuisine-header">
+                <h2>Turkish Feast 🇹🇷 (10 Dishes)</h2>
+                <p>Authentic kebabs and grilled meats.</p>
+            </div>
+            <div class="meal-grid" id="turkish-grid"></div>
+        </section>
+
+        <section id="italian" class="cuisine-section">
+            <div class="cuisine-header">
+                <h2>Italian Classics 🇮🇹 (10 Dishes)</h2>
+                <p>Authentic pasta and pizza.</p>
+            </div>
+            <div class="meal-grid" id="italian-grid"></div>
+        </section>
+
+        <section id="japanese" class="cuisine-section">
+            <div class="cuisine-header">
+                <h2>Japanese Sushi 🇯🇵 (10 Dishes)</h2>
+                <p>Fresh sushi and ramen.</p>
+            </div>
+            <div class="meal-grid" id="japanese-grid"></div>
+        </section>
+
+        <section id="mexican" class="cuisine-section">
+            <div class="cuisine-header">
+                <h2>Mexican Fiesta 🇲🇽 (10 Dishes)</h2>
+                <p>Tacos, burritos and more.</p>
+            </div>
+            <div class="meal-grid" id="mexican-grid"></div>
+        </section>
+
+        <section id="lunch" class="cuisine-section">
+            <div class="cuisine-header">
+                <h2>Lunch Specials</h2>
+                <p>Perfectly portioned meals.</p>
+            </div>
+            <div class="meal-grid" id="lunch-grid"></div>
+        </section>
+
+        <section id="snacks" class="cuisine-section">
+            <div class="cuisine-header">
+                <h2>Snacks & Appetizers</h2>
+                <p>Quick bites and crispy starters.</p>
+            </div>
+            <div class="meal-grid" id="snacks-grid"></div>
+        </section>
+
+        <section id="dessert" class="cuisine-section">
+            <div class="cuisine-header">
+                <h2>Indulgent Desserts</h2>
+                <p>Sweet endings.</p>
+            </div>
+            <div class="meal-grid" id="dessert-grid"></div>
+        </section>
+
+        <section id="beverages" class="cuisine-section">
+            <div class="cuisine-header">
+                <h2>Refreshing Beverages</h2>
+                <p>Drinks to complement your meal.</p>
+            </div>
+            <div class="meal-grid" id="beverages-grid"></div>
+        </section>
+
+    </main>
+
+    <div class="modal fade" id="dishModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="modalDishName"></h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <img id="modalDishImage" src="" alt="Dish Image" class="img-fluid mb-3">
+                    <p id="modalDishDescription" class="text-muted"></p>
+                    <div class="d-flex justify-content-between align-items-center mb-3">
+                        <h4 id="modalDishPrice" class="mb-0"></h4>
+                        <div>
+                            <span class="text-warning"><i class="fas fa-star"></i><i class="fas fa-star"></i><i
+                                    class="fas fa-star"></i><i class="fas fa-star"></i><i
+                                    class="fas fa-star-half-alt"></i></span>
+                            <small class="text-muted">(Reviews)</small>
+                        </div>
+                    </div>
+                    <div class="input-group mb-3">
+                        <label class="input-group-text">Quantity</label>
+                        <input type="number" id="dishQuantity" class="form-control" value="1" min="1">
+                    </div>
+                    <input type="hidden" id="modalFinalPrice">
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                    <button type="button" class="btn btn-primary" id="addToCartBtn">Add to Cart</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <a href="cart.html" id="floatingCartBtn"
+        class="position-fixed bottom-0 end-0 bg-danger text-white rounded-pill p-3 m-4 shadow d-none"
+        style="z-index: 1050; text-decoration: none;">
+        <i class="fas fa-shopping-cart fa-lg"></i> <span class="fw-bold me-1">Cart</span>
+        <span class="badge bg-light text-danger rounded-pill" id="floatCount">0</span>
+    </a>
+
+    <div class="toast-container position-fixed bottom-0 end-0 p-3">
+        <div id="cartToast" class="toast align-items-center text-white bg-success border-0" role="alert"
+            aria-live="assertive" aria-atomic="true">
+            <div class="d-flex">
+                <div class="toast-body" id="toastMessage">Item added to cart!</div>
+                <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast"
+                    aria-label="Close"></button>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <p>&copy; 2024 Vinegar Food Restaurant. All rights reserved.</p>
+    </footer>
+
+    <script>
+
+        const rawDishData = [
+            // DESI
+            { id: 1, section: 'desi', name: "Hyderabadi Biryani", desc: "Layers of slow-cooked mutton, aromatic Basmati rice, and secret spices.", img: "/gallery/Hyderabadi Biryani 🇮🇳.webp", price: 950 },
+            { id: 2, section: 'desi', name: "Palak Paneer", desc: "Fresh spinach puree cooked with cubed cottage cheese.", img: "/gallery/Palak Paneer.webp", price: 720 },
+            { id: 3, section: 'desi', name: "Special Chicken Karahi", desc: "Wok-cooked chicken, tomatoes, green chilies, and fresh ginger.", img: "/gallery/Chicken Karahi.jpg", price: 1100 },
+            { id: 4, section: 'desi', name: "Lahori Tandoori Fish", desc: "Marinated fish fillets grilled in a clay oven (tandoor).", img: "/gallery/Lahori Tandoori Fish.jpg", price: 1350 },
+            { id: 5, section: 'desi', name: "Royal Butter Chicken", desc: "Tender chicken pieces simmered in a rich, creamy tomato sauce.", img: "/gallery/Royal Butter Chicken.jpg", price: 990 },
+            { id: 6, section: 'desi', name: "Daal Makhani", desc: "Slow-cooked black lentils and kidney beans, finished with cream.", img: "/gallery/Daal Makhani.jpg", price: 600 },
+            { id: 7, section: 'desi', name: "Mutton Seekh Kebab", desc: "Spiced minced mutton, skewered and grilled.", img: "/gallery/Mutton Seekh Kebab.webp", price: 850 },
+            { id: 8, section: 'desi', name: "Aloo Gobi Masala", desc: "Cauliflower and potatoes cooked with cumin and turmeric.", img: "/gallery/Aloo Gobi Masala.jpg", price: 550 },
+            { id: 9, section: 'desi', name: "Goan Prawn Curry", desc: "Tangy and spicy coastal curry made with fresh prawns.", img: "/gallery/Goan Prawn Curry.jpg", price: 1400 },
+            { id: 10, section: 'desi', name: "Shahi Tukra (Dessert)", desc: "Fried bread soaked in fragrant milk syrup (rabri).", img: "/gallery/Shahi Tukra (Dessert).webp", price: 420 },
+
+            // CHINESE
+            { id: 11, section: 'chinese', name: "Chicken Hakka Noodles", desc: "Wok-tossed noodles with shredded chicken and fresh vegetables.", img: "/gallery/Chicken Hakka Noodles.jpg", price: 650 },
+            { id: 12, section: 'chinese', name: "Crispy Beef Chilli Dry", desc: "Thinly sliced beef, fried until crispy, tossed in chili sauce.", img: "/gallery/Crispy Beef Chilli Dry.jpg", price: 890 },
+            { id: 13, section: 'chinese', name: "Sweet and Sour Fish", desc: "Crisp fried fish fillets coated in a tangy sweet and sour sauce.", img: "/gallery/Sweet and Sour Fish.jpg", price: 990 },
+            { id: 14, section: 'chinese', name: "Hot & Sour Soup", desc: "Classic soup with vegetables, chicken, vinegar, and chili.", img: "/gallery/Hot & Sour Soup.jpg", price: 450 },
+            { id: 15, section: 'chinese', name: "Kung Pao Chicken", desc: "Spicy stir-fried dish with chicken, peanuts, and vegetables.", img: "/gallery/Kung Pao Chicken.webp", price: 920 },
+            { id: 16, section: 'chinese', name: "Chicken Manchurian", desc: "Fried chicken balls in a spicy, tangy sauce.", img: "/gallery/Chicken Manchurian.jpg", price: 880 },
+            { id: 17, section: 'chinese', name: "Dynamite Prawns", desc: "Crispy prawns coated in a creamy, spicy Sriracha mayo sauce.", img: "/gallery/Dynamite Prawns.jpg", price: 1200 },
+            { id: 18, section: 'chinese', name: "Classic Egg Fried Rice", desc: "Basmati rice stir-fried with eggs, soy sauce, and onions.", img: "/gallery/Classic Egg Fried Rice.jpg", price: 580 },
+            { id: 19, section: 'chinese', name: "Vegetable Spring Rolls", desc: "Crispy fried rolls filled with fresh shredded vegetables.", img: "/gallery/Vegetable Spring Rolls.jpg", price: 490 },
+            { id: 20, section: 'chinese', name: "Szechuan Chicken", desc: "Diced chicken cooked in a bold Szechuan pepper sauce.", img: "/gallery/Szechuan Chicken.jpg", price: 950 },
+
+            // TURKISH
+            { id: 21, section: 'turkish', name: "Iskender Kebab", desc: "Sliced meat on pita, topped with tomato sauce and yogurt.", img: "/gallery/Iskender Kebab.jpg", price: 1450 },
+            { id: 22, section: 'turkish', name: "Lahmacun (Turkish Pizza)", desc: "Thin dough topped with minced meat and vegetables.", img: "/gallery/Lahmacun (Turkish Pizza).jpg", price: 580 },
+            { id: 23, section: 'turkish', name: "Pistachio Baklava", desc: "Layers of filo pastry filled with crushed pistachios.", img: "/gallery/Pistachio Baklava (Dessert).jpg", price: 450 },
+            { id: 24, section: 'turkish', name: "Adana Kebab Platter", desc: "Hand-minced meat skewer grilled over charcoal.", img: "/gallery/Adana Kebab Platter.jpg", price: 1300 },
+            { id: 25, section: 'turkish', name: "Turkish Meze Platter", desc: "Selection of Hummus, Haydari, and Babaganoush.", img: "/gallery/Turkish Meze Platter.jpg", price: 1150 },
+            { id: 26, section: 'turkish', name: "Cheese & Egg Pide", desc: "Boat-shaped flatbread topped with melting cheese and egg.", img: "/gallery/Cheese & Egg Pide.jpg", price: 650 },
+            { id: 27, section: 'turkish', name: "Mercimek Corbasi", desc: "Creamy Turkish red lentil soup.", img: "/gallery/Mercimek Corbasi (Lentil Soup).jpg", price: 400 },
+            { id: 28, section: 'turkish', name: "Künefe (Cheese Pastry)", desc: "Sweet cheese pastry soaked in syrup, baked till golden.", img: "/gallery/Künefe (Cheese Pastry).webp", price: 550 },
+            { id: 29, section: 'turkish', name: "Coban Salatasi", desc: "Shepherd's salad with diced tomatoes and cucumbers.", img: "/gallery/Coban Salatasi (Shepherd's Salad).jpg", price: 700 },
+            { id: 30, section: 'turkish', name: "Tavuk Sis", desc: "Marinated chicken cubes grilled on skewers.", img: "/gallery/Tavuk Sis (Chicken Skewers).jpg", price: 1200 },
+
+            // ITALIAN
+            { id: 31, section: 'italian', name: "Classic Pepperoni Pizza", desc: "Thin crust with mozzarella and beef pepperoni.", img: "/gallery/Classic Pepperoni Pizza.jpg", price: 1300 },
+            { id: 32, section: 'italian', name: "Fettuccine Alfredo", desc: "Creamy sauce with Parmesan and butter.", img: "/gallery/Fettuccine Alfredo.jpg", price: 1050 },
+            { id: 33, section: 'italian', name: "Authentic Tiramisu", desc: "Coffee-soaked ladyfingers with mascarpone cream.", img: "/gallery/Authentic Tiramisu (Dessert).avif", price: 680 },
+            { id: 34, section: 'italian', name: "Beef Lasagna al Forno", desc: "Baked layers of pasta, Bolognese, and cheese.", img: "/gallery/Beef Lasagna al Forno.jpg", price: 1200 },
+            { id: 35, section: 'italian', name: "Spaghetti Bolognese", desc: "Spaghetti in a hearty meat and tomato sauce.", img: "/gallery/Spaghetti Bolognese.jpg", price: 950 },
+            { id: 36, section: 'italian', name: "Margherita Pizza", desc: "Tomatoes, mozzarella, fresh basil, and olive oil.", img: "/gallery/Margherita Pizza.jpg", price: 1100 },
+            { id: 37, section: 'italian', name: "Penne Arrabbiata", desc: "Pasta in a spicy tomato sauce with garlic and chili.", img: "/gallery/Penne Arrabbiata (Spicy).jpg", price: 850 },
+            { id: 38, section: 'italian', name: "Classic Minestrone Soup", desc: "Thick Italian vegetable soup.", img: "/gallery/Classic Minestrone Soup.jpg", price: 500 },
+            { id: 39, section: 'italian', name: "Caprese Salad", desc: "Fresh mozzarella, tomatoes, and sweet basil.", img: "/gallery/Caprese Salad.jpg", price: 750 },
+            { id: 40, section: 'italian', name: "Mushroom Risotto", desc: "Creamy rice with broth, mushrooms, and Parmesan.", img: "/gallery/Mushroom Risotto.jpg", price: 1150 },
+
+            // JAPANESE
+            { id: 41, section: 'japanese', name: "Salmon Nigiri Set", desc: "Fresh Atlantic salmon over sushi rice.", img: "/gallery/Salmon Nigiri Set.jpg", price: 1600 },
+            { id: 42, section: 'japanese', name: "Spicy Tuna Roll", desc: "Tuna marinated in spicy mayo and rolled with rice.", img: "/gallery/Spicy Tuna Roll.jpg", price: 1450 },
+            { id: 43, section: 'japanese', name: "Mochi Ice Cream", desc: "Sticky rice dumpling with ice cream filling.", img: "/gallery/Mochi Ice Cream (Dessert).jpg", price: 550 },
+            { id: 44, section: 'japanese', name: "Classic Shoyu Ramen", desc: "Soy broth, noodles, pork, and egg.", img: "/gallery/Classic Shoyu Ramen.jpg", price: 1250 },
+            { id: 45, section: 'japanese', name: "Vegetable Tempura", desc: "Lightly battered and fried seasonal vegetables.", img: "/gallery/Vegetable Tempura.jpg", price: 750 },
+            { id: 46, section: 'japanese', name: "Salted Edamame", desc: "Steamed young soybeans with sea salt.", img: "/gallery/Salted Edamame.webp", price: 400 },
+            { id: 47, section: 'japanese', name: "California Roll", desc: "Crab meat, avocado, and cucumber rolled in rice.", img: "/gallery/California Roll.jpg", price: 1350 },
+            { id: 48, section: 'japanese', name: "Ahi Tuna Tataki", desc: "Seared tuna slices with ponzu sauce.", img: "/gallery/Ahi Tuna Tataki.jpg", price: 1700 },
+            { id: 49, section: 'japanese', name: "Chicken Yakitori", desc: "Grilled chicken skewers glazed with tare sauce.", img: "/gallery/Chicken Yakitori Skewers.webp", price: 900 },
+            { id: 50, section: 'japanese', name: "Japanese Green Tea", desc: "Authentic Sencha green tea.", img: "/gallery/Japanese Green Tea (Beverage).jpg", price: 300 },
+
+            // MEXICAN
+            { id: 51, section: 'mexican', name: "Carne Asada Tacos", desc: "Grilled steak, onions, and salsa in corn tortillas.", img: "/gallery/Carne Asada Tacos.jpg", price: 1150 },
+            { id: 52, section: 'mexican', name: "Giant Chicken Burrito", desc: "Tortilla filled with chicken, rice, beans, and cheese.", img: "/gallery/Giant Chicken Burrito.jpg", price: 1300 },
+            { id: 53, section: 'mexican', name: "Cinnamon Churros", desc: "Fried dough dusted with cinnamon sugar.", img: "/gallery/Cinnamon Churros (Dessert).jpg", price: 450 },
+            { id: 54, section: 'mexican', name: "Supreme Nachos Grande", desc: "Chips with cheese, beans, jalapeños, and guacamole.", img: "/gallery/Nachos.jpg", price: 990 },
+            { id: 55, section: 'mexican', name: "Fresh Guacamole & Chips", desc: "Avocado dip with onions and tomato.", img: "/gallery/Fresh Guacamole & Chips.jpg", price: 700 },
+            { id: 56, section: 'mexican', name: "Chicken Quesadilla", desc: "Grilled tortillas with cheese and chicken.", img: "/gallery/Cheesy Chicken Quesadilla.webp", price: 850 },
+            { id: 57, section: 'mexican', name: "Traditional Horchata", desc: "Sweet rice milk drink with cinnamon.", img: "/gallery/Traditional Horchata (Beverage).jpg", price: 350 },
+            { id: 58, section: 'mexican', name: "Beef Enchiladas Rojas", desc: "Tortillas rolled with beef, topped with red sauce.", img: "/gallery/Beef Enchiladas Rojas.jpg", price: 1200 },
+            { id: 59, section: 'mexican', name: "Pico de Gallo", desc: "Fresh salsa with tomato, onion, and cilantro.", img: "/gallery/Pico de Gallo.jpg", price: 400 },
+            { id: 60, section: 'mexican', name: "Sizzling Chicken Fajitas", desc: "Chicken grilled with peppers and onions.", img: "/gallery/Sizzling Chicken Fajitas.jpg", price: 1500 },
+
+            // LUNCH
+            { id: 61, section: 'lunch', name: "Executive Chicken Thali", desc: "Curry, Daal, Rice, Roti, Salad, Dessert.", img: "/gallery/Executive Chicken Thali.jpg", price: 1199 },
+            { id: 62, section: 'lunch', name: "Italian Pasta Combo", desc: "Pasta, Garlic Bread, Drink.", img: "/gallery/Italian Pasta Combo.webp", price: 950 },
+            { id: 63, section: 'lunch', name: "Veggie Bento Box", desc: "Sushi, Tempura, Edamame, Soup.", img: "/gallery/Veggie Bento Box.jpg", price: 1400 },
+            { id: 64, section: 'lunch', name: "Kung Pao Bowl", desc: "Kung Pao Chicken over jasmine rice.", img: "/gallery/Kung Pao Chicken Rice Bowl.jpg", price: 790 },
+            { id: 65, section: 'lunch', name: "Mini Chicken Burrito", desc: "Burrito with rice, beans, chips.", img: "/gallery/Mini Chicken Burrito.jpg", price: 890 },
+            { id: 66, section: 'lunch', name: "Pizza Slice & Salad", desc: "Pizza slice with Caprese salad.", img: "/gallery/Pizza Slice & Salad.jpg", price: 720 },
+            { id: 67, section: 'lunch', name: "Turkish Chicken Wrap", desc: "Chicken and garlic sauce in pita.", img: "/gallery/Turkish Chicken Wrap.jpg", price: 850 },
+            { id: 68, section: 'lunch', name: "Vegetarian Punjabi Thali", desc: "Paneer, Chana, Rice, Roti, Sweet.", img: "/gallery/Vegetarian Punjabi Thali.jpg", price: 999 },
+            { id: 69, section: 'lunch', name: "Chicken Caesar Salad", desc: "Lettuce, chicken, parmesan, croutons.", img: "/gallery/Grilled Chicken Caesar Salad.jpg", price: 1050 },
+            { id: 70, section: 'lunch', name: "Club Sandwich & Fries", desc: "Triple-decker sandwich with chicken and egg.", img: "/gallery/Club Sandwich & Fries.jpg", price: 820 },
+
+            // SNACKS
+            { id: 71, section: 'snacks', name: "Buffalo Chicken Wings", desc: "Crispy wings in spicy sauce.", img: "/gallery/Buffalo Chicken Wings.jpg", price: 790 },
+            { id: 72, section: 'snacks', name: "Garlic Parmesan Fries", desc: "Fries with cheese and garlic.", img: "/gallery/Garlic Parmesan Fries.jpg", price: 450 },
+            { id: 73, section: 'snacks', name: "Classic Hummus & Pita", desc: "Chickpea dip with pita bread.", img: "/gallery/Classic Hummus & Pita.jpg", price: 600 },
+            { id: 74, section: 'snacks', name: "Crispy Onion Rings", desc: "Fried battered onion slices.", img: "/gallery/Crispy Onion Rings.jpg", price: 490 },
+            { id: 75, section: 'snacks', name: "Vegetable Pakora", desc: "Fried vegetable fritters.", img: "/gallery/Vegetable Pakora Platter.jpg", price: 550 },
+            { id: 76, section: 'snacks', name: "Chicken Spring Rolls", desc: "Fried rolls with chicken filling.", img: "/gallery/Chicken Spring Rolls.webp", price: 580 },
+            { id: 77, section: 'snacks', name: "Tomato Bruschetta", desc: "Toast with tomatoes and basil.", img: "/gallery/Bruschetta.webp", price: 620 },
+            { id: 78, section: 'snacks', name: "Crispy Aloo Samosas", desc: "Pastry filled with spiced potato.", img: "/gallery/Crispy Aloo Samosas.webp", price: 350 },
+            { id: 79, section: 'snacks', name: "Fried Mozzarella Sticks", desc: "Breaded cheese sticks.", img: "/gallery/Fried Mozzarella Sticks.jpg", price: 750 },
+            { id: 80, section: 'snacks', name: "Cheesy Garlic Bread", desc: "Bread with garlic butter and cheese.", img: "/gallery/Cheesy Garlic Bread.jpg", price: 520 },
+
+            // DESSERT
+            { id: 81, section: 'dessert', name: "Molten Lava Cake", desc: "Cake with melted chocolate center.", img: "/gallery/Molten Lava Cake.webp", price: 750 },
+            { id: 82, section: 'dessert', name: "NY Cheesecake", desc: "Creamy cheesecake with crust.", img: "/gallery/Classic New York Cheesecake.jpg", price: 820 },
+            { id: 83, section: 'dessert', name: "Hot Gulab Jamun", desc: "Fried milk solids in syrup.", img: "/gallery/Hot Gulab Jamun.jpg", price: 400 },
+            { id: 84, section: 'dessert', name: "Fudgy Brownie Sundae", desc: "Brownie with ice cream and fudge.", img: "/gallery/Fudgy Brownie Sundae.webp", price: 650 },
+            { id: 85, section: 'dessert', name: "Authentic Tiramisu", desc: "Italian coffee dessert.", img: "/gallery/Authentic Tiramisu (Dessert).avif", price: 680 },
+            { id: 86, section: 'dessert', name: "French Crème Brûlée", desc: "Custard with caramelized sugar.", img: "/gallery/French Crème Brûlée.webp", price: 590 },
+            { id: 87, section: 'dessert', name: "Cinnamon Churros", desc: "Fried dough with cinnamon sugar.", img: "/gallery/Cinnamon Churros (Dessert).jpg", price: 450 },
+            { id: 88, section: 'dessert', name: "Artisan Ice Cream", desc: "Two scoops of handcrafted ice cream.", img: "/gallery/Artisan Scoop Ice Cream.jpg", price: 480 },
+            { id: 89, section: 'dessert', name: "Warm Apple Crumble", desc: "Baked apples with oat topping.", img: "/gallery/Warm Apple Crumble.jpg", price: 620 },
+            { id: 90, section: 'dessert', name: "Pistachio Baklava", desc: "Pastry with nuts and syrup.", img: "/gallery/Pistachio Baklava (Dessert).jpg", price: 450 },
+
+            // BEVERAGES
+            { id: 91, section: 'beverages', name: "Classic Mint Mojito", desc: "Lime, mint, and soda.", img: "/gallery/Classic Mint Mojito.webp", price: 350 },
+            { id: 92, section: 'beverages', name: "Iced Caramel Macchiato", desc: "Espresso, milk, and caramel.", img: "/gallery/Iced Caramel Macchiato.webp", price: 480 },
+            { id: 93, section: 'beverages', name: "Fresh Orange Juice", desc: "100% natural juice.", img: "/gallery/Fresh Orange Juice.jpg", price: 420 },
+            { id: 94, section: 'beverages', name: "Mango Lassi", desc: "Yogurt drink with mango.", img: "/gallery/Mango Lassi.jpg", price: 380 },
+            { id: 95, section: 'beverages', name: "Gourmet Hot Chocolate", desc: "Melted chocolate with milk.", img: "/gallery/Gourmet Hot Chocolate.jpg", price: 450 },
+            { id: 96, section: 'beverages', name: "Japanese Green Tea", desc: "Hot or iced green tea.", img: "/gallery/Japanese Green Tea (Beverage).jpg", price: 300 },
+            { id: 97, section: 'beverages', name: "Diet Coke / Pepsi", desc: "Chilled diet soda.", img: "/gallery/Diet Coke  Pepsi.webp", price: 180 },
+            { id: 98, section: 'beverages', name: "Masala Chai", desc: "Spiced tea with milk.", img: "/gallery/Traditional Masala Chai.webp", price: 250 },
+            { id: 99, section: 'beverages', name: "Strawberry Lemonade", desc: "Lemonade with strawberry.", img: "/gallery/Sparkling Strawberry Lemonade.jpg", price: 390 },
+            { id: 100, section: 'beverages', name: "Oreo Milkshake", desc: "Milkshake with crushed Oreos.", img: "/gallery/Thick Oreo Milkshake.jpg", price: 520 }
+        ];
+
+        
+        $(document).ready(function () {
+            const discountRate = 0.9; // 10% Off
+
+            rawDishData.forEach(dish => {
+                let originalPrice = dish.price;
+                let finalPrice = Math.round(originalPrice * discountRate);
+
+                let cardHtml = `
+                <div class="meal-card">
+                    <span class="discount-tag">-10% OFF</span>
+                    <img src="${dish.img}" alt="${dish.name}" onerror="this.src='https://via.placeholder.com/300x200?text=Image+Not+Found'">
+                    <div class="meal-details">
+                        <h3>${dish.name}</h3>
+                        <p>${dish.desc}</p>
+                        <div class="price-order">
+                            <div>
+                                <span class="old-price">Rs. ${originalPrice}</span>
+                                <span class="new-price">Rs. ${finalPrice}</span>
+                            </div>
+                            <a href="#" class="btn order-btn" data-bs-toggle="modal" data-bs-target="#dishModal" 
+                               data-dish-id="${dish.id}" data-final-price="${finalPrice}">Order Now</a>
+                        </div>
+                    </div>
+                </div>
+            `;
+                $(`#${dish.section}-grid`).append(cardHtml);
+            });
+
+ 
+            $('#mobile-toggle').on('click', function () {
+                $('#nav-menu').toggleClass('active');
+                $(this).find('i').toggleClass('fa-bars fa-times');
+            });
+
+  
+            $('.nav-item.dropdown-trigger').on('click', function (e) {
+                if ($(window).width() <= 992) {
+                    e.preventDefault();
+                    $(this).toggleClass('dropdown-active');
+                }
+            });
+
+     
+            $('#dishModal').on('show.bs.modal', function (event) {
+                var button = $(event.relatedTarget);
+                var dishId = button.data('dish-id');
+                var finalPrice = button.data('final-price');
+                var dish = rawDishData.find(d => d.id == dishId);
+
+                if (dish) {
+                    $('#modalDishName').text(dish.name);
+                    $('#modalDishImage').attr('src', dish.img);
+                    $('#modalDishDescription').text(dish.desc);
+                    $('#modalDishPrice').html(`<span class="text-danger fw-bold">Rs. ${finalPrice}</span> <del class="text-muted ms-2 small">Rs. ${dish.price}</del>`);
+                    $('#modalFinalPrice').val(finalPrice);
+
+                
+                    $('#addToCartBtn').data('dish-id', dish.id)
+                        .data('dish-name', dish.name)
+                        .data('final-price', finalPrice)
+                        .data('dish-img', dish.img);
+
+                    $('#dishQuantity').val(1);
+                }
+            });
+
+
+            $('#addToCartBtn').on('click', function () {
+                var dishId = $(this).data('dish-id');
+                var dishName = $(this).data('dish-name');
+
+     
+                var dishImg = $(this).data('dish-img');
+
+                var price = parseFloat($('#modalFinalPrice').val());
+                var quantity = parseInt($('#dishQuantity').val());
+
+                let cart = JSON.parse(localStorage.getItem('vinegarCart')) || [];
+                let existing = cart.find(item => item.id == dishId);
+
+                if (existing) {
+                    existing.quantity += quantity;
+                } else {
+               
+                    cart.push({ id: dishId, name: dishName, price: price, image: dishImg, quantity: quantity });
+                }
+
+                localStorage.setItem('vinegarCart', JSON.stringify(cart));
+                updateCartCount();
+
+                var modal = bootstrap.Modal.getInstance(document.getElementById('dishModal'));
+                modal.hide();
+
+                $('#toastMessage').text(`${quantity} x ${dishName} added to cart!`);
+                var toast = new bootstrap.Toast(document.getElementById('cartToast'));
+                toast.show();
+            });
+
+            updateCartCount();
+        });
+
+        function updateCartCount() {
+            let cart = JSON.parse(localStorage.getItem('vinegarCart')) || [];
+            let count = cart.reduce((sum, item) => sum + item.quantity, 0);
+            $('#cartCounter').text(count);
+            $('#floatCount').text(count);
+            if (count > 0) $('#floatingCartBtn').removeClass('d-none').addClass('d-flex align-items-center gap-2');
+        }
+    </script>
+</body>
+
+</html>

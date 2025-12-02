@@ -1,0 +1,1041 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vinegar Food Restaurant | The World of Flavors</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&family=Roboto:wght@300;400;700&display=swap"
+        rel="stylesheet">
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <style>
+        body {
+            margin: 0;
+            font-family: "Roboto", sans-serif;
+            background: #f4f4f4;
+            color: #333;
+            overflow-x: hidden;
+        }
+
+        h1,
+        h2,
+        h3,
+        h4 {
+            font-family: 'Poppins', sans-serif;
+            font-weight: 700;
+        }
+
+
+        :root {
+            --primary-color: #c8102e;
+            --secondary-color: #ffcc00;
+            --dark-bg: #111;
+            --text-light: #fff;
+            --dropdown-bg: #1a1a1a;
+        }
+
+
+        header {
+            background-color: var(--primary-color);
+            padding: 0 30px;
+            height: 80px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.4);
+        }
+
+        .navbar-brand {
+            display: flex;
+            align-items: center;
+            text-decoration: none;
+            color: var(--text-light);
+            font-family: 'Poppins', sans-serif;
+            font-weight: 700;
+            font-size: 1.3rem;
+            z-index: 1001;
+        }
+
+        .navbar-brand img {
+            height: 55px;
+            margin-right: 12px;
+            border-radius: 0;
+            object-fit: contain;
+        }
+
+        .nav-menu {
+            display: flex;
+            list-style: none;
+            margin: 0;
+            padding: 0;
+            align-items: center;
+            height: 100%;
+        }
+
+        .nav-item {
+            position: relative;
+            height: 100%;
+            display: flex;
+            align-items: center;
+        }
+
+        .nav-link {
+            color: var(--text-light);
+            text-decoration: none;
+            padding: 0 20px;
+            font-weight: 600;
+            font-size: 16px;
+            transition: color 0.3s;
+            display: flex;
+            align-items: center;
+            height: 100%;
+            cursor: pointer;
+        }
+
+        .nav-link:hover {
+            color: var(--secondary-color);
+            background-color: rgba(0, 0, 0, 0.1);
+        }
+
+        .nav-link i {
+            margin-left: 8px;
+            font-size: 12px;
+            transition: transform 0.3s;
+        }
+
+
+        .nav-btn-link {
+            background-color: var(--secondary-color);
+            color: #000 !important;
+            padding: 10px 25px !important;
+            border-radius: 30px;
+            margin-left: 15px;
+            font-weight: 700 !important;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+            transition: all 0.3s ease;
+            height: auto !important;
+            align-self: center;
+        }
+
+        .nav-btn-link:hover {
+            background-color: #fff;
+            transform: translateY(-3px);
+            box-shadow: 0 6px 15px rgba(0, 0, 0, 0.5);
+        }
+
+
+        .dropdown-menu-custom {
+            position: absolute;
+            top: 100%;
+            left: 50%;
+            transform: translateX(-50%) translateY(20px);
+            background-color: var(--dropdown-bg);
+            min-width: 240px;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.7);
+            border-radius: 0 0 8px 8px;
+            border-top: 3px solid var(--secondary-color);
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease;
+            padding: 10px 0;
+            list-style: none;
+            z-index: 999;
+        }
+
+        .nav-item:hover .dropdown-menu-custom {
+            opacity: 1;
+            visibility: visible;
+            transform: translateX(-50%) translateY(0);
+        }
+
+        .nav-item:hover .nav-link i {
+            transform: rotate(180deg);
+        }
+
+        .dropdown-item-custom {
+            display: block;
+            padding: 12px 25px;
+            color: #ccc;
+            text-decoration: none;
+            font-size: 14px;
+            transition: all 0.2s;
+            border-left: 3px solid transparent;
+        }
+
+        .dropdown-item-custom:hover {
+            background-color: rgba(255, 255, 255, 0.05);
+            color: var(--secondary-color);
+            border-left: 3px solid var(--secondary-color);
+            padding-left: 35px;
+        }
+
+
+        .hamburger {
+            display: none;
+            cursor: pointer;
+            font-size: 24px;
+            color: var(--text-light);
+            z-index: 1001;
+        }
+
+        @media (max-width: 992px) {
+            .hamburger {
+                display: block;
+            }
+
+            .nav-menu {
+                position: fixed;
+                top: 0;
+                right: -100%;
+                width: 80%;
+                max-width: 300px;
+                height: 100vh;
+                background-color: #151515;
+                flex-direction: column;
+                align-items: flex-start;
+                padding-top: 90px;
+                transition: right 0.4s ease;
+                box-shadow: -5px 0 15px rgba(0, 0, 0, 0.7);
+                overflow-y: auto;
+            }
+
+            .nav-menu.active {
+                right: 0;
+            }
+
+            .nav-item {
+                width: 100%;
+                height: auto;
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .nav-link {
+                width: 100%;
+                padding: 20px;
+                justify-content: space-between;
+                border-bottom: 1px solid #222;
+            }
+
+            .nav-btn-link {
+                margin: 20px;
+                width: calc(100% - 40px);
+                text-align: center;
+                justify-content: center;
+                background-color: var(--secondary-color);
+            }
+
+            .dropdown-menu-custom {
+                position: static;
+                transform: none;
+                width: 100%;
+                box-shadow: none;
+                border-top: none;
+                background-color: #0f0f0f;
+                display: none;
+                opacity: 1;
+                visibility: visible;
+                padding: 0;
+            }
+
+            .nav-item.dropdown-active .dropdown-menu-custom {
+                display: block;
+            }
+
+            .nav-item.dropdown-active .nav-link i {
+                transform: rotate(180deg);
+            }
+
+            .dropdown-item-custom {
+                padding-left: 40px;
+                border-bottom: 1px solid #1a1a1a;
+            }
+        }
+
+
+        .usp-bar {
+            background: var(--secondary-color);
+            color: var(--primary-color);
+            padding: 10px 20px;
+            text-align: center;
+            font-weight: 600;
+            font-size: 15px;
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 30px;
+        }
+
+
+        .hero {
+            background-image: url("https://images.unsplash.com/photo-1600891964599-f61ba0e24092?auto=format&fit=crop&w=1600&q=80");
+            background-attachment: fixed;
+            background-size: cover;
+            background-position: center;
+            padding: 180px 20px;
+            text-align: center;
+            color: var(--text-light);
+            position: relative;
+            min-height: 80vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            background-attachment: scroll;
+            /* mobile friendly */
+        }
+
+        .hero::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.65);
+        }
+
+        .hero * {
+            position: relative;
+            z-index: 2;
+        }
+
+        .hero h1 {
+            font-size: 68px;
+            color: var(--secondary-color);
+            text-shadow: 0 4px 10px rgba(0, 0, 0, 0.5);
+            margin-bottom: 20px;
+        }
+
+        .hero p {
+            font-size: 24px;
+            color: #eee;
+            margin-bottom: 40px;
+            font-weight: 300;
+        }
+
+        .btn {
+            background: var(--primary-color);
+            color: var(--secondary-color);
+            padding: 12px 25px;
+            text-decoration: none;
+            border-radius: 30px;
+            font-weight: bold;
+            margin: 0 10px;
+            display: inline-block;
+            transition: background 0.3s, border-color 0.3s;
+            border: 2px solid var(--secondary-color);
+        }
+
+        .section-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 60px 20px;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 38px;
+            color: var(--primary-color);
+            margin-bottom: 50px;
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 3px;
+            background: var(--secondary-color);
+        }
+
+
+        .featured-product {
+            background: var(--dark-bg);
+            color: var(--text-light);
+            border-top: 5px solid var(--secondary-color);
+        }
+
+        .featured-item {
+            display: flex;
+            background: #2e2e2e;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.5);
+        }
+
+        .featured-item img {
+            width: 50%;
+            height: 400px;
+            object-fit: cover;
+        }
+
+        .featured-details {
+            width: 50%;
+            padding: 40px;
+            text-align: left;
+        }
+
+        .featured-details h3 {
+            color: var(--secondary-color);
+            font-size: 36px;
+            margin-top: 0;
+            border-bottom: 2px solid var(--primary-color);
+            padding-bottom: 10px;
+        }
+
+        .featured-details p {
+            color: #ddd;
+            line-height: 1.6;
+            font-size: 16px;
+        }
+
+        .featured-details ul {
+            list-style-type: '⭐ ';
+            padding-left: 20px;
+            color: #ccc;
+        }
+
+        .featured-details span {
+            display: block;
+            font-size: 24px;
+            font-weight: bold;
+            color: #90ee90;
+            margin-top: 20px;
+        }
+
+        .view-details-btn {
+            background: var(--primary-color);
+            color: white;
+            border: none;
+            padding: 10px 0;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: background 0.3s;
+            width: 100%;
+            margin-top: auto;
+        }
+
+        .view-details-btn:hover {
+            background: #a50d24;
+        }
+
+
+        .about-preview {
+            background: #fff;
+            color: var(--text-dark);
+        }
+
+        .about-content-wrapper {
+            display: flex;
+            align-items: center;
+            gap: 40px;
+        }
+
+        .about-preview img {
+            width: 300px;
+            height: 300px;
+            object-fit: cover;
+            border-radius: 50%;
+            border: 5px solid var(--primary-color);
+            box-shadow: 0 0 15px rgba(200, 16, 46, 0.3);
+        }
+
+        .about-content {
+            text-align: left;
+            flex: 1;
+        }
+
+
+        .menu-section {
+            background: #f9f9f9;
+            padding: 40px 0;
+        }
+
+        .meal-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+        }
+
+        .meal-card {
+            background: #fff;
+            border: 1px solid #ddd;
+            border-radius: 10px;
+            padding: 15px;
+            text-align: center;
+            transition: transform 0.3s, box-shadow 0.3s;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.05);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .meal-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .meal-card img {
+            width: 100%;
+            height: 180px;
+            object-fit: cover;
+            border-radius: 8px;
+            margin-bottom: 10px;
+        }
+
+        .dish-price {
+            font-size: 20px;
+            font-weight: bold;
+            color: var(--secondary-color);
+            margin-bottom: 15px;
+            display: block;
+        }
+
+
+        .catering-highlight {
+            background-image: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)), url('');
+            background-size: cover;
+            background-position: center;
+            padding: 100px 40px;
+            text-align: center;
+            color: var(--text-light);
+        }
+
+        .catering-highlight h2 {
+            color: var(--secondary-color);
+            font-size: 48px;
+            margin-bottom: 15px;
+        }
+
+
+        .testimonials {
+            background: #eee;
+            border-top: 1px solid #ddd;
+        }
+
+        .testimonial-card {
+            background: #fff;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+            width: 30%;
+            min-height: 200px;
+            text-align: left;
+        }
+
+        .carousel-container {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+        }
+
+        .newsletter-section {
+            background: var(--dark-bg);
+            color: var(--text-light);
+            text-align: center;
+        }
+
+        .newsletter-form {
+            display: flex;
+            justify-content: center;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .newsletter-form input[type="email"] {
+            padding: 15px;
+            flex-grow: 1;
+            border: none;
+            border-radius: 5px 0 0 5px;
+            font-size: 16px;
+            background: #333;
+            color: white;
+        }
+
+        .newsletter-form button {
+            padding: 15px 30px;
+            background: var(--secondary-color);
+            color: var(--primary-color);
+            border: none;
+            border-radius: 0 5px 5px 0;
+            cursor: pointer;
+            font-weight: bold;
+            font-size: 16px;
+            transition: background 0.3s;
+        }
+
+
+        .location-hours {
+            background: #fff;
+            padding: 50px 20px;
+            display: flex;
+            justify-content: center;
+            gap: 50px;
+            border-top: 2px dashed #ddd;
+        }
+
+        .location-hours div {
+            width: 300px;
+            text-align: left;
+        }
+
+        .cta-section {
+            text-align: center;
+            padding: 40px 20px;
+            background: var(--primary-color);
+            margin-top: 0;
+            color: var(--text-light);
+        }
+
+        footer {
+            background: var(--dark-bg);
+            color: #aaa;
+            text-align: center;
+            padding: 20px;
+            font-size: 14px;
+            margin-top: 0;
+            border-top: 1px solid #333;
+        }
+
+
+        @media (max-width: 992px) {
+
+            .featured-item,
+            .about-content-wrapper {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .featured-item img,
+            .featured-details {
+                width: 100%;
+            }
+
+            .usp-bar {
+                flex-direction: column;
+                gap: 10px;
+            }
+
+            .location-hours {
+                flex-direction: column;
+                align-items: center;
+            }
+
+
+            .dropdown-menu {
+                box-shadow: none;
+                background: rgba(255, 255, 255, 0.05);
+                margin-top: 0;
+            }
+
+            .dropdown-item {
+                color: rgba(255, 255, 255, 0.8);
+            }
+
+            .dropdown-item:hover {
+                background: transparent;
+                color: var(--secondary-color);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 42px;
+            }
+
+            .carousel-container {
+                flex-direction: column;
+            }
+
+            .testimonial-card {
+                width: 100%;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .newsletter-form {
+                flex-direction: column;
+            }
+
+            .newsletter-form input,
+            .newsletter-form button {
+                width: 100%;
+                border-radius: 5px;
+                margin-bottom: 10px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <a class="navbar-brand" href="index.html">
+            <img src="./gallery/logo new.png"
+                onerror="this.src='https://cdn-icons-png.flaticon.com/512/1046/1046774.png'" alt="Vinegar Logo">
+            <span>Vinegar Food</span>
+        </a>
+
+        <div class="hamburger" id="mobile-toggle">
+            <i class="fas fa-bars"></i>
+        </div>
+
+        <ul class="nav-menu" id="nav-menu">
+            <li class="nav-item">
+                <a href="index.html" class="nav-link">Home</a>
+            </li>
+
+            <li class="nav-item dropdown-trigger">
+                <a href="#" class="nav-link">
+                    Pages <i class="fas fa-chevron-down"></i>
+                </a>
+                <ul class="dropdown-menu-custom">
+                    <li><a href="about .html" class="dropdown-item-custom">About Us</a></li>
+                    <li><a href="gallery.html" class="dropdown-item-custom">Photo Gallery</a></li>
+                    <li><a href="catering.html" class="dropdown-item-custom">Catering Services</a></li>
+                    <li><a href="locations.html" class="dropdown-item-custom">Our Locations</a></li>
+                    <li><a href="sitemap.html" class="dropdown-item-custom">Site Map</a></li>
+                    <li><a href="feedback.html" class="dropdown-item-custom">Feedback</a></li>
+                    <li><a href="recipe.html" class="dropdown-item-custom">Recipe</a></li>
+                    <li><a href="awards.html" class="dropdown-item-custom">Awards</a></li>
+                    <li><a href="online tablebook.html" class="dropdown-item-custom">Book Table</a></li>
+                    <li><a href="faq.html" class="dropdown-item-custom">FAQ</a></li>
+                </ul>
+            </li>
+
+            <li class="nav-item dropdown-trigger">
+                <a href="meal.html" class="nav-link">
+                    Meals <i class="fas fa-chevron-down"></i>
+                </a>
+                <ul class="dropdown-menu-custom">
+                    <li><a href="meal.html#lunch" class="dropdown-item-custom">lunch</a></li>
+                    <li><a href="meal.html#dessert" class="dropdown-item-custom">Dessert</a></li>
+                    <li><a href="meal.html#beverages" class="dropdown-item-custom">Beverages</a></li>
+                    <li><a href="meal.html#desi" class="dropdown-item-custom">Desi</a></li>
+                </ul>
+            </li>
+
+            <li class="nav-item">
+                <a href="contant.html" class="nav-link">Contact</a>
+            </li>
+
+            <li class="nav-item">
+                <a href="cart.html" class="nav-link">
+                    <i class="fas fa-shopping-cart"></i> Cart
+                    <span class="badge bg-warning text-dark ms-1 rounded-pill" id="cartCounter">0</span>
+                </a>
+            </li>
+            <li class="nav-item">
+                <a href="loginpage.html" class="nav-link">Login</a>
+            </li>
+            <li class="nav-item">
+                <a href="signin.html" class="nav-link">signin</a>
+            </li>
+
+
+            <li class="nav-item">
+                <a href="meal.html" class="nav-link nav-btn-link">Order Now</a>
+            </li>
+        </ul>
+    </header>
+
+    <section id="hero" class="hero">
+        <h1>Experience the World on Your Plate.</h1>
+        <p>Vinegar Food Restaurant: 72 Rotating Menus | Global Flavors | Unforgettable Taste</p>
+        <div style="z-index: 2;">
+            <a href="meal.html" class="btn">Order Online Now</a>
+            <a href="locations.html" class="btn"
+                style="background: transparent; color: var(--secondary-color); border-color: var(--secondary-color);">Find
+                a Branch</a>
+        </div>
+    </section>
+
+    <section class="about-preview section-container">
+        <h2 class="section-title"> Our Commitment to Culinary Excellence</h2>
+        <div class="about-content-wrapper">
+            <img src="./gallery/logo new.png" alt="Our Kitchen Philosophy"
+                onerror="this.src='https://placehold.co/300x300?text=Vinegar+Food'">
+            <div class="about-content">
+                <p>For over two decades, Vinegar Food has redefined fine dining by offering a grand fusion of global
+                    cuisines. We don't just serve food; we present a culinary journey crafted from meticulously sourced,
+                    high-quality ingredients, prepared by our Master Chefs.</p>
+                <p> Our Scale: We operate over 1000 branches and maintain 72 rotating menus to ensure a fresh experience
+                    every time you visit.</p>
+                <a href="about .html" class="btn">Read Our Full Story</a>
+            </div>
+        </div>
+    </section>
+
+    <section class="featured-product">
+        <div class="section-container">
+            <h2 class="section-title" style="color: var(--secondary-color);"> Featured Dish of the Month: The Grand
+                Maharaja</h2>
+            <div class="featured-item">
+                <img src="./gallery/Kashmiri_Rogan_Josh.jpg" alt="Signature Lamb Rogan Josh"
+                    onerror="this.src='https://placehold.co/600x400?text=Rogan+Josh'">
+                <div class="featured-details">
+                    <h3>Kashmiri Lamb Rogan Josh</h3>
+                    <p>Our renowned slow-cooked lamb curry is the essence of our commitment to authentic Desi cuisine.
+                        Infused with aromatic Kashmiri spices and simmered in a rich, creamy yogurt gravy for six hours.
+                        Served with Basmati Saffron Rice.</p>
+                    <ul>
+                        <li> Authentic Kashmiri Recipe </li>
+                        <li> Slow-Cooked for 6 Hours </li>
+                        <li> Chef's Recommendation </li>
+                    </ul>
+                    <span>Price: Rs. 1,450</span>
+                    <a href="/meal.html" class="view-details-btn"
+                        style="color: yellow; margin-top: 30px; display:inline-block; text-align:center; text-decoration:none;">View
+                        Full Details</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="menu-section">
+        <div class="section-container">
+            <h2 class="section-title"> Explore Our World Cuisines <br> (A Taste of 6 Menus)</h2>
+            <div class="meal-grid">
+
+                <div class="meal-card">
+                    <img src="./gallery/Hyderabadi Biryani 🇮🇳.webp" alt="Hyderabadi Biryani"
+                        onerror="this.src='https://placehold.co/300x200?text=Biryani'">
+                    <h3>Hyderabadi Biryani 🇮🇳</h3>
+                    <p>Aromatic rice layered with spiced chicken/mutton, a celebration of flavor.</p>
+                    <span class="dish-price">Rs. 550</span>
+                    <button class="view-details-btn" onclick="window.location.href='meal.html#desi';">View Desi
+                        Menu</button>
+                </div>
+
+
+                <div class="meal-card">
+                    <img src="./gallery/Chicken Manchurian 🇨🇳.webp" alt="Chicken Manchurian"
+                        onerror="this.src='https://placehold.co/300x200?text=Manchurian'">
+                    <h3>Chicken Manchurian 🇨🇳</h3>
+                    <p>Wok-tossed chicken in spicy ginger-garlic sauce, perfectly balanced.</p>
+                    <span class="dish-price">Rs. 750</span>
+                    <button class="view-details-btn" onclick="window.location.href='meal.html#chinese';">View Chinese
+                        Menu</button>
+                </div>
+
+
+                <div class="meal-card">
+                    <img src="./gallery/Chicken Doner Kebab 🇹🇷.jpg" alt="Chicken Doner"
+                        onerror="this.src='https://placehold.co/300x200?text=Doner+Kebab'">
+                    <h3>Chicken Doner Kebab 🇹🇷</h3>
+                    <p>Thin slices of perfectly seasoned chicken served with fresh pita bread.</p>
+                    <span class="dish-price">Rs. 850</span>
+                    <button class="view-details-btn" onclick="window.location.href='meal.html#turkish';">View Turkish
+                        Menu</button>
+                </div>
+
+
+                <div class="meal-card">
+                    <img src="./gallery/Classic Beef Lasagna 🇮🇹.jpg" alt="Beef Lasagna"
+                        onerror="this.src='https://placehold.co/300x200?text=Lasagna'">
+                    <h3>Classic Beef Lasagna 🇮🇹</h3>
+                    <p>Layered pasta, rich Bolognese sauce, and creamy Bechamel, baked to perfection.</p>
+                    <span class="dish-price">Rs. 1,100</span>
+                    <button class="view-details-btn" onclick="window.location.href='meal.html#italian';">View Italian
+                        Menu</button>
+                </div>
+
+
+                <div class="meal-card">
+                    <img src="./gallery/Spicy Miso Ramen 🇯🇵.jpg" alt="Miso Ramen"
+                        onerror="this.src='https://placehold.co/300x200?text=Ramen'">
+                    <h3>Spicy Miso Ramen 🇯🇵</h3>
+                    <p>Rich broth, chewy noodles, chashu meat, and egg. A comforting bowl.</p>
+                    <span class="dish-price">Rs. 1,350</span>
+                    <button class="view-details-btn" onclick="window.location.href='meal.html#japanese';">View Japanese
+                        Menu</button>
+                </div>
+
+
+                <div class="meal-card">
+                    <img src="./gallery/homemade-chicken-tacos-food-recipe-idea_53876-105979.avif" alt="Chicken Fajitas"
+                        onerror="this.src='https://placehold.co/300x200?text=Fajitas'">
+                    <h3>Sizzling Chicken Fajitas 🇲🇽</h3>
+                    <p>Marinated chicken served piping hot with bell peppers and warm tortillas.</p>
+                    <span class="dish-price">Rs. 1,200</span>
+                    <button class="view-details-btn" onclick="window.location.href='meal.html#mexican';">View Mexican
+                        Menu</button>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <section class="catering-highlight">
+        <h2> Elevate Your Event with World-Class Catering</h2>
+        <p>From corporate events to intimate gatherings, bring the world of Vinegar Food to your guests. Custom menus
+            available!</p>
+        <a href="catering.html" class="btn"
+            style="background: var(--secondary-color); color: var(--primary-color); border-color: var(--secondary-color);">Request
+            A Quote Now</a>
+    </section>
+
+    <section class="testimonials">
+        <div class="section-container">
+            <h2 class="section-title"> Hear What Our Guests Say</h2>
+            <div class="carousel-container">
+                <div class="testimonial-card">
+                    <p>"The best culinary experience I've had this year. The Rogan Josh was unbelievably tender and rich
+                        in flavor. Truly world-class dining."</p>
+                    <span>— Ali Khan (Food Critic)</span>
+                    <div class="rating">★★★★★</div>
+                </div>
+                <div class="testimonial-card">
+                    <p>"I was impressed by the Japanese section! The Salmon Nigiri was incredibly fresh. Vinegar Food
+                        has perfected international cuisine."</p>
+                    <span>— Sara E. (Verified Customer)</span>
+                    <div class="rating">★★★★★</div>
+                </div>
+                <div class="testimonial-card">
+                    <p>"Great ambiance and service. My whole family loved the Mexican Fajitas and the Turkish Baklava
+                        was the perfect ending. Highly recommended."</p>
+                    <span>— Junaid P. (Local Diner)</span>
+                    <div class="rating">★★★★★</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="newsletter-section">
+        <div class="section-container" style="padding: 40px 20px;">
+            <h2> Don't Miss Out on Exclusive Offers!</h2>
+            <p>Subscribe to our newsletter for 10% off your next order and early access to new menus.</p>
+
+            <form class="newsletter-form" action="offer.html" method="GET">
+                <input type="email" placeholder="Enter your email address..." required name="email">
+                <button type="submit">Subscribe</button>
+            </form>
+
+        </div>
+    </section>
+
+    <section class="location-hours section-container" style="padding-top: 40px;">
+        <div>
+            <h3> Find Us</h3>
+            <p>Visit our flagship branch:<br>
+                The Grand Central Tower, Main Boulevard, City Centre.<br><br>
+                <a href="locations.html" style="color: var(--primary-color); font-weight: bold;">View All 1000+
+                    Locations on Map</a>
+            </p>
+        </div>
+        <div>
+            <h3> Operating Hours</h3>
+            <p>
+                <strong>Dine-In & Takeaway:</strong> 11:00 AM – 11:00 PM (Mon - Thu)<br>
+                <strong>Weekend Hours:</strong> 11:00 AM – 12:30 AM (Fri - Sun)
+            </p>
+        </div>
+        <div>
+            <h3> Contact & Reservations</h3>
+            <p>
+                <strong>Reservations:</strong> +92 51 555 1234<br>
+                <strong>General Inquiry:</strong> info@vinegarfood.com
+            </p>
+        </div>
+    </section>
+
+    <section class="cta-section">
+        <h2>Book Your Perfect Dining Experience Now!</h2>
+        <a href="online tablebook.html" class="btn">Book Your Table Today</a>
+        <a href="catering.html" class="btn">Catering & Events Inquiry</a>
+    </section>
+
+    <footer>
+        © 2025 Vinegar Food Restaurant — The Taste You Deserve | JADONS Ltd.
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+
+
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script>
+
+        document.addEventListener('DOMContentLoaded', () => {
+            const mobileToggle = document.getElementById('mobile-toggle');
+            const navMenu = document.getElementById('nav-menu');
+            const dropdownTrigger = document.querySelector('.dropdown-trigger');
+
+            if (mobileToggle) {
+                mobileToggle.addEventListener('click', () => {
+                    navMenu.classList.toggle('active');
+                    const icon = mobileToggle.querySelector('i');
+                    if (navMenu.classList.contains('active')) {
+                        icon.classList.remove('fa-bars');
+                        icon.classList.add('fa-times');
+                    } else {
+                        icon.classList.remove('fa-times');
+                        icon.classList.add('fa-bars');
+                    }
+                });
+            }
+
+            if (dropdownTrigger) {
+                dropdownTrigger.addEventListener('click', (e) => {
+                    if (window.innerWidth <= 992) {
+                        if (e.target.closest('.nav-link')) {
+                            e.preventDefault();
+                            dropdownTrigger.classList.toggle('dropdown-active');
+                        }
+                    }
+                });
+            }
+
+            document.addEventListener('click', (e) => {
+                if (navMenu && mobileToggle && !navMenu.contains(e.target) && !mobileToggle.contains(e.target)) {
+                    navMenu.classList.remove('active');
+                    const icon = mobileToggle.querySelector('i');
+                    if (icon) {
+                        icon.classList.remove('fa-times');
+                        icon.classList.add('fa-bars');
+                    }
+                }
+            });
+        });
+
+
+        $(document).ready(function () {
+
+            if (window.matchMedia("(min-width: 992px)").matches) {
+                $('.navbar-nav .dropdown').hover(function () {
+                    $(this).find('.dropdown-menu').first().stop(true, true).slideDown(150).addClass('show');
+                }, function () {
+                    $(this).find('.dropdown-menu').first().stop(true, true).slideUp(100).removeClass('show');
+                });
+            }
+
+            var currentPath = window.location.pathname.split("/").pop();
+            if (currentPath === "" || currentPath === "index.html") {
+                $('.navbar-nav a[href="index.html"]').addClass('active');
+            } else {
+                $('.navbar-nav a').each(function () {
+                    if ($(this).attr('href') === currentPath) {
+                        $(this).addClass('active');
+                        $(this).closest('.dropdown-menu').prev('.nav-link').addClass('active');
+                    }
+                });
+            }
+        });
+    </script>
+
+</body>
+
+</html>
